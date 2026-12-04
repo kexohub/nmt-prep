@@ -1,6 +1,7 @@
 import type { Note } from '../engine/types';
 import { Figure } from './Figure';
 import { Rich } from './Rich';
+import { Spin } from './Spin';
 import { arrows } from './text';
 
 /** Конспект теми: розділи, у кожному — пункти «термін — пояснення» і приклад. */
@@ -24,6 +25,7 @@ export function Notes({ notes }: { notes: Note[] }) {
                     </div>
                   )}
                   {it.figure && <Figure fig={it.figure} />}
+                  {it.spin && <Spin kind={it.spin} />}
                 </dd>
               </div>
             ))}

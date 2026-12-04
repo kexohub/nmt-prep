@@ -93,8 +93,8 @@ export type Note = {
   title: Rich;
   /** Малюнок до всього розділу (під заголовком). */
   figure?: Figure;
-  /** figure — малюнок до пункту: числова пряма, графік. */
-  items: { term: Rich; text: Rich; example?: Rich; figure?: Figure }[];
+  /** figure — малюнок до пункту: числова пряма, графік; spin — анімація тіла обертання. */
+  items: { term: Rich; text: Rich; example?: Rich; figure?: Figure; spin?: 'cylinder' | 'cone' | 'sphere' }[];
 };
 
 /** Прийом швидкого рахунку або міркування. */
