@@ -104,21 +104,38 @@ const substitution: Prototype = {
   rule: 'Рівняння виду $a^{2x} + p \\cdot a^x + q = 0$ розв\'язують заміною $t = a^x > 0$.',
   trap: '$t = a^x$ завжди додатне: від\'ємний корінь для $t$ відкидаємо.',
   generate(rng) {
-    const a = rng.pick([2, 3] as const);
-    const n = rng.int(1, a === 2 ? 4 : 2);
+    const a = rng.pick([2, 3, 5] as const);
+    const maxN = { 2: 5, 3: 3, 5: 2 }[a];
+    const n = rng.int(1, maxN);
     const good = a ** n;
-    const bad = -rng.int(1, 6);
-    // t² − (good + bad)t + good·bad = 0
-    const p = -(good + bad);
+    const both = rng.next() < 0.35;
+    const m = both ? rng.int(0, n - 1) : 0;
+    const other = both ? a ** m : -rng.int(1, 9);
+    // t² − (good + other)t + good·other = 0
+    const p = -(good + other);
     const mid = p === 0 ? '' : ` ${p > 0 ? '+' : '-'} ${Math.abs(p) === 1 ? '' : `${Math.abs(p)} \\cdot `}${a}^{x}`;
-    const eq = `${a}^{2x}${mid} - ${-good * bad}`;
+    const c = good * other;
+    const eq = `${a}^{2x}${mid} ${c > 0 ? '+' : '-'} ${Math.abs(c)}`;
+    if (both) {
+      return {
+        kind: 'short_answer',
+        stem: `Розв'яжіть рівняння ${M(`${eq} = 0`)}. У відповідь запишіть суму його коренів.`,
+        value: n + m,
+        steps: [
+          `Заміна $t = ${a}^x > 0$: $${poly([[1, 't^2'], [p, 't'], [c, '']])} = 0$.`,
+          `$t_1 = ${good}$, $t_2 = ${other}$ — обидва додатні, обидва підходять.`,
+          `$${a}^x = ${good}$, $x = ${n}$; $${a}^x = ${other}$, $x = ${m}$.`,
+          `Сума коренів: $${n} + ${m} = ${n + m}$.`,
+        ],
+      };
+    }
     return {
       kind: 'short_answer',
       stem: `Розв'яжіть рівняння ${M(`${eq} = 0`)}.`,
       value: n,
       steps: [
-        `Заміна $t = ${a}^x > 0$: $${poly([[1, 't^2'], [-(good + bad), 't'], [good * bad, '']])} = 0$.`,
-        `$t_1 = ${good}$, $t_2 = ${bad}$ — не підходить, бо $t > 0$.`,
+        `Заміна $t = ${a}^x > 0$: $${poly([[1, 't^2'], [p, 't'], [c, '']])} = 0$.`,
+        `$t_1 = ${good}$, $t_2 = ${other}$ — не підходить, бо $t > 0$.`,
         `$${a}^x = ${good} = ${a}^{${n}}$, $x = ${n}$.`,
       ],
     };

@@ -76,26 +76,42 @@ const area: Prototype = {
   difficulty: 3,
   rule: 'Площа фігури під графіком $y = f(x) \\ge 0$ на $[a;\\ b]$ дорівнює $\\displaystyle\\int_a^b f(x)\\,dx$.',
   generate(rng) {
-    const a = rng.pick([3, 6, 9] as const);
-    const k = rng.int(1, 4);
-    // S = ∫_0^a k·x² dx = k·a³/3
-    const S = (k * a ** 3) / 3;
-    const f = k === 1 ? 'x^2' : `${k}x^2`;
-    return {
-      kind: 'short_answer',
-      stem: `Обчисліть площу фігури, обмеженої лініями ${M(`y = ${f}`)}, ${M('y = 0')} і ${M(`x = ${a}`)}.`,
-      value: S,
-      figure: plot({
-        sketch: true,
-        x: [-1, a + 1],
-        y: [-1, k * (a + 0.6) ** 2],
-        areas: [[[0, 0], ...Array.from({ length: 31 }, (_, i) => [(a * i) / 30, k * ((a * i) / 30) ** 2] as P), [a, 0]]],
-        curves: [{ f: (x) => k * x * x, from: -1, to: a + 1 }],
-        polys: [{ pts: [[a, 0], [a, k * (a + 0.6) ** 2]], bold: false }],
-        texts: [{ at: [a, 0], s: `x = ${a}`, push: [1, -1], small: true }, { at: [a / 2, k * (a / 2) ** 2], s: `y = ${k === 1 ? '' : k}x²`, push: [-1, 1], small: true }],
-      }),
-      steps: [`$S = \\displaystyle\\int_0^{${a}} ${f}\\,dx = ${k === 1 ? '' : k}\\dfrac{x^3}{3}\\Big|_0^{${a}} = ${k === 1 ? '' : `${k} \\cdot `}\\dfrac{${a ** 3}}{3} = ${S}$.`],
-    };
+    for (;;) {
+      const deg = rng.pick([2, 2, 3] as const);
+      const k = rng.int(1, deg === 2 ? 4 : 3);
+      const a = rng.int(1, deg === 2 ? 6 : 4);
+      const b = rng.next() < 0.3 ? rng.int(1, a - 1) : 0;
+      if (b >= a) continue;
+      // S = ∫_b^a k·x^deg dx = k(a^(deg+1) − b^(deg+1))/(deg + 1)
+      const top = k * (a ** (deg + 1) - b ** (deg + 1));
+      const S = top / (deg + 1);
+      if (!Number.isInteger(S * 100)) continue;
+      const f = `${k === 1 ? '' : k}x^${deg}`;
+      const g = (x: number) => k * x ** deg;
+      const ymax = g(a + 0.6);
+      return {
+        kind: 'short_answer',
+        stem: `Обчисліть площу фігури, обмеженої лініями ${M(`y = ${f}`)}, ${M('y = 0')}${b ? `, ${M(`x = ${b}`)}` : ''} і ${M(`x = ${a}`)}.`,
+        value: S,
+        figure: plot({
+          sketch: true,
+          x: [-1, a + 1],
+          y: [-1, ymax],
+          areas: [[[b, 0], ...Array.from({ length: 31 }, (_, i) => [b + ((a - b) * i) / 30, g(b + ((a - b) * i) / 30)] as P), [a, 0]]],
+          curves: [{ f: g, from: deg === 3 ? 0 : -1, to: a + 1 }],
+          polys: [{ pts: [[a, 0], [a, ymax]], bold: false }, ...(b ? [{ pts: [[b, 0], [b, ymax]] as P[], bold: false }] : [])],
+          texts: [
+            { at: [a, 0], s: `x = ${a}`, push: [1, -1], small: true },
+            ...(b ? [{ at: [b, 0] as P, s: `x = ${b}`, push: [-1, -1] as P, small: true }] : []),
+            { at: [a / 2, g(a / 2)], s: `y = ${k === 1 ? '' : k}x${deg === 2 ? '²' : '³'}`, push: [-1, 1], small: true },
+          ],
+        }),
+        steps: [
+          `$S = \\displaystyle\\int_{${b}}^{${a}} ${f}\\,dx = ${k === 1 ? '' : k}\\dfrac{x^${deg + 1}}{${deg + 1}}\\Big|_{${b}}^{${a}}$.`,
+          `$= ${k === 1 ? '' : `${k} \\cdot `}\\dfrac{${a ** (deg + 1)}${b ? ` - ${b ** (deg + 1)}` : ''}}{${deg + 1}} = \\dfrac{${top}}{${deg + 1}} = ${tnum(S)}$.`,
+        ],
+      };
+    }
   },
 };
 

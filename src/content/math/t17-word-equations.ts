@@ -69,27 +69,38 @@ const ages: Prototype = {
   rule: 'Через $t$ років кожному стане на $t$ років більше — різниця у віці не змінюється.',
   generate(rng) {
     for (;;) {
-      const son = rng.int(4, 16);
-      const k = rng.pick([3, 4] as const);
+      const k = rng.int(3, 6);
+      const mm = rng.pick([2, 3] as const);
+      if (mm >= k) continue;
+      const son = rng.int(3, 20);
       const parent = son * k;
-      if (parent < 24 || parent > 55) continue;
-      // через t років батько старший удвічі: parent + t = 2(son + t) ⇒ t = parent − 2·son
-      const t = parent - 2 * son;
+      if (parent < 22 || parent > 72) continue;
+      // через t років старший буде в mm разів старший: parent + t = mm(son + t) ⇒ t = (k − mm)·son / (mm − 1)
+      if (((k - mm) * son) % (mm - 1) !== 0) continue;
+      const t = ((k - mm) * son) / (mm - 1);
+      if (t < 1 || t > 40) continue;
+      const times = mm === 2 ? 'вдвічі' : 'втричі';
+      const [old, oldN, young, youngA, adj] = rng.pick([
+        ['Мамі', 'мама', 'доньці', 'доньку', 'старша'],
+        ['Татові', 'тато', 'синові', 'сина', 'старший'],
+        ['Бабусі', 'бабуся', 'онуці', 'онуку', 'старша'],
+      ] as const);
+      if (old === 'Бабусі' && parent < 45) continue;
       if (rng.next() < 0.5) {
         return {
           kind: 'short_answer',
-          stem: `Мамі ${parent} ${plural(parent, 'рік', 'роки', 'років')}, а доньці ${son}. Через скільки років мама буде вдвічі старша за доньку?`,
+          stem: `${old} ${parent} ${plural(parent, 'рік', 'роки', 'років')}, а ${young} ${son}. Через скільки років ${oldN} буде ${times} ${adj} за ${youngA}?`,
           value: t,
           unit: 'р.',
-          steps: [`Через $t$ років: $${parent} + t = 2(${son} + t)$.`, `$${parent} + t = ${2 * son} + 2t$, $t = ${t}$.`],
+          steps: [`Через $t$ років: $${parent} + t = ${mm}(${son} + t)$.`, `$${parent} + t = ${mm * son} + ${mm}t$, ${mm === 2 ? `$t = ${t}$` : `$${mm - 1}t = ${parent - mm * son}$, $t = ${t}$`}.`],
         };
       }
       return {
         kind: 'short_answer',
-        stem: `Батько старший за сина в ${k} рази. Через ${t} ${plural(t, 'рік', 'роки', 'років')} батько буде старший за сина вдвічі. Скільки років синові зараз?`,
+        stem: `Батько старший за сина в ${k} ${plural(k, 'раз', 'рази', 'разів')}. Через ${t} ${plural(t, 'рік', 'роки', 'років')} батько буде старший за сина ${times}. Скільки років синові зараз?`,
         value: son,
         unit: 'р.',
-        steps: [`Нехай синові $x$, батькові $${k}x$.`, `$${k}x + ${t} = 2(x + ${t})$, $${k - 2}x = ${t}$, $x = ${son}$.`],
+        steps: [`Нехай синові $x$, батькові $${k}x$.`, `$${k}x + ${t} = ${mm}(x + ${t})$, $${k - mm === 1 ? '' : k - mm}x = ${(mm - 1) * t}$, $x = ${son}$.`],
       };
     }
   },

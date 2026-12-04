@@ -1,3 +1,4 @@
+import { tnum } from '../../engine/format';
 import type { Prototype, Topic } from '../../engine/types';
 import { frac, gcd, M } from './tex';
 
@@ -167,25 +168,31 @@ const doubleAngle: Prototype = {
   difficulty: 3,
   rule: '$\\sin 2\\alpha = 2\\sin\\alpha\\cos\\alpha$, $\\;\\cos 2\\alpha = \\cos^2\\alpha - \\sin^2\\alpha$',
   generate(rng) {
-    const k = rng.pick([1, 2, 3, 4, 6, 8, 10] as const);
-    if (rng.next() < 0.5) {
-      // 2k·sin α·cos α = k·sin 2α; для α = 15° або 75° маємо sin 2α = 1/2.
-      const al = rng.pick([15, 75] as const);
+    const k = rng.int(1, 12);
+    const vt = (v: number) => (v === 0.5 ? '\\dfrac{1}{2}' : v === -0.5 ? '-\\dfrac{1}{2}' : `${v}`);
+    const kk = k === 1 ? '' : `${k}`;
+    if (rng.next() < 0.35) {
+      // 2k·sin α·cos α = k·sin 2α
+      const [al, sv] = rng.pick([[15, 0.5], [75, 0.5], [45, 1], [105, -0.5], [135, -1]] as const);
       return {
         kind: 'short_answer',
         stem: `Обчисліть ${M(`${2 * k}\\sin ${al}^\\circ \\cos ${al}^\\circ`)}.`,
-        value: k / 2,
-        steps: [`$${2 * k}\\sin ${al}^\\circ \\cos ${al}^\\circ = ${k} \\cdot 2\\sin ${al}^\\circ \\cos ${al}^\\circ = ${k}\\sin ${2 * al}^\\circ$.`, `$\\sin ${2 * al}^\\circ = \\dfrac{1}{2}$, тому $${k} \\cdot \\dfrac{1}{2} = ${frac(k, 2)}$.`],
+        value: k * sv,
+        steps: [`$${2 * k}\\sin ${al}^\\circ \\cos ${al}^\\circ = ${kk}${k === 1 ? '' : ' \\cdot '}2\\sin ${al}^\\circ \\cos ${al}^\\circ = ${kk}\\sin ${2 * al}^\\circ$.`, `$\\sin ${2 * al}^\\circ = ${vt(sv)}$, тому відповідь $${tnum(k * sv)}$.`],
       };
     }
-    // k(cos² α − sin² α) = k cos 2α, для 2α ∈ {60, 120} → ±1/2
-    const al = rng.pick([30, 60] as const);
-    const cv = al === 30 ? 0.5 : -0.5;
+    // k·cos 2α трьома способами запису
+    const [al, cv] = rng.pick([[30, 0.5], [60, -0.5], [45, 0], [90, -1]] as const);
+    const form = rng.pick([
+      `\\cos^2 ${al}^\\circ - \\sin^2 ${al}^\\circ`,
+      `2\\cos^2 ${al}^\\circ - 1`,
+      `1 - 2\\sin^2 ${al}^\\circ`,
+    ]);
     return {
       kind: 'short_answer',
-      stem: `Обчисліть ${M(`${k}\\left(\\cos^2 ${al}^\\circ - \\sin^2 ${al}^\\circ\\right)`)}.`,
+      stem: `Обчисліть ${M(k === 1 ? form : `${k}\\left(${form}\\right)`)}.`,
       value: k * cv,
-      steps: [`$\\cos^2 ${al}^\\circ - \\sin^2 ${al}^\\circ = \\cos ${2 * al}^\\circ = ${al === 30 ? '\\dfrac{1}{2}' : '-\\dfrac{1}{2}'}$.`, `$${k} \\cdot \\left(${al === 30 ? '\\dfrac{1}{2}' : '-\\dfrac{1}{2}'}\\right) = ${frac(al === 30 ? k : -k, 2)}$.`],
+      steps: [`$${form} = \\cos ${2 * al}^\\circ = ${vt(cv)}$ (формула косинуса подвійного кута).`, `${k === 1 ? 'Відповідь' : `$${k} \\cdot ${cv < 0 ? `\\left(${vt(cv)}\\right)` : vt(cv)} = ${tnum(k * cv)}$, відповідь`} $${tnum(k * cv)}$.`],
     };
   },
 };

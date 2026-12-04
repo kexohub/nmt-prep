@@ -1,6 +1,6 @@
 import type { Prototype, Topic } from '../../engine/types';
 import { slantFig } from './figs-space';
-import { M } from './tex';
+import { M, pythTriples } from './tex';
 
 const projection: Prototype = {
   id: 'm32-projection',
@@ -10,7 +10,8 @@ const projection: Prototype = {
   rule: 'Перпендикуляр $h$, похила $l$ і її проєкція $p$ утворюють прямокутний трикутник: $l^2 = h^2 + p^2$.',
   trap: 'Похила — гіпотенуза, вона найдовша з трьох відрізків.',
   generate(rng) {
-    const [a, b, c] = rng.pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [12, 16, 20], [7, 24, 25], [4, 3, 5], [12, 5, 13], [15, 8, 17]] as const);
+    const [p, q, c] = rng.pick(pythTriples(40));
+    const [a, b] = rng.next() < 0.5 ? [p, q] : [q, p];
     const ask = rng.pick(['proj', 'incl', 'perp'] as const);
     if (ask === 'proj') {
       return {

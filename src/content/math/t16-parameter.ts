@@ -10,8 +10,19 @@ const oneRoot: Prototype = {
   rule: 'Квадратне рівняння має один корінь, коли дискримінант дорівнює нулю: $D = b^2 - 4ac = 0$.',
   trap: 'Рівняння $p^2 = 4c$ має два розв\'язки: $p = \\pm 2\\sqrt{c}$. Читайте, яке значення параметра просять.',
   generate(rng) {
-    const m = rng.int(1, 9);
-    const a = rng.pick([1, 1, 4, 9] as const);
+    if (rng.next() < 0.4) {
+      // x² + bx + p = 0 має один корінь ⇔ p = b²/4
+      const b = 2 * rng.int(1, 10) * (rng.next() < 0.5 ? 1 : -1);
+      const p = (b * b) / 4;
+      return {
+        kind: 'short_answer',
+        stem: `При якому значенні ${M('p')} рівняння ${M(`x^2 ${b > 0 ? '+' : '-'} ${Math.abs(b)}x + p = 0`)} має один корінь?`,
+        value: p,
+        steps: [`Один корінь, коли $D = 0$.`, `$D = ${b * b} - 4p = 0$, $p = ${b * b} : 4 = ${p}$.`],
+      };
+    }
+    const m = rng.int(1, 12);
+    const a = rng.pick([1, 1, 4, 9, 16, 25] as const);
     // ax² + px + m² = 0, D = p² − 4a·m² = 0 ⇒ p = ±2m√a
     const sa = Math.sqrt(a);
     const p = 2 * m * sa;

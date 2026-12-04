@@ -1,4 +1,4 @@
-import { num } from '../../engine/format';
+import { num, tnum } from '../../engine/format';
 import type { Prototype, Topic } from '../../engine/types';
 
 const M = (tex: string) => `$${tex}$`;
@@ -132,10 +132,10 @@ const rootProduct: Prototype = {
   rule: '$\\sqrt{a} \\cdot \\sqrt{b} = \\sqrt{ab}$ для $a, b \\ge 0$',
   trap: 'Корені не додаються: $\\sqrt{a} + \\sqrt{b} \\ne \\sqrt{a + b}$, а множаться — так.',
   generate(rng) {
-    const p = rng.pick([2, 3, 5]);
-    const x = rng.int(1, 4);
-    let y = rng.int(1, 4);
-    if (y === x) y = x === 4 ? 3 : x + 1;
+    const p = rng.pick([2, 3, 5, 6, 7, 10]);
+    const x = rng.int(1, 6);
+    let y = rng.int(1, 6);
+    if (y === x) y = x === 6 ? 5 : x + 1;
     const a = p * x * x;
     const b = p * y * y;
     const v = p * x * y;
@@ -176,7 +176,46 @@ const cubeRoot: Prototype = {
   difficulty: 1,
   rule: "Корінь непарного степеня існує і з від'ємного числа: $\\sqrt[3]{-a} = -\\sqrt[3]{a}$",
   generate(rng) {
-    const r = rng.int(2, 6);
+    const form = rng.pick(['int', 'int', 'dec', 'higher', 'product', 'product'] as const);
+    if (form === 'dec') {
+      // ∛0,008 = 0,2
+      const r = rng.int(1, 9);
+      const neg = rng.next() < 0.3;
+      const c = r ** 3 / 1000;
+      const s = neg ? '-' : '';
+      return {
+        kind: 'short_answer',
+        stem: `Обчисліть ${M(`\\sqrt[3]{${s}${tnum(c, 3)}}`)}.`,
+        value: (neg ? -r : r) / 10,
+        steps: [`$${neg ? `(-${tnum(r / 10)})` : tnum(r / 10)}^3 = ${s}${tnum(c, 3)}$, тому $\\sqrt[3]{${s}${tnum(c, 3)}} = ${s}${tnum(r / 10)}$.`],
+      };
+    }
+    if (form === 'higher') {
+      const [k, r] = rng.pick([[4, 2], [4, 3], [4, 4], [4, 5], [5, 2], [5, 3], [6, 2], [7, 2], [4, 10], [5, 10]] as const);
+      const c = r ** k;
+      return {
+        kind: 'short_answer',
+        stem: `Обчисліть ${M(`\\sqrt[${k}]{${c}}`)}.`,
+        value: r,
+        steps: [`$${r}^{${k}} = ${c}$, тому $\\sqrt[${k}]{${c}} = ${r}$.`],
+      };
+    }
+    if (form === 'product') {
+      // ∛(p·x³) · ∛(p²·y³) = ∛(p³x³y³) = pxy
+      const p = rng.pick([2, 3, 5] as const);
+      const x = rng.int(1, p === 5 ? 2 : 3);
+      const y = rng.int(1, p === 5 ? 2 : 3);
+      const a = p * x ** 3;
+      const b = p * p * y ** 3;
+      const v = p * x * y;
+      return {
+        kind: 'short_answer',
+        stem: `Обчисліть ${M(`\\sqrt[3]{${a}} \\cdot \\sqrt[3]{${b}}`)}.`,
+        value: v,
+        steps: [`$\\sqrt[3]{${a}} \\cdot \\sqrt[3]{${b}} = \\sqrt[3]{${a} \\cdot ${b}} = \\sqrt[3]{${a * b}}$.`, `$${v}^3 = ${a * b}$, тому відповідь $${v}$.`],
+      };
+    }
+    const r = rng.int(2, 10);
     const neg = rng.next() < 0.5;
     const c = r ** 3;
     const s = neg ? '-' : '';

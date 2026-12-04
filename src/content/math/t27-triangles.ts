@@ -1,21 +1,10 @@
 import { num, tnum } from '../../engine/format';
 import type { Prototype, Topic } from '../../engine/types';
 import { angleSumFig, isoscelesFig, midlineFig, rightTrigFig, rightTriangleFig, similarFig } from './figs-plane';
-import { frac, M, tripleHint } from './tex';
+import { frac, M, pythTriples, tripleHint } from './tex';
 
 /** Пифагорові трійки (катет, катет, гіпотенуза). */
-const TRIPLES = [
-  [3, 4, 5],
-  [6, 8, 10],
-  [5, 12, 13],
-  [9, 12, 15],
-  [8, 15, 17],
-  [12, 16, 20],
-  [7, 24, 25],
-  [15, 20, 25],
-  [10, 24, 26],
-  [20, 21, 29],
-] as const;
+const TRIPLES = pythTriples(50);
 
 const pythagoras: Prototype = {
   id: 'm27-pythagoras',
@@ -118,25 +107,41 @@ const midline: Prototype = {
   difficulty: 1,
   rule: 'Середня лінія трикутника паралельна стороні і дорівнює її половині.',
   generate(rng) {
-    const m = rng.int(3, 18);
-    const back = rng.next() < 0.5;
-    return back
-      ? {
+    const form = rng.pick(['back', 'fwd', 'perim'] as const);
+    if (form === 'perim') {
+      for (;;) {
+        const [a, b, c] = [rng.int(4, 30), rng.int(4, 30), rng.int(4, 30)];
+        if (a + b <= c || a + c <= b || b + c <= a) continue;
+        const P = a + b + c;
+        return {
           kind: 'short_answer',
-          stem: `Середня лінія трикутника, паралельна стороні ${M('AC')}, дорівнює ${m} см. Знайдіть ${M('AC')}.`,
-          figure: midlineFig('?', `${m}`),
-          value: 2 * m,
+          stem: `Сторони трикутника дорівнюють ${a} см, ${b} см і ${c} см. Знайдіть периметр трикутника, вершинами якого є середини сторін даного трикутника.`,
+          value: P / 2,
           unit: 'см',
-          steps: [`Середня лінія вдвічі менша за сторону, тому $AC = 2 \\cdot ${m} = ${2 * m}$ см.`],
-        }
-      : {
-          kind: 'short_answer',
-          stem: `Сторона ${M('AC')} трикутника ${M('ABC')} дорівнює ${2 * m} см. Знайдіть середню лінію, паралельну ${M('AC')}.`,
-          figure: midlineFig(`${2 * m}`, '?'),
-          value: m,
-          unit: 'см',
-          steps: [`Середня лінія дорівнює половині сторони: $${2 * m} : 2 = ${m}$ см.`],
+          steps: [`Сторони нового трикутника — середні лінії, кожна вдвічі менша за сторону.`, `Тому периметр теж удвічі менший: $(${a} + ${b} + ${c}) : 2 = ${P} : 2 = ${tnum(P / 2)}$ см.`],
         };
+      }
+    }
+    if (form === 'back') {
+      const m = rng.int(6, 80) / 2;
+      return {
+        kind: 'short_answer',
+        stem: `Середня лінія трикутника, паралельна стороні ${M('AC')}, дорівнює ${num(m)} см. Знайдіть ${M('AC')}.`,
+        figure: midlineFig('?', num(m)),
+        value: 2 * m,
+        unit: 'см',
+        steps: [`Середня лінія вдвічі менша за сторону, тому $AC = 2 \\cdot ${tnum(m)} = ${2 * m}$ см.`],
+      };
+    }
+    const side = rng.int(6, 80);
+    return {
+      kind: 'short_answer',
+      stem: `Сторона ${M('AC')} трикутника ${M('ABC')} дорівнює ${side} см. Знайдіть середню лінію, паралельну ${M('AC')}.`,
+      figure: midlineFig(`${side}`, '?'),
+      value: side / 2,
+      unit: 'см',
+      steps: [`Середня лінія дорівнює половині сторони: $${side} : 2 = ${tnum(side / 2)}$ см.`],
+    };
   },
 };
 

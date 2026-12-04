@@ -3,6 +3,51 @@ import { M } from './tex';
 
 const n = 'n \\in \\mathbb{Z}';
 
+/** Табличні рівняння і їхні корені на [0°; 360°). */
+const ROOTS: { eq: string; roots: number[] }[] = [
+  { eq: '\\sin x = \\dfrac{1}{2}', roots: [30, 150] },
+  { eq: '\\sin x = \\dfrac{\\sqrt{2}}{2}', roots: [45, 135] },
+  { eq: '\\sin x = \\dfrac{\\sqrt{3}}{2}', roots: [60, 120] },
+  { eq: '\\sin x = -\\dfrac{1}{2}', roots: [210, 330] },
+  { eq: '\\sin x = -\\dfrac{\\sqrt{2}}{2}', roots: [225, 315] },
+  { eq: '\\sin x = -\\dfrac{\\sqrt{3}}{2}', roots: [240, 300] },
+  { eq: '\\sin x = 1', roots: [90] },
+  { eq: '\\sin x = -1', roots: [270] },
+  { eq: '\\sin x = 0', roots: [0, 180] },
+  { eq: '\\cos x = \\dfrac{1}{2}', roots: [60, 300] },
+  { eq: '\\cos x = \\dfrac{\\sqrt{2}}{2}', roots: [45, 315] },
+  { eq: '\\cos x = \\dfrac{\\sqrt{3}}{2}', roots: [30, 330] },
+  { eq: '\\cos x = -\\dfrac{1}{2}', roots: [120, 240] },
+  { eq: '\\cos x = -\\dfrac{\\sqrt{2}}{2}', roots: [135, 225] },
+  { eq: '\\cos x = -\\dfrac{\\sqrt{3}}{2}', roots: [150, 210] },
+  { eq: '\\cos x = 0', roots: [90, 270] },
+  { eq: '\\cos x = 1', roots: [0] },
+  { eq: '\\cos x = -1', roots: [180] },
+  { eq: '\\operatorname{tg} x = 1', roots: [45, 225] },
+  { eq: '\\operatorname{tg} x = -1', roots: [135, 315] },
+  { eq: '\\operatorname{tg} x = \\sqrt{3}', roots: [60, 240] },
+  { eq: '\\operatorname{tg} x = -\\sqrt{3}', roots: [120, 300] },
+  { eq: '\\operatorname{tg} x = \\dfrac{\\sqrt{3}}{3}', roots: [30, 210] },
+  { eq: '\\operatorname{tg} x = 0', roots: [0, 180] },
+];
+
+/** Усі корені на відрізку [lo; hi] у градусах. */
+function rootsIn(base: number[], lo: number, hi: number): number[] {
+  const out: number[] = [];
+  for (let k = -3; k <= 3; k++) for (const r of base) if (r + 360 * k >= lo && r + 360 * k <= hi) out.push(r + 360 * k);
+  return out.sort((x, y) => x - y);
+}
+
+/** Кут у градусах (кратний 90°) через π: 270 → 3π/2. */
+function piTex(d: number): string {
+  const q = d / 90;
+  if (q % 2 === 0) {
+    const k = q / 2;
+    return k === 0 ? '0' : k === 1 ? '\\pi' : k === -1 ? '-\\pi' : `${k}\\pi`;
+  }
+  return `${q < 0 ? '-' : ''}\\dfrac{${Math.abs(q) === 1 ? '' : Math.abs(q)}\\pi}{2}`;
+}
+
 const general: Prototype = {
   id: 'm14-general',
   topic: 'm14',
@@ -45,28 +90,21 @@ const smallestPositive: Prototype = {
   rule: 'Знайдіть на одиничному колі кути з потрібним значенням синуса (косинуса) і виберіть найменший додатний.',
   trap: 'У рівнянні $\\cos x = -\\dfrac{1}{2}$ найменший додатний корінь — $120^\\circ$, а не $60^\\circ$.',
   generate(rng) {
-    const cases = [
-      { eq: '\\sin x = \\dfrac{1}{2}', deg: 30 },
-      { eq: '\\sin x = \\dfrac{\\sqrt{2}}{2}', deg: 45 },
-      { eq: '\\sin x = \\dfrac{\\sqrt{3}}{2}', deg: 60 },
-      { eq: '\\sin x = -\\dfrac{1}{2}', deg: 210 },
-      { eq: '\\sin x = -1', deg: 270 },
-      { eq: '\\cos x = \\dfrac{1}{2}', deg: 60 },
-      { eq: '\\cos x = -\\dfrac{1}{2}', deg: 120 },
-      { eq: '\\cos x = -\\dfrac{\\sqrt{2}}{2}', deg: 135 },
-      { eq: '\\cos x = -\\dfrac{\\sqrt{3}}{2}', deg: 150 },
-      { eq: '\\cos x = 0', deg: 90 },
-      { eq: '\\cos x = -1', deg: 180 },
-      { eq: '\\operatorname{tg} x = -1', deg: 135 },
-      { eq: '\\operatorname{tg} x = \\sqrt{3}', deg: 60 },
-    ];
-    const c = rng.pick(cases);
+    const c = rng.pick(ROOTS);
+    const all = rootsIn(c.roots, -720, 720);
+    const positive = rng.next() < 0.6;
+    const v = positive ? all.filter((x) => x > 0)[0] : all.filter((x) => x < 0).slice(-1)[0];
     return {
       kind: 'short_answer',
-      stem: `Знайдіть найменший додатний корінь рівняння ${M(c.eq)}. Відповідь запишіть у градусах.`,
-      value: c.deg,
+      stem: `Знайдіть ${positive ? 'найменший додатний' : "найбільший від'ємний"} корінь рівняння ${M(c.eq)}. Відповідь запишіть у градусах.`,
+      value: v,
       unit: '°',
-      steps: [`Переглядаємо кути від $0^\\circ$ за зростанням: першим потрібне значення дає $x = ${c.deg}^\\circ$.`],
+      steps: [
+        `Корені на одному оберті: ${c.roots.map((d) => `$${d}^\\circ$`).join(', ')}; далі вони повторюються через $360^\\circ$.`,
+        positive
+          ? `Найменший додатний серед них: $${v}^\\circ$.`
+          : `Від'ємні корені отримуємо, віднімаючи $360^\\circ$; найбільший із них: $${v}^\\circ$.`,
+      ],
     };
   },
 };
@@ -111,28 +149,25 @@ const countRoots: Prototype = {
   difficulty: 3,
   rule: 'Випишіть корені загальної формули при $n = 0, 1, 2, \\ldots$ (і від\'ємних $n$) та порахуйте ті, що потрапили в проміжок.',
   generate(rng) {
-    const [fn, base, step] = rng.pick([
-      ['\\sin x = 0', 0, 180],
-      ['\\cos x = 0', 90, 180],
-      ['\\sin x = 1', 90, 360],
-      ['\\cos x = 1', 0, 360],
-      ['\\operatorname{tg} x = 1', 45, 180],
-    ] as const);
-    const turns = rng.int(1, 4);
-    const end = turns * 180;
-    const roots: number[] = [];
-    for (let x = base; x <= end; x += step) if (x >= 0) roots.push(x);
-    const endTex = turns === 1 ? '\\pi' : `${turns}\\pi`;
-    return {
-      kind: 'short_answer',
-      stem: `Скільки коренів має рівняння ${M(fn)} на відрізку ${M(`[0;\\ ${endTex}]`)}?`,
-      value: roots.length,
-      steps: [
-        `У градусах відрізок — від $0^\\circ$ до $${end}^\\circ$; корені повторюються через $${step}^\\circ$, починаючи з $${base}^\\circ$.`,
-        `Корені на відрізку: ${roots.map((d) => `$${d}^\\circ$`).join(', ')}.`,
-        `Усього: $${roots.length}$.`,
-      ],
-    };
+    for (;;) {
+      const c = rng.pick(ROOTS);
+      const lo = rng.pick([0, 0, -90, -180]);
+      const hi = lo + 90 * rng.int(2, 8);
+      if (hi > 720) continue;
+      const roots = rootsIn(c.roots, lo, hi);
+      if (!roots.length) continue;
+      return {
+        kind: 'short_answer',
+        stem: `Скільки коренів має рівняння ${M(c.eq)} на відрізку ${M(`\\left[${piTex(lo)};\\ ${piTex(hi)}\\right]`)}?`,
+        value: roots.length,
+        steps: [
+          `У градусах відрізок — від $${lo}^\\circ$ до $${hi}^\\circ$.`,
+          `На одному оберті корені: ${c.roots.map((d) => `$${d}^\\circ$`).join(', ')}; вони повторюються через $360^\\circ$.`,
+          `Корені на відрізку: ${roots.map((d) => `$${d}^\\circ$`).join(', ')}.`,
+          `Усього: $${roots.length}$.`,
+        ],
+      };
+    }
   },
 };
 
