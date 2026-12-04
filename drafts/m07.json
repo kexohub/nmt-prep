@@ -1,0 +1,356 @@
+{
+  "topic": "m07",
+  "generatedPerPrototype": 5,
+  "tasks": [
+    {
+      "kind": "single_choice",
+      "prototypeId": "m07-undefined",
+      "seed": 1000,
+      "stem": "При яких значеннях $x$ вираз $\\dfrac{x - 8}{x^2 - 64}$ не має змісту?",
+      "options": [
+        "$x = 8$",
+        "$x = 8\\ \\text{і}\\ x = 8$",
+        "$x = 64\\ \\text{і}\\ x = -64$",
+        "$x = 8\\ \\text{і}\\ x = -8$",
+        "$x = 64$"
+      ],
+      "correctIndex": 3,
+      "steps": [
+        "Знаменник дорівнює нулю: $x^2 - 64 = 0$.",
+        "$x^2 = 64$, $x = \\pm 8$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m07-undefined",
+      "seed": 1031,
+      "stem": "При яких значеннях $x$ вираз $\\dfrac{x - 8}{x^2 - 81}$ не має змісту?",
+      "options": [
+        "$x = 81$",
+        "$x = 9$",
+        "$x = 81\\ \\text{і}\\ x = -81$",
+        "$x = 9\\ \\text{і}\\ x = -9$",
+        "$x = 8$"
+      ],
+      "correctIndex": 3,
+      "steps": [
+        "Знаменник дорівнює нулю: $x^2 - 81 = 0$.",
+        "$x^2 = 81$, $x = \\pm 9$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m07-undefined",
+      "seed": 1062,
+      "stem": "При яких значеннях $x$ вираз $\\dfrac{x - 5}{x^2 - 64}$ не має змісту?",
+      "options": [
+        "$x = 5$",
+        "$x = 8$",
+        "$x = 8\\ \\text{і}\\ x = -8$",
+        "$x = 64$",
+        "$x = 64\\ \\text{і}\\ x = -64$"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "Знаменник дорівнює нулю: $x^2 - 64 = 0$.",
+        "$x^2 = 64$, $x = \\pm 8$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m07-undefined",
+      "seed": 1093,
+      "stem": "При якому значенні $x$ вираз $\\dfrac{x + 8}{3x - 2}$ не має змісту?",
+      "options": [
+        "$x = \\dfrac{3}{2}$",
+        "$x = -\\dfrac{2}{3}$",
+        "$x = 0$",
+        "$x = \\dfrac{2}{3}$",
+        "$x = -8$"
+      ],
+      "correctIndex": 3,
+      "steps": [
+        "Знаменник дорівнює нулю: $3x - 2 = 0$.",
+        "$x = \\dfrac{2}{3}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m07-undefined",
+      "seed": 1124,
+      "stem": "При якому значенні $x$ вираз $\\dfrac{x + 6}{2x - 9}$ не має змісту?",
+      "options": [
+        "$x = 0$",
+        "$x = -6$",
+        "$x = \\dfrac{2}{9}$",
+        "$x = \\dfrac{9}{2}$",
+        "$x = 18$"
+      ],
+      "correctIndex": 3,
+      "steps": [
+        "Знаменник дорівнює нулю: $2x - 9 = 0$.",
+        "$x = \\dfrac{9}{2}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m07-reduce",
+      "seed": 1000,
+      "stem": "Скоротіть дріб $\\dfrac{x^2 - 16x + 64}{x^2 - 64}$.",
+      "options": [
+        "$\\dfrac{x + 8}{x - 8}$",
+        "$\\dfrac{1}{x + 8}$",
+        "$\\dfrac{x - 8}{x - 8}$",
+        "$\\dfrac{x - 8}{x + 8}$",
+        "$-\\dfrac{16x}{1}$"
+      ],
+      "correctIndex": 3,
+      "steps": [
+        "Чисельник: $(x - 8)^2$; знаменник: $(x - 8)(x + 8)$.",
+        "Скорочуємо на $x - 8$: $\\dfrac{x - 8}{x + 8}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m07-reduce",
+      "seed": 1031,
+      "stem": "Скоротіть дріб $\\dfrac{x^2 - 18x + 81}{x^2 - 81}$.",
+      "options": [
+        "$\\dfrac{x + 9}{x - 9}$",
+        "$\\dfrac{1}{x + 9}$",
+        "$\\dfrac{x - 9}{x + 9}$",
+        "$-\\dfrac{18x}{1}$",
+        "$x - 9$"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "Чисельник: $(x - 9)^2$; знаменник: $(x - 9)(x + 9)$.",
+        "Скорочуємо на $x - 9$: $\\dfrac{x - 9}{x + 9}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m07-reduce",
+      "seed": 1062,
+      "stem": "Скоротіть дріб $\\dfrac{5x^2 - 40x}{5x}$.",
+      "options": [
+        "$5x - 8$",
+        "$x - 40$",
+        "$x - 8$",
+        "$x^2 - 8$",
+        "$x + 8$"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "Чисельник: $5x^2 - 40x = 5x(x - 8)$.",
+        "Скорочуємо на $5x$: $x - 8$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m07-reduce",
+      "seed": 1093,
+      "stem": "Скоротіть дріб $\\dfrac{x^2 - 4x + 4}{x^2 - 4}$.",
+      "options": [
+        "$x - 2$",
+        "$\\dfrac{x - 2}{x + 2}$",
+        "$\\dfrac{1}{x + 2}$",
+        "$\\dfrac{x - 2}{x - 2}$",
+        "$-\\dfrac{4x}{1}$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "Чисельник: $(x - 2)^2$; знаменник: $(x - 2)(x + 2)$.",
+        "Скорочуємо на $x - 2$: $\\dfrac{x - 2}{x + 2}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m07-reduce",
+      "seed": 1124,
+      "stem": "Скоротіть дріб $\\dfrac{2x^2 - 18x}{2x}$.",
+      "options": [
+        "$x + 9$",
+        "$x - 9$",
+        "$2x - 9$",
+        "$x - 9x$",
+        "$x^2 - 9$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "Чисельник: $2x^2 - 18x = 2x(x - 9)$.",
+        "Скорочуємо на $2x$: $x - 9$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m07-evaluate",
+      "seed": 1000,
+      "stem": "Знайдіть значення виразу $\\dfrac{x^2 - 64}{x - 8} + 1$ при $x = 4$.",
+      "value": 13,
+      "steps": [
+        "$\\dfrac{(x - 8)(x + 8)}{x - 8} = x + 8$.",
+        "Вираз дорівнює $x + 9$; при $x = 4$: $4 + 9 = 13$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m07-evaluate",
+      "seed": 1031,
+      "stem": "Знайдіть значення виразу $\\dfrac{x^2 - 64}{x - 8} + 7$ при $x = 5$.",
+      "value": 20,
+      "steps": [
+        "$\\dfrac{(x - 8)(x + 8)}{x - 8} = x + 8$.",
+        "Вираз дорівнює $x + 15$; при $x = 5$: $5 + 15 = 20$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m07-evaluate",
+      "seed": 1062,
+      "stem": "Знайдіть значення виразу $\\dfrac{x^2 - 64}{x - 8} + 8$ при $x = 3$.",
+      "value": 19,
+      "steps": [
+        "$\\dfrac{(x - 8)(x + 8)}{x - 8} = x + 8$.",
+        "Вираз дорівнює $x + 16$; при $x = 3$: $3 + 16 = 19$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m07-evaluate",
+      "seed": 1093,
+      "stem": "Знайдіть значення виразу $\\dfrac{x^2 - 4}{x - 2} + 7$ при $x = -5$.",
+      "value": 4,
+      "steps": [
+        "$\\dfrac{(x - 2)(x + 2)}{x - 2} = x + 2$.",
+        "Вираз дорівнює $x + 9$; при $x = -5$: $-5 + 9 = 4$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m07-evaluate",
+      "seed": 1124,
+      "stem": "Знайдіть значення виразу $\\dfrac{x^2 - 1}{x - 1} + 2$ при $x = 8$.",
+      "value": 11,
+      "steps": [
+        "$\\dfrac{(x - 1)(x + 1)}{x - 1} = x + 1$.",
+        "Вираз дорівнює $x + 3$; при $x = 8$: $8 + 3 = 11$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m07-add",
+      "seed": 1000,
+      "stem": "Спростіть вираз $\\dfrac{1}{x - 8} - \\dfrac{1}{x + 8}$.",
+      "options": [
+        "$\\dfrac{2x}{x^2 - 64}$",
+        "$\\dfrac{16}{x^2 - 8}$",
+        "$\\dfrac{0}{x^2 - 64}$",
+        "$\\dfrac{16}{x^2 - 64}$",
+        "$\\dfrac{2}{2x}$"
+      ],
+      "correctIndex": 3,
+      "steps": [
+        "Спільний знаменник $(x - 8)(x + 8) = x^2 - 64$.",
+        "Чисельник: $(x + 8) - (x - 8) = 16$.",
+        "Відповідь: $\\dfrac{16}{x^2 - 64}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m07-add",
+      "seed": 1031,
+      "stem": "Спростіть вираз $\\dfrac{1}{x - 9} - \\dfrac{1}{x + 9}$.",
+      "options": [
+        "$\\dfrac{2x}{x^2 - 81}$",
+        "$\\dfrac{18}{x^2 - 9}$",
+        "$\\dfrac{18}{x^2 - 81}$",
+        "$\\dfrac{2}{2x}$",
+        "$\\dfrac{18}{x^2 + 81}$"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "Спільний знаменник $(x - 9)(x + 9) = x^2 - 81$.",
+        "Чисельник: $(x + 9) - (x - 9) = 18$.",
+        "Відповідь: $\\dfrac{18}{x^2 - 81}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m07-add",
+      "seed": 1062,
+      "stem": "Спростіть вираз $\\dfrac{1}{x - 8} + \\dfrac{1}{x + 8}$.",
+      "options": [
+        "$\\dfrac{16}{x^2 - 64}$",
+        "$\\dfrac{2x}{x^2 - 64}$",
+        "$\\dfrac{2}{2x}$",
+        "$\\dfrac{2x}{x^2 - 8}$",
+        "$\\dfrac{2}{x^2 - 64}$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "Спільний знаменник $(x - 8)(x + 8) = x^2 - 64$.",
+        "Чисельник: $(x + 8) + (x - 8) = 2x$.",
+        "Відповідь: $\\dfrac{2x}{x^2 - 64}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m07-add",
+      "seed": 1093,
+      "stem": "Спростіть вираз $\\dfrac{1}{x - 2} - \\dfrac{1}{x + 2}$.",
+      "options": [
+        "$\\dfrac{4}{x^2 + 4}$",
+        "$\\dfrac{4}{x^2 - 4}$",
+        "$\\dfrac{4}{x^2 - 2}$",
+        "$\\dfrac{0}{x^2 - 4}$",
+        "$\\dfrac{2}{2x}$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "Спільний знаменник $(x - 2)(x + 2) = x^2 - 4$.",
+        "Чисельник: $(x + 2) - (x - 2) = 4$.",
+        "Відповідь: $\\dfrac{4}{x^2 - 4}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m07-add",
+      "seed": 1124,
+      "stem": "Спростіть вираз $\\dfrac{1}{x - 9} - \\dfrac{1}{x + 9}$.",
+      "options": [
+        "$\\dfrac{18}{x^2 - 81}$",
+        "$\\dfrac{0}{x^2 - 81}$",
+        "$\\dfrac{18}{x^2 + 81}$",
+        "$\\dfrac{2}{2x}$",
+        "$\\dfrac{18}{x^2 - 9}$"
+      ],
+      "correctIndex": 0,
+      "steps": [
+        "Спільний знаменник $(x - 9)(x + 9) = x^2 - 81$.",
+        "Чисельник: $(x + 9) - (x - 9) = 18$.",
+        "Відповідь: $\\dfrac{18}{x^2 - 81}$."
+      ],
+      "points": 1
+    }
+  ]
+}
