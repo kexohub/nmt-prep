@@ -1,5 +1,10 @@
 import type { Prototype, Topic } from '../../engine/types';
-import { M, poly } from './tex';
+import { tnum } from '../../engine/format';
+import { n } from './fig';
+import { plot, yRange } from './graphs';
+import { M, poly, pt } from './tex';
+
+const fmt = (x: number) => n(x).replace('-', '−');
 
 const par = (x: number) => (x < 0 ? `(${x})` : `${x}`);
 
@@ -74,6 +79,14 @@ const tangentSlope: Prototype = {
       stem: `Знайдіть кутовий коефіцієнт дотичної до графіка функції ${M(`f(x) = ${f}`)} у точці з абсцисою ${M(`x_0 = ${x0}`)}.`,
       value: v,
       steps: [`$f'(x) = ${poly([[2, 'x'], [b, '']])}$.`, `$k = f'(${x0}) = 2 \\cdot ${par(x0)} ${b < 0 ? '-' : '+'} ${Math.abs(b)} = ${v}$.`],
+      solutionFigure: (() => {
+        const fx = (x: number) => x * x + b * x + c;
+        const y0 = fx(x0);
+        const tan = (x: number) => y0 + v * (x - x0);
+        const xr: [number, number] = [x0 - 3, x0 + 3];
+        const [lo, hi] = yRange(fx, xr[0], xr[1]);
+        return plot({ x: xr, y: [lo - 1, hi + 1], curves: [{ f: fx, from: xr[0], to: xr[1] }, { f: tan, from: xr[0], to: xr[1], bold: false }], marks: [{ at: [x0, y0], label: `k = ${fmt(v)}`, push: [v > 0 ? 1 : v < 0 ? -1 : 0, -1] }] });
+      })(),
     };
   },
 };
@@ -139,6 +152,57 @@ const product: Prototype = {
   },
 };
 
+const tangentGraph: Prototype = {
+  id: 'm21-tangent-graph',
+  topic: 'm21',
+  title: 'Похідна за графіком дотичної',
+  difficulty: 2,
+  rule: "$f'(x_0)$ дорівнює кутовому коефіцієнту дотичної: візьміть на дотичній дві точки з цілими координатами і поділіть зміну $y$ на зміну $x$: $k = \\dfrac{\\Delta y}{\\Delta x}$.",
+  trap: "Якщо дотична йде вниз (зліва направо), то $f'(x_0) < 0$. Ділимо $\\Delta y$ на $\\Delta x$, а не навпаки.",
+  generate(rng) {
+    for (;;) {
+      const x0 = rng.int(-2, 2);
+      const y0 = rng.int(-2, 2);
+      const dx = rng.pick([1, 2, 3, 4] as const);
+      const dy = rng.pick([-4, -3, -2, -1, 1, 2, 3, 4] as const);
+      const k = dy / dx;
+      if (Math.abs(k * 100 - Math.round(k * 100)) > 1e-9) continue;
+      const side = rng.next() < 0.5 ? 1 : -1;
+      const [x1, y1] = [x0 + side * dx, y0 + side * dy];
+      if (Math.abs(x1) > 5) continue;
+      const cq = rng.pick([0.35, 0.5, -0.35, -0.5] as const);
+      const cc = rng.pick([0, 0.06, -0.06] as const);
+      const f = (x: number) => y0 + k * (x - x0) + cq * (x - x0) ** 2 + cc * (x - x0) ** 3;
+      const tan = (x: number) => y0 + k * (x - x0);
+      const xr: [number, number] = [Math.min(x0, x1) - 2, Math.max(x0, x1) + 2];
+      const yr: [number, number] = [Math.min(y0, y1) - 2.5, Math.max(y0, y1) + 2.5];
+      const graph = { x: xr, y: yr, curves: [{ f, from: xr[0] - 1, to: xr[1] + 1 }, { f: tan, from: xr[0] - 1, to: xr[1] + 1, bold: false }] };
+      const [la, lb]: [number, number][] = side > 0 ? [[x0, y0], [x1, y1]] : [[x1, y1], [x0, y0]];
+      return {
+        kind: 'short_answer',
+        stem: `На рисунку зображено графік функції ${M('y = f(x)')} і дотичну до нього в точці з абсцисою ${M(`x_0 = ${x0}`)}. Знайдіть ${M(`f'(${x0})`)}.`,
+        value: k,
+        figure: plot({ ...graph, marks: [{ at: [x0, y0] }, { at: [x1, y1] }] }),
+        steps: [
+          `$f'(${x0})$ — це кутовий коефіцієнт дотичної.`,
+          `Дотична проходить через точки $${pt(la[0], la[1])}$ і $${pt(lb[0], lb[1])}$ (вершини клітинок).`,
+          `$k = \\dfrac{\\Delta y}{\\Delta x} = \\dfrac{${lb[1]} - ${par(la[1])}}{${lb[0]} - ${par(la[0])}} = \\dfrac{${lb[1] - la[1]}}{${lb[0] - la[0]}} = ${tnum(k)}$.`,
+          k < 0 ? 'Перевірка: дотична йде вниз, тож похідна від\'ємна.' : 'Перевірка: дотична йде вгору, тож похідна додатна.',
+        ],
+        solutionFigure: plot({
+          ...graph,
+          polys: [{ pts: [la, [lb[0], la[1]], lb], bold: false, dash: true }],
+          marks: [{ at: [x0, y0] }, { at: [x1, y1] }],
+          texts: [
+            { at: [(la[0] + lb[0]) / 2, la[1]], s: `Δx = ${lb[0] - la[0]}`, push: [0, dy > 0 ? -1 : 1], small: true },
+            { at: [lb[0], (la[1] + lb[1]) / 2], s: `Δy = ${fmt(lb[1] - la[1])}`, push: [1, 0], small: true },
+          ],
+        }),
+      };
+    }
+  },
+};
+
 export const topic21: Topic = {
   id: 'm21',
   subject: 'math',
@@ -156,5 +220,5 @@ export const topic21: Topic = {
     { name: 'Добуток', tex: "(uv)' = u'v + uv'" },
     { name: 'Частка', tex: "\\left(\\dfrac{u}{v}\\right)' = \\dfrac{u'v - uv'}{v^2}" },
   ],
-  prototypes: [powerValue, table, tangentSlope, velocity, product],
+  prototypes: [powerValue, table, tangentSlope, tangentGraph, velocity, product],
 };

@@ -1,5 +1,9 @@
 import type { Prototype, Topic } from '../../engine/types';
+import { n } from './fig';
+import { plot } from './graphs';
 import { M, poly, pt } from './tex';
+
+const fmt = (x: number) => n(x).replace('-', '−');
 
 const logDomain: Prototype = {
   id: 'm20-log-domain',
@@ -49,6 +53,11 @@ const trigRange: Prototype = {
       correct: M(ans),
       distractors: [M(`[-1;\\ 1]`), M(`[${-k};\\ ${k}]`), M(`[${b - 1};\\ ${b + 1}]`), M(`[${b};\\ ${b + k}]`), M(`(${b - k};\\ ${b + k})`), M(`[${b - 2 * k};\\ ${b + 2 * k}]`)],
       steps: [`$-1 \\le ${fn} \\le 1$, тому $${-k} \\le ${k === 1 ? '' : k}${fn} \\le ${k}$.`, `Додаємо $${b}$: $${b - k} \\le y \\le ${b + k}$.`, `$E(y) = ${ans}$.`],
+      solutionFigure: (() => {
+        const w = fn === '\\sin 2x' ? 2 : fn === '\\cos 3x' ? 3 : 1;
+        const g = fn.startsWith('\\sin') ? (x: number) => k * Math.sin(w * x) + b : (x: number) => k * Math.cos(w * x) + b;
+        return plot({ sketch: true, x: [0, 2 * Math.PI], y: [b - k - 0.5, b + k + 0.5], curves: [{ f: g, from: 0, to: 2 * Math.PI }], hlines: [b - k, b + k], yticks: [b - k, b + k] });
+      })(),
     };
   },
 };
@@ -104,6 +113,13 @@ const expPoint: Prototype = {
       correct: M(pt(x0, y0)),
       distractors: [M(pt(x0, y0 + 1)), M(pt(y0, x0)), M(pt(x0, a * x0 + b)), M(pt(x0 + 1, y0)), M(pt(0, b)), M(pt(x0, y0 - 1))],
       steps: [`Підставимо $x = ${x0}$: $y = ${a}^{${x0}}${b === 0 ? '' : b > 0 ? ` + ${b}` : ` - ${-b}`} = ${y0}$.`, `Точка $${pt(x0, y0)}$ лежить на графіку.`],
+      solutionFigure: plot({
+        x: [-2.5, x0 + 1],
+        y: [b - 1, Math.max(y0, b + 2) + 1],
+        curves: [{ f: (x) => a ** x + b, from: -3, to: x0 + 1 }],
+        hlines: [b],
+        marks: [{ at: [x0, y0], label: `(${x0}; ${fmt(y0)})`, push: [-1, 0.3], guides: 'x' }],
+      }),
     };
   },
 };
@@ -131,6 +147,50 @@ const monotone: Prototype = {
   },
 };
 
+/** Сім'ї графіків для задачі «впізнай формулу». */
+const FAMILIES = {
+  exp: { tex: (b: number) => `2^x${sh(b)}`, f: (b: number) => (x: number) => 2 ** x + b, x: [-4, 3] as [number, number], pts: [0, 1, 2], shifted: (b: number) => `2^{x${sh(b)}}`, how: 'зростає, ліворуч притискається до прямої', asym: true },
+  half: { tex: (b: number) => `\\left(\\dfrac{1}{2}\\right)^x${sh(b)}`, f: (b: number) => (x: number) => 0.5 ** x + b, x: [-3, 4] as [number, number], pts: [-2, -1, 0], shifted: (b: number) => `\\left(\\dfrac{1}{2}\\right)^{x${sh(b)}}`, how: 'спадає, праворуч притискається до прямої', asym: true },
+  log: { tex: (b: number) => `\\log_{2} x${sh(b)}`, f: (b: number) => (x: number) => Math.log2(x) + b, x: [-1, 8] as [number, number], pts: [1, 2, 4], shifted: (b: number) => `\\log_{2}(x${sh(b)})`, how: 'визначена лише для $x > 0$ і повільно зростає', asym: false },
+  sqrt: { tex: (b: number) => `\\sqrt{x}${sh(b)}`, f: (b: number) => (x: number) => Math.sqrt(x) + b, x: [-1, 8] as [number, number], pts: [0, 1, 4], shifted: (b: number) => `\\sqrt{x${sh(b)}}`, how: 'починається в точці з $x = 0$ і повільно зростає', asym: false },
+};
+function sh(b: number) {
+  return b === 0 ? '' : b > 0 ? ` + ${b}` : ` - ${-b}`;
+}
+
+const graphFormula: Prototype = {
+  id: 'm20-graph-formula',
+  topic: 'm20',
+  title: 'Формула функції за графіком',
+  difficulty: 2,
+  rule: 'Спершу впізнайте вид графіка: $2^x$ зростає, $\\left(\\frac{1}{2}\\right)^x$ спадає, $\\log_2 x$ і $\\sqrt{x}$ існують лише праворуч від осі $Oy$. Потім перевірте одну-дві точки графіка підстановкою.',
+  trap: 'Доданок $+b$ після функції зсуває графік угору (вниз), а $+b$ у показнику чи під знаком функції — ліворуч (праворуч).',
+  generate(rng) {
+    const key = rng.pick(['exp', 'half', 'log', 'sqrt'] as const);
+    const fam = FAMILIES[key];
+    let b = rng.int(-3, 3);
+    while (b === 0) b = rng.int(-3, 3);
+    const f = fam.f(b);
+    const ys = fam.pts.map(f);
+    const y: [number, number] = [Math.min(b, ...ys) - 1.5, Math.max(...ys) + 1.5];
+    const graph = { x: fam.x, y, curves: [{ f, from: fam.x[0], to: fam.x[1] }], hlines: fam.asym ? [b] : [] };
+    const others = (Object.keys(FAMILIES) as (keyof typeof FAMILIES)[]).filter((k) => k !== key).map((k) => M(`y = ${FAMILIES[k].tex(b)}`));
+    const [p0, p1] = [fam.pts[1], fam.pts[2]];
+    return {
+      kind: 'single_choice',
+      stem: 'Графік якої функції зображено на рисунку?',
+      correct: M(`y = ${fam.tex(b)}`),
+      distractors: [M(`y = ${fam.tex(-b)}`), M(`y = ${fam.shifted(b)}`), ...others],
+      figure: plot({ ...graph, marks: fam.pts.map((x) => ({ at: [x, f(x)] as [number, number] })) }),
+      steps: [
+        `Графік ${fam.how}${fam.asym ? ` $y = ${b}$` : ''}: це вид $y = ${fam.tex(0)}$, зсунутий на $${Math.abs(b)}$ ${b > 0 ? 'вгору' : 'вниз'}.`,
+        `Перевірка: при $x = ${p0}$ маємо $y = ${fmt(f(p0)).replace('−', '-')}$, при $x = ${p1}$ — $y = ${fmt(f(p1)).replace('−', '-')}$. Обидві точки є на графіку.`,
+      ],
+      solutionFigure: plot({ ...graph, marks: [p0, p1].map((x) => ({ at: [x, f(x)] as [number, number], label: `(${x}; ${fmt(f(x))})`, push: (key === 'half' ? [1, 1] : key === 'exp' ? [-1, 1] : [1, -1]) as [number, number] })) }),
+    };
+  },
+};
+
 export const topic20: Topic = {
   id: 'm20',
   subject: 'math',
@@ -146,5 +206,5 @@ export const topic20: Topic = {
     { name: 'Період', tex: 'T(\\sin kx) = \\dfrac{2\\pi}{k},\\quad T(\\operatorname{tg} kx) = \\dfrac{\\pi}{k}' },
     { name: 'Логарифм', tex: 'y = \\log_a x:\\ D(y) = (0;\\ +\\infty)' },
   ],
-  prototypes: [expPoint, logDomain, monotone, trigRange, period],
+  prototypes: [expPoint, logDomain, monotone, graphFormula, trigRange, period],
 };

@@ -1,5 +1,7 @@
 import { tnum } from '../../engine/format';
 import type { Prototype, Topic } from '../../engine/types';
+import type { P } from '../../engine/figure';
+import { brokenLine, frame, plot } from './graphs';
 import { M, poly } from './tex';
 
 const par = (x: number) => (x < 0 ? `(${x})` : `${x}`);
@@ -51,6 +53,18 @@ const definite: Prototype = {
         `Первісна: $F(x) = ${poly([[k / 2, 'x^2'], [c, 'x']])}$.`,
         `$F(${b}) - F(${a}) = ${tnum(F(b))} - ${par(F(a))} = ${tnum(v)}$.`,
       ],
+      solutionFigure: (() => {
+        const g = (x: number) => k * x + c;
+        const ys = [g(a), g(b), 0];
+        return plot({
+          x: [Math.min(a, 0) - 1, b + 1],
+          y: [Math.min(...ys) - 1, Math.max(...ys) + 1],
+          areas: [[[a, 0], [a, g(a)], [b, g(b)], [b, 0]]],
+          polys: [{ pts: [[Math.min(a, 0) - 1, g(Math.min(a, 0) - 1)], [b + 1, g(b + 1)]] }],
+          vlines: [a, b],
+          xticks: [a, b],
+        });
+      })(),
     };
   },
 };
@@ -71,6 +85,15 @@ const area: Prototype = {
       kind: 'short_answer',
       stem: `Обчисліть площу фігури, обмеженої лініями ${M(`y = ${f}`)}, ${M('y = 0')} і ${M(`x = ${a}`)}.`,
       value: S,
+      figure: plot({
+        sketch: true,
+        x: [-1, a + 1],
+        y: [-1, k * (a + 0.6) ** 2],
+        areas: [[[0, 0], ...Array.from({ length: 31 }, (_, i) => [(a * i) / 30, k * ((a * i) / 30) ** 2] as P), [a, 0]]],
+        curves: [{ f: (x) => k * x * x, from: -1, to: a + 1 }],
+        polys: [{ pts: [[a, 0], [a, k * (a + 0.6) ** 2]], bold: false }],
+        texts: [{ at: [a, 0], s: `x = ${a}`, push: [1, -1], small: true }, { at: [a / 2, k * (a / 2) ** 2], s: `y = ${k === 1 ? '' : k}x²`, push: [-1, 1], small: true }],
+      }),
       steps: [`$S = \\displaystyle\\int_0^{${a}} ${f}\\,dx = ${k === 1 ? '' : k}\\dfrac{x^3}{3}\\Big|_0^{${a}} = ${k === 1 ? '' : `${k} \\cdot `}\\dfrac{${a ** 3}}{3} = ${S}$.`],
     };
   },
@@ -97,6 +120,38 @@ const constantC: Prototype = {
   },
 };
 
+const integralGraph: Prototype = {
+  id: 'm23-integral-graph',
+  topic: 'm23',
+  title: 'Інтеграл за графіком',
+  difficulty: 3,
+  rule: 'Інтеграл $\\displaystyle\\int_a^b f(x)\\,dx$ — це площа між графіком і віссю $Ox$: частини над віссю беремо з «+», під віссю — з «−». Для ламаної це сума площ трапецій і трикутників: на кожній ділянці $\\dfrac{f(\\text{ліва}) + f(\\text{права})}{2} \\cdot \\text{довжина}$.',
+  trap: 'Площа частини під віссю $Ox$ входить в інтеграл з мінусом.',
+  generate(rng) {
+    for (;;) {
+      const pts = brokenLine(rng, 3, 3);
+      const pieces = pts.slice(0, -1).map((p, i) => ({ l: p[0], r: pts[i + 1][0], ya: p[1], yb: pts[i + 1][1] }));
+      const parts = pieces.map((s) => ((s.ya + s.yb) / 2) * (s.r - s.l));
+      const v = parts.reduce((x, y) => x + y, 0);
+      if (v === 0) continue;
+      const [a, b] = [pts[0][0], pts[pts.length - 1][0]];
+      const graph = { ...frame(pts), polys: [{ pts }], marks: [{ at: pts[0] }, { at: pts[pts.length - 1] }] };
+      return {
+        kind: 'short_answer',
+        stem: `На рисунку зображено графік функції ${M('y = f(x)')}, визначеної на відрізку ${M(`[${a};\\ ${b}]`)} (ламана). Обчисліть ${M(`\\displaystyle\\int_{${a}}^{${b}} f(x)\\,dx`)}.`,
+        value: v,
+        figure: plot(graph),
+        steps: [
+          'Розбиваємо відрізок на ділянки між вершинами ламаної; на кожній інтеграл дорівнює $\\dfrac{f(\\text{ліва}) + f(\\text{права})}{2} \\cdot \\text{довжина}$ (площа трапеції; під віссю — з мінусом).',
+          ...pieces.map((s, i) => `$[${s.l};\\ ${s.r}]$: $\\dfrac{${s.ya} + ${par(s.yb)}}{2} \\cdot ${s.r - s.l} = ${tnum(parts[i])}$.`),
+          `Разом: $${parts.map((x, i) => (i && x >= 0 ? `+ ${tnum(x)}` : i ? `- ${tnum(-x)}` : tnum(x))).join(' ')} = ${tnum(v)}$.`,
+        ],
+        solutionFigure: plot({ ...graph, areas: [[[a, 0], ...pts, [b, 0]]] }),
+      };
+    }
+  },
+};
+
 export const topic23: Topic = {
   id: 'm23',
   subject: 'math',
@@ -112,5 +167,5 @@ export const topic23: Topic = {
     { name: 'Тригонометричні', tex: '\\int \\sin x\\,dx = -\\cos x + C,\\quad \\int \\cos x\\,dx = \\sin x + C' },
     { name: 'Ньютон — Лейбніц', tex: '\\int_a^b f(x)\\,dx = F(b) - F(a)' },
   ],
-  prototypes: [antiderivative, definite, constantC, area],
+  prototypes: [antiderivative, definite, integralGraph, constantC, area],
 };

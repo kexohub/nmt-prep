@@ -4,6 +4,8 @@ import { figurePoints, type Figure as Fig, type P } from '../engine/figure';
 const MAX_W = 320;
 const MAX_H = 230;
 const PAD = 30;
+const BIG_W = 340;
+const BIG_H = 300;
 
 type V = [number, number];
 const sub = (a: V, b: V): V => [a[0] - b[0], a[1] - b[1]];
@@ -26,7 +28,8 @@ export function render(fig: Fig): string {
   const xs = pts.map((p) => p[0]);
   const ys = pts.map((p) => p[1]);
   const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-  const k = Math.min((MAX_W - 2 * PAD) / Math.max(x1 - x0, 1e-9), (MAX_H - 2 * PAD) / Math.max(y1 - y0, 1e-9));
+  const [mw, mh] = fig.big ? [BIG_W, BIG_H] : [MAX_W, MAX_H];
+  const k = Math.min((mw - 2 * PAD) / Math.max(x1 - x0, 1e-9), (mh - 2 * PAD) / Math.max(y1 - y0, 1e-9));
   const W = (x1 - x0) * k + 2 * PAD;
   const H = (y1 - y0) * k + 2 * PAD;
   const S = (p: P): V => [PAD + (p[0] - x0) * k, PAD + (y1 - p[1]) * k];
@@ -53,13 +56,15 @@ export function render(fig: Fig): string {
     out.push(`<text class="small" x="${f(ay1[0] + 8)}" y="${f(ay1[1] + 4)}">y</text>`);
     out.push(`<text class="small" x="${f(o[0] - 4)}" y="${f(o[1] + 14)}" text-anchor="end">0</text>`);
     out.push(`<text class="small" x="${f(one[0])}" y="${f(one[1] + 14)}" text-anchor="middle">1</text>`);
+    const oneY = S([0, 1]);
+    if (y[1] >= 1) out.push(`<text class="small" x="${f(oneY[0] - 5)}" y="${f(oneY[1])}" text-anchor="end" dominant-baseline="central">1</text>`);
   }
 
   for (const it of fig.items) {
     switch (it.t) {
       case 'line': {
         const d = it.pts.map((p, i) => `${i ? 'L' : 'M'}${f(S(p)[0])} ${f(S(p)[1])}`).join(' ') + (it.closed ? ' Z' : '');
-        out.push(`<path d="${d}" class="${it.fill ? 'shape fill' : 'shape'}${it.bold ? ' bold' : ''}"${dash(it.dash)}/>`);
+        out.push(`<path d="${d}" class="${it.area ? 'shape area' : it.fill ? 'shape fill' : 'shape'}${it.bold ? ' bold' : ''}"${dash(it.dash)}/>`);
         break;
       }
       case 'circle': {
@@ -125,13 +130,13 @@ export function render(fig: Fig): string {
       }
       case 'dot': {
         const c = S(it.at);
-        out.push(`<circle cx="${f(c[0])}" cy="${f(c[1])}" r="3" class="dot"/>`);
+        out.push(`<circle cx="${f(c[0])}" cy="${f(c[1])}" r="${it.open ? 3.5 : 3}" class="${it.open ? 'dot open' : 'dot'}"/>`);
         break;
       }
       case 'arrow': {
         const a = S(it.a);
         const b = S(it.b);
-        out.push(`<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" class="shape" marker-end="url(#arr)"/>`);
+        out.push(`<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" class="${it.axis ? 'axis' : 'shape'}" marker-end="url(#arr)"/>`);
         break;
       }
       case 'text': {
@@ -139,7 +144,7 @@ export function render(fig: Fig): string {
         let anchor = 'middle';
         if (it.push) {
           const d = dir(it.push);
-          at = add(at, mul(d, 13));
+          at = add(at, mul(d, it.off ?? 13));
           anchor = d[0] > 0.35 ? 'start' : d[0] < -0.35 ? 'end' : 'middle';
         }
         out.push(`<text x="${f(at[0])}" y="${f(at[1])}" text-anchor="${anchor}" dominant-baseline="central"${it.small ? ' class="small"' : ''}>${esc(it.s)}</text>`);

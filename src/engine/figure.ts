@@ -6,7 +6,8 @@ export type P = [number, number];
 
 export type FigItem =
   /** Ламана або многокутник. */
-  | { t: 'line'; pts: P[]; closed?: boolean; dash?: boolean; bold?: boolean; fill?: boolean }
+  /** Ламана або многокутник; area — зафарбована область без контуру. */
+  | { t: 'line'; pts: P[]; closed?: boolean; dash?: boolean; bold?: boolean; fill?: boolean; area?: boolean }
   | { t: 'circle'; c: P; r: number; dash?: boolean; fill?: boolean }
   /** Еліпс (основи циліндра, конуса). part: 'front' — нижня половина, 'back' — верхня. */
   | { t: 'ellipse'; c: P; rx: number; ry: number; dash?: boolean; part?: 'all' | 'front' | 'back' }
@@ -14,15 +15,19 @@ export type FigItem =
   | { t: 'angle'; v: P; a: P; b: P; right?: boolean; n?: 1 | 2 | 3; label?: string; size?: number; /** Де підпис: частка кута від a до b (типово 0,5). */ lpos?: number }
   /** Позначки рівних відрізків. */
   | { t: 'tick'; a: P; b: P; n: 1 | 2 | 3 }
-  | { t: 'dot'; at: P }
-  | { t: 'arrow'; a: P; b: P }
+  /** Точка; open — порожня (точка не належить графіку). */
+  | { t: 'dot'; at: P; open?: boolean }
+  /** Стрілка; axis — тонка, як вісь координат. */
+  | { t: 'arrow'; a: P; b: P; axis?: boolean }
   /** Підпис. push — напрямок (у математичних координатах), у який зсунути текст від точки at. */
-  | { t: 'text'; at: P; s: string; push?: P; small?: boolean };
+  | { t: 'text'; at: P; s: string; push?: P; small?: boolean; /** Відступ від точки в пікселях (типово 13). */ off?: number };
 
 export type Figure = {
   items: FigItem[];
   /** Сітка з осями координат (для задач на координатній площині). */
   grid?: { x: [number, number]; y: [number, number] };
+  /** Більший розмір (графіки функцій). */
+  big?: boolean;
 };
 
 /** Усі опорні точки малюнка — для масштабування і перевірок. */

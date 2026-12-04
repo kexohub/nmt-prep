@@ -172,6 +172,8 @@ h3 { font-size: 1rem; margin: 20px 0 6px; }
 .figure .shape.bold { stroke: var(--accent); stroke-width: 2.4; }
 .figure .mark { fill: none; stroke: var(--accent); stroke-width: 1.6; }
 .figure .dot { fill: var(--text); }
+.figure .dot.open { fill: var(--card, #fff); stroke: var(--text); stroke-width: 1.6; }
+.figure .shape.area { fill: var(--accent-soft); stroke: none; }
 .figure .arrowhead { fill: var(--text); }
 .figure .grid { stroke: var(--line); stroke-width: 1; }
 .figure .axis { stroke: var(--muted, #888); stroke-width: 1.4; }

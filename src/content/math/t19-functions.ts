@@ -1,4 +1,8 @@
 import type { Prototype, Topic } from '../../engine/types';
+import type { P } from '../../engine/figure';
+import { tnum } from '../../engine/format';
+import { n } from './fig';
+import { brokenLine, brokenZeros, frame, plot } from './graphs';
 import { M, poly, pt } from './tex';
 
 const nonZero = (rng: { int(a: number, b: number): number }, min: number, max: number) => {
@@ -51,6 +55,7 @@ const linZero: Prototype = {
         correct: M(pt(r, 0)),
         distractors: [M(pt(0, r)), M(pt(-r, 0)), M(pt(0, b)), M(pt(b, 0)), M(pt(0, -r)), M(pt(k, 0))],
         steps: [`На осі $Ox$ маємо $y = 0$: $${f} = 0$.`, `$${k === 1 ? '' : k === -1 ? '-' : k}x = ${-b}$, звідки $x = ${r}$.`, `Точка $${pt(r, 0)}$.`],
+        solutionFigure: lineFig(k, b, [r, 0], fmt2(r, 0)),
       };
     }
     return {
@@ -59,6 +64,7 @@ const linZero: Prototype = {
       correct: M(pt(0, b)),
       distractors: [M(pt(b, 0)), M(pt(0, k)), M(pt(r, 0)), M(pt(0, -b)), M(pt(0, r)), M(pt(k, b))],
       steps: [`На осі $Oy$ маємо $x = 0$: $y = ${k} \\cdot 0 ${b > 0 ? '+' : '-'} ${Math.abs(b)} = ${b}$.`, `Точка $${pt(0, b)}$.`],
+      solutionFigure: lineFig(k, b, [0, b], fmt2(0, b)),
     };
   },
 };
@@ -81,6 +87,13 @@ const slope: Prototype = {
       stem: `Графік лінійної функції ${M('y = kx + b')} проходить через точки ${M(`A${pt(x1, y1)}`)} і ${M(`B${pt(x2, y2)}`)}. Знайдіть ${M('k')}.`,
       value: k,
       steps: [`$k = \\dfrac{${y2} - ${par(y1)}}{${x2} - ${par(x1)}} = \\dfrac{${y2 - y1}}{${x2 - x1}} = ${k}$.`],
+      solutionFigure: plot({
+        x: [x1 - 1, x2 + 1],
+        y: [Math.min(y1, y2) - 1, Math.max(y1, y2) + 1],
+        polys: [{ pts: [[x1 - 1, y1 - k], [x2 + 1, y2 + k]] }, { pts: [[x1, y1], [x2, y1], [x2, y2]], bold: false, dash: true }],
+        marks: [{ at: [x1, y1], label: 'A', push: [-1, k > 0 ? 1 : -1] }, { at: [x2, y2], label: 'B', push: [1, k > 0 ? -1 : 1] }],
+        texts: [{ at: [(x1 + x2) / 2, y1], s: `Δx = ${x2 - x1}`, push: [0, k > 0 ? -1 : 1], small: true }, { at: [x2, (y1 + y2) / 2], s: `Δy = ${fmt(y2 - y1)}`, push: [1, 0], small: true }],
+      }),
     };
   },
 };
@@ -114,6 +127,7 @@ const vertex: Prototype = {
         `$y_0 = ${a} \\cdot ${par(p)}^2 + ${par(b)} \\cdot ${par(p)} + ${par(c)} = ${q}$.`,
         `Вершина: $${pt(p, q)}$.`,
       ],
+      solutionFigure: parabolaFig(a, p, q),
     };
   },
 };
@@ -142,6 +156,7 @@ const range: Prototype = {
           a > 0 ? `$a = ${a} > 0$, вітки вгору, тому найменше значення $${q}$.` : `$a = ${a} < 0$, вітки вниз, тому найбільше значення $${q}$.`,
           `$E(y) = ${ans}$.`,
         ],
+        solutionFigure: parabolaFig(a, p, q, { hline: true }),
       };
     }
   },
@@ -204,6 +219,158 @@ const monotone: Prototype = {
         a > 0 ? 'Вітки вгору: ліворуч від вершини функція спадає, праворуч — зростає.' : 'Вітки вниз: ліворуч від вершини функція зростає, праворуч — спадає.',
         `Отже, функція ${grows ? 'зростає' : 'спадає'} на $${ans}$.`,
       ],
+      solutionFigure: parabolaFig(a, p, q, { vline: true }),
+    };
+  },
+};
+
+/** Парабола y = a(x − p)² + q на клітинках, з вершиною. */
+function parabolaFig(a: number, p: number, q: number, extra: { hline?: boolean; vline?: boolean } = {}) {
+  const f = (x: number) => a * (x - p) ** 2 + q;
+  return plot({
+    x: [p - 3.2, p + 3.2],
+    y: a > 0 ? [Math.min(q, 0) - 1, Math.max(q, 0) + 6] : [Math.min(q, 0) - 6, Math.max(q, 0) + 1],
+    curves: [{ f, from: p - 4, to: p + 4 }],
+    marks: [{ at: [p, q], label: `(${p}; ${q})`, push: a > 0 ? [1, -1] : [1, 1], guides: !extra.hline && !extra.vline }],
+    hlines: extra.hline ? [q] : [],
+    vlines: extra.vline ? [p] : [],
+  });
+}
+
+const fmt = (x: number) => n(x).replace('-', '−');
+const fmt2 = (x: number, y: number) => `(${fmt(x)}; ${fmt(y)})`;
+
+/** Пряма y = kx + b з позначеною точкою. */
+function lineFig(k: number, b: number, at: P, label: string) {
+  const xr: [number, number] = [Math.min(at[0], 0) - 2, Math.max(at[0], 0) + 2];
+  const ys = [k * xr[0] + b, k * xr[1] + b];
+  return plot({ x: xr, y: [Math.min(...ys), Math.max(...ys)], polys: [{ pts: [[xr[0], ys[0]], [xr[1], ys[1]]] }], marks: [{ at, label, push: [k > 0 ? -1 : 1, 1] }] });
+}
+
+const graphRead: Prototype = {
+  id: 'm19-graph-read',
+  topic: 'm19',
+  title: 'Читаємо графік функції',
+  difficulty: 1,
+  rule: 'Значення $f(x_0)$ — це ордината ($y$) точки графіка з абсцисою $x_0$. Нулі функції — абсциси точок, де графік перетинає або торкається осі $Ox$.',
+  trap: 'Не плутайте $x$ і $y$: $f(x_0)$ шукаємо по вертикалі, над (під) точкою $x_0$ на осі $Ox$.',
+  generate(rng) {
+    const pts = brokenLine(rng, 4);
+    const [a, b] = [pts[0][0], pts[pts.length - 1][0]];
+    const ys = pts.map((p) => p[1]);
+    const zeros = brokenZeros(pts);
+    const kind = rng.pick(['value', 'value', 'max', 'min', 'zeros'] as const);
+    const graph = { ...frame(pts), polys: [{ pts }], marks: [{ at: pts[0] }, { at: pts[pts.length - 1] }] };
+    const stem0 = `На рисунку зображено графік функції ${M('y = f(x)')}, визначеної на відрізку ${M(`[${a};\\ ${b}]`)}.`;
+    const figure = plot(graph);
+    if (kind === 'value') {
+      const [x0, v] = pts[rng.int(1, pts.length - 1)];
+      return {
+        kind: 'short_answer',
+        stem: `${stem0} Знайдіть ${M(`f(${x0})`)}.`,
+        value: v,
+        figure,
+        steps: [`Знаходимо на осі $Ox$ точку $x = ${x0}$ і йдемо ${v >= 0 ? 'вгору' : 'вниз'} до графіка.`, `Точка графіка: $${pt(x0, v)}$, тому $f(${x0}) = ${v}$.`],
+        solutionFigure: plot({ ...graph, marks: [...graph.marks, { at: [x0, v], label: fmt2(x0, v), guides: true }] }),
+      };
+    }
+    if (kind === 'zeros') {
+      const zs = zeros.map((z) => `$${tnum(z)}$`).join(', ');
+      return {
+        kind: 'short_answer',
+        stem: `${stem0} Скільки нулів має функція?`,
+        value: zeros.length,
+        figure,
+        steps: [zeros.length ? `Графік перетинає (або торкається) вісь $Ox$ у точках з абсцисами ${zs}.` : 'Графік не перетинає вісь $Ox$.', `Нулів: $${zeros.length}$.`],
+        solutionFigure: plot({ ...graph, marks: [...graph.marks, ...zeros.map((z) => ({ at: [z, 0] as P }))] }),
+      };
+    }
+    const v = kind === 'max' ? Math.max(...ys) : Math.min(...ys);
+    const at = pts.find((p) => p[1] === v)!;
+    return {
+      kind: 'short_answer',
+      stem: `${stem0} Знайдіть ${kind === 'max' ? 'найбільше' : 'найменше'} значення функції.`,
+      value: v,
+      figure,
+      steps: [`${kind === 'max' ? 'Найвища' : 'Найнижча'} точка графіка: $${pt(at[0], v)}$.`, `Значення функції — це $y$, тому відповідь $${v}$ (а не $x = ${at[0]}$).`],
+      solutionFigure: plot({ ...graph, marks: [...graph.marks, { at, label: fmt2(at[0], v), guides: true, push: kind === 'max' ? [0, 1] : [0, -1] }] }),
+    };
+  },
+};
+
+const graphMonotone: Prototype = {
+  id: 'm19-graph-monotone',
+  topic: 'm19',
+  title: 'Проміжки монотонності за графіком',
+  difficulty: 2,
+  rule: 'Функція зростає там, де графік іде вгору (зліва направо), і спадає, де йде вниз. Проміжок записуємо значеннями $x$.',
+  trap: 'Проміжок — це значення $x$ (по горизонталі), а не $y$.',
+  generate(rng) {
+    const pts = brokenLine(rng, 4);
+    const [a, b] = [pts[0][0], pts[pts.length - 1][0]];
+    const grows = rng.next() < 0.5;
+    const pieces = pts.slice(0, -1).map((p, i) => ({ l: p[0], r: pts[i + 1][0], up: pts[i + 1][1] > p[1], y: [Math.min(p[1], pts[i + 1][1]), Math.max(p[1], pts[i + 1][1])] }));
+    const good = pieces.filter((s) => s.up === grows);
+    const right = rng.pick(good);
+    const iv = (l: number, r: number) => M(`[${l};\\ ${r}]`);
+    // Хибний варіант не може бути частиною правильної ділянки, бо тоді він теж правильний.
+    const inside = (l: number, r: number) => good.some((s) => l >= s.l && r <= s.r);
+    const cand: [number, number][] = [
+      ...pieces.filter((s) => s.up !== grows).map((s) => [s.l, s.r] as [number, number]),
+      [right.y[0], right.y[1]],
+      [a, b],
+      [right.l - 1, right.r],
+      [right.l, right.r + 1],
+      [Math.min(right.l, pts[0][0]), Math.max(right.r, 0)],
+    ];
+    const distractors = cand.filter(([l, r]) => l < r && !inside(l, r)).map(([l, r]) => iv(l, r));
+    const graph = { ...frame(pts), polys: [{ pts }], marks: [{ at: pts[0] }, { at: pts[pts.length - 1] }] };
+    return {
+      kind: 'single_choice',
+      stem: `На рисунку зображено графік функції ${M('y = f(x)')}, визначеної на відрізку ${M(`[${a};\\ ${b}]`)}. Укажіть проміжок, на якому функція ${grows ? 'зростає' : 'спадає'}.`,
+      correct: iv(right.l, right.r),
+      distractors,
+      figure: plot(graph),
+      steps: [
+        `Ідемо по графіку зліва направо: від $x = ${right.l}$ до $x = ${right.r}$ графік ${grows ? 'піднімається' : 'опускається'}.`,
+        `Отже, функція ${grows ? 'зростає' : 'спадає'} на $[${right.l};\\ ${right.r}]$.`,
+      ],
+      solutionFigure: plot({ ...graph, vlines: [right.l, right.r], marks: [...graph.marks, { at: pts.find((p) => p[0] === right.l)! }, { at: pts.find((p) => p[0] === right.r)! }] }),
+    };
+  },
+};
+
+const lineGraph: Prototype = {
+  id: 'm19-line-graph',
+  topic: 'm19',
+  title: 'Формула прямої за графіком',
+  difficulty: 2,
+  rule: 'У формулі $y = kx + b$ число $b$ — точка перетину з віссю $Oy$, а $k$ — на скільки змінюється $y$, коли $x$ збільшується на 1 (вгору — плюс, вниз — мінус).',
+  trap: 'Якщо пряма йде вниз (зліва направо), то $k < 0$.',
+  generate(rng) {
+    const k = rng.pick([-3, -2, -1, 1, 2, 3] as const);
+    const b = nonZero(rng, -4, 4);
+    const f = (x: number) => k * x + b;
+    const F = (kk: number, bb: number) => M(`y = ${poly([[kk, 'x'], [bb, '']])}`);
+    const xr: [number, number] = [-4, 4];
+    const ylo = Math.max(-7, Math.min(f(-4), f(4)));
+    const yhi = Math.min(7, Math.max(f(-4), f(4)));
+    const xa = (ylo - b) / k;
+    const xb = (yhi - b) / k;
+    const line = { pts: [[Math.min(xa, xb), f(Math.min(xa, xb))], [Math.max(xa, xb), f(Math.max(xa, xb))]] as P[] };
+    const graph = { x: xr, y: [ylo, yhi] as [number, number], polys: [line] };
+    return {
+      kind: 'single_choice',
+      stem: 'На рисунку зображено графік лінійної функції. Укажіть формулу, якою її задано.',
+      correct: F(k, b),
+      distractors: [F(-k, b), F(k, -b), F(-k, -b), F(b, k), F(k, 0), F(k + Math.sign(k), b)],
+      figure: plot({ ...graph, marks: [{ at: [0, b] }, { at: [1, k + b] }] }),
+      steps: [
+        `Пряма перетинає вісь $Oy$ у точці $${pt(0, b)}$, тому $b = ${b}$.`,
+        `Коли $x$ збільшується від 0 до 1, $y$ змінюється від $${b}$ до $${k + b}$, тобто на $${k}$. Отже, $k = ${k}$.`,
+        `$y = ${poly([[k, 'x'], [b, '']])}$.`,
+      ],
+      solutionFigure: plot({ ...graph, polys: [line, { pts: [[0, b], [1, b], [1, k + b]], bold: false, dash: true }], marks: [{ at: [0, b], label: `b = ${fmt(b)}`, push: [-1, 0] }, { at: [1, k + b] }], texts: [{ at: [1, b + k / 2], s: `k = ${fmt(k)}`, push: [1, 0] }] }),
     };
   },
 };
@@ -224,5 +391,5 @@ export const topic19: Topic = {
     { name: 'Вершина параболи', tex: 'x_0 = -\\dfrac{b}{2a},\\quad y_0 = y(x_0)' },
     { name: 'Вигляд через вершину', tex: 'y = a(x - x_0)^2 + y_0' },
   ],
-  prototypes: [linValue, linZero, slope, domain, vertex, range, monotone],
+  prototypes: [linValue, linZero, slope, graphRead, lineGraph, domain, graphMonotone, vertex, range, monotone],
 };
