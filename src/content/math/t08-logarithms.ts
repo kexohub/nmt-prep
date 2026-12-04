@@ -1,4 +1,4 @@
-import { num } from '../../engine/format';
+import { num, tnum } from '../../engine/format';
 import type { Prototype, Topic } from '../../engine/types';
 import { frac, M } from './tex';
 
@@ -13,15 +13,39 @@ const value: Prototype = {
   rule: '$\\log_a b = c \\iff a^c = b$: логарифм — це показник степеня, до якого треба піднести основу, щоб отримати число.',
   trap: '$\\log_2 \\dfrac{1}{8} = -3$, бо $2^{-3} = \\dfrac{1}{8}$; логарифм дробу, меншого за 1, від\'ємний (для основи більшої за 1).',
   generate(rng) {
-    const a = rng.pick([2, 3, 4, 5, 10] as const);
-    const maxN = a === 2 ? 6 : a === 10 ? 4 : 3;
-    const n = rng.int(-2, maxN);
-    const arg = n >= 0 ? `${a ** n}` : `\\dfrac{1}{${a ** -n}}`;
+    const a = rng.pick([2, 3, 4, 5, 6, 7, 8, 9, 10] as const);
+    const maxN = a === 2 ? 7 : a === 10 ? 5 : a <= 5 ? 4 : 3;
+    const form = rng.pick(['int', 'int', 'int', 'root', 'inv'] as const);
+    if (form === 'root') {
+      // log_a √a = 1/2, log_a (a√a) = 3/2, log_a (1/√a) = −1/2
+      const [arg, v] = rng.pick([[`\\sqrt{${a}}`, 0.5], [`${a}\\sqrt{${a}}`, 1.5], [`\\dfrac{1}{\\sqrt{${a}}}`, -0.5]] as const);
+      return {
+        kind: 'short_answer',
+        stem: `Обчисліть ${M(`${log(a)}${arg}`)}.`,
+        value: v,
+        steps: [`$${arg} = ${a}^{${tnum(v)}}$ (корінь — це степінь $\\dfrac{1}{2}$).`, `Отже, $${log(a)}${arg} = ${tnum(v)}$.`],
+      };
+    }
+    if (form === 'inv' && a <= 5) {
+      // log_{1/a} a^n = −n
+      const n = rng.pick([-2, -1, 1, 2, 3, 4].filter((k) => k <= maxN));
+      const arg = n > 0 ? `${a ** n}` : `\\dfrac{1}{${a ** -n}}`;
+      return {
+        kind: 'short_answer',
+        stem: `Обчисліть ${M(`\\log_{\\frac{1}{${a}}} ${arg}`)}.`,
+        value: -n,
+        steps: [`$\\dfrac{1}{${a}} = ${a}^{-1}$, а $${arg} = ${a}^{${n}}$.`, `$\\left(${a}^{-1}\\right)^{${-n}} = ${a}^{${n}}$, тому відповідь $${-n}$.`],
+      };
+    }
+    const n = rng.int(a ** 3 > 1000 ? -2 : -3, maxN);
+    // від'ємний степінь 2, 4, 5, 10 можна записати десятковим дробом
+    const dec = n < 0 && [2, 4, 5, 10].includes(a) && rng.next() < 0.5;
+    const arg = n >= 0 ? `${a ** n}` : dec ? tnum(a ** n, 6) : `\\dfrac{1}{${a ** -n}}`;
     return {
       kind: 'short_answer',
       stem: `Обчисліть ${M(`${log(a)}${arg}`)}.`,
       value: n,
-      steps: [`$${arg} = ${a}^{${n}}$${n === 0 ? ' (будь-яке число в нульовому степені дорівнює 1)' : ''}.`, `Отже, $${log(a)}${arg} = ${n}$.`],
+      steps: [`$${arg} = ${dec ? `\\dfrac{1}{${a ** -n}} = ` : ''}${a}^{${n}}$${n === 0 ? ' (будь-яке число в нульовому степені дорівнює 1)' : ''}.`, `Отже, $${log(a)}${arg} = ${n}$.`],
     };
   },
 };
@@ -92,17 +116,21 @@ const changeBase: Prototype = {
   trap: 'Чисельник — показник числа, знаменник — показник основи, не навпаки.',
   generate(rng) {
     for (;;) {
-      const c = rng.pick([2, 3] as const);
-      const m = rng.int(2, c === 2 ? 4 : 2);
-      const n = rng.int(1, c === 2 ? 6 : 4);
-      if (n % m === 0) continue;
+      const c = rng.pick([2, 2, 3, 5, 7] as const);
+      const lim = { 2: [5, 10], 3: [4, 6], 5: [3, 4], 7: [2, 3] }[c];
+      const m = rng.int(2, lim[0]);
+      const n = rng.int(1, lim[1]);
+      if (n % m === 0 || c ** m > 1000 || c ** n > 100000) continue;
       const v = n / m;
       if (!Number.isInteger(v * 100)) continue;
+      const neg = rng.next() < 0.3;
+      const arg = neg ? `\\dfrac{1}{${c ** n}}` : `${c ** n}`;
+      const sn = neg ? -n : n;
       return {
         kind: 'short_answer',
-        stem: `Обчисліть ${M(`\\log_{${c ** m}} ${c ** n}`)}.`,
-        value: v,
-        steps: [`$${c ** m} = ${c}^{${m}}$, $${c ** n} = ${c}^{${n}}$.`, `$\\log_{${c}^{${m}}} ${c}^{${n}} = \\dfrac{${n}}{${m}} = ${frac(n, m)}$.`, `Десятковим дробом: $${num(v).replace(',', '{,}')}$.`],
+        stem: `Обчисліть ${M(`\\log_{${c ** m}} ${arg}`)}.`,
+        value: neg ? -v : v,
+        steps: [`$${c ** m} = ${c}^{${m}}$, $${arg} = ${c}^{${sn}}$.`, `$\\log_{${c}^{${m}}} ${c}^{${sn}} = ${neg ? '-' : ''}${frac(n, m)}$.`, `Десятковим дробом: $${tnum(neg ? -v : v)}$.`],
       };
     }
   },

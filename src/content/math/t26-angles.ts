@@ -1,3 +1,4 @@
+import { tnum } from '../../engine/format';
 import type { Prototype, Topic } from '../../engine/types';
 import { adjacentFig, bisectorFig, clockFig, parallelFig } from './figs-plane';
 import { M } from './tex';
@@ -80,25 +81,29 @@ const clock: Prototype = {
   rule: 'Циферблат — $360^\\circ$ на 12 поділок: між сусідніми цифрами $30^\\circ$. Годинна стрілка за хвилину проходить $0{,}5^\\circ$.',
   trap: 'О пів на якусь годину годинна стрілка стоїть посередині між цифрами, а не на цифрі.',
   generate(rng) {
-    const h = rng.int(1, 11);
-    const half = rng.next() < 0.5;
-    const m = half ? 30 : 0;
-    const hourAngle = h * 30 + m * 0.5;
+    const m = rng.pick([0, 0, 10, 15, 20, 30, 30, 40, 45, 50] as const);
+    const h = m === 0 ? rng.int(1, 11) : rng.int(1, 12);
+    const h12 = h % 12;
+    const hourAngle = h12 * 30 + m * 0.5;
     const minAngle = m * 6;
-    let v = Math.abs(hourAngle - minAngle);
-    if (v > 180) v = 360 - v;
+    const raw = Math.abs(hourAngle - minAngle);
+    const v = raw > 180 ? 360 - raw : raw;
+    const less = raw > 180 ? `; це більше за $180^\\circ$, тож менший кут $360^\\circ - ${tnum(raw)}^\\circ = ${tnum(v)}^\\circ$` : '';
     return {
       kind: 'short_answer',
-      stem: `Який кут (у градусах) утворюють годинна і хвилинна стрілки о ${h}:${half ? '30' : '00'}? Укажіть менший із кутів.`,
+      stem: `Який кут (у градусах) утворюють годинна і хвилинна стрілки о ${h}:${m === 0 ? '00' : m}? Укажіть менший із кутів.`,
       figure: clockFig(h, m),
       value: v,
       unit: '°',
-      steps: half
-        ? [`Хвилинна стрілка — на 6 (кут $180^\\circ$ від 12). Годинна — посередині між ${h} і ${h + 1}: $${h} \\cdot 30^\\circ + 15^\\circ = ${hourAngle}^\\circ$.`, `Різниця: $|${hourAngle}^\\circ - 180^\\circ| = ${Math.abs(hourAngle - 180)}^\\circ$${Math.abs(hourAngle - 180) > 180 ? `, менший кут ${v}°` : ''}.`]
-        : [`Між стрілками ${Math.min(h, 12 - h)} поділок по $30^\\circ$.`, `$${Math.min(h, 12 - h)} \\cdot 30^\\circ = ${v}^\\circ$.`],
-      shortcut: half
-        ? [`Готова формула для часу $h$ год $m$ хв: кут $= |30h - 5{,}5m|$.`, `$|30 \\cdot ${h} - 5{,}5 \\cdot 30| = |${30 * h} - 165| = ${Math.abs(30 * h - 165)}^\\circ$${Math.abs(30 * h - 165) > 180 ? `; це більше за $180^\\circ$, тож менший кут $360^\\circ - ${Math.abs(30 * h - 165)}^\\circ = ${v}^\\circ$` : ''}.`]
-        : undefined,
+      steps:
+        m === 0
+          ? [`Між стрілками ${Math.min(h, 12 - h)} поділок по $30^\\circ$.`, `$${Math.min(h, 12 - h)} \\cdot 30^\\circ = ${v}^\\circ$.`]
+          : [
+              `Хвилинна стрілка за хвилину проходить $6^\\circ$: від позначки 12 вона повернулася на $${m} \\cdot 6^\\circ = ${minAngle}^\\circ$.`,
+              `Годинна за годину проходить $30^\\circ$, а за хвилину — $0{,}5^\\circ$: $${h12} \\cdot 30^\\circ + ${m} \\cdot 0{,}5^\\circ = ${tnum(hourAngle)}^\\circ$.`,
+              `Різниця: $|${tnum(hourAngle)}^\\circ - ${minAngle}^\\circ| = ${tnum(raw)}^\\circ$${less}.`,
+            ],
+      shortcut: m === 0 ? undefined : [`Готова формула для часу $h$ год $m$ хв: кут $= |30h - 5{,}5m|$.`, `$|30 \\cdot ${h12} - 5{,}5 \\cdot ${m}| = |${30 * h12} - ${tnum(5.5 * m)}| = ${tnum(raw)}^\\circ$${less}.`],
     };
   },
 };

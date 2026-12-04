@@ -55,8 +55,19 @@ const boxDiagonal: Prototype = {
   rule: '$d^2 = a^2 + b^2 + c^2$, де $a$, $b$, $c$ — виміри паралелепіпеда.',
   generate(rng) {
     const [a, b, c, d] = rng.pick(QUADS);
-    const k = rng.pick([1, 1, 2] as const);
+    const k = rng.pick([1, 1, 2, 3] as const);
     const [x, y, z] = rng.shuffle([a * k, b * k, c * k]);
+    if (rng.next() < 0.35) {
+      // Відомі діагональ і два виміри — знайти третій.
+      return {
+        kind: 'short_answer',
+        stem: `Діагональ прямокутного паралелепіпеда дорівнює ${d * k} см, а два його виміри — ${x} см і ${y} см. Знайдіть третій вимір.`,
+        figure: boxFig(x, y, z, { a: `${x}`, b: `${y}`, c: '?', diag: `${d * k}` }),
+        value: z,
+        unit: 'см',
+        steps: [`$d^2 = a^2 + b^2 + c^2$, тому $c^2 = ${d * k}^2 - ${x}^2 - ${y}^2 = ${(d * k) ** 2} - ${x * x} - ${y * y} = ${z * z}$.`, `$c = ${z}$ см.`],
+      };
+    }
     return {
       kind: 'short_answer',
       stem: `Виміри прямокутного паралелепіпеда дорівнюють ${x} см, ${y} см і ${z} см. Знайдіть його діагональ.`,
@@ -121,21 +132,30 @@ const elements: Prototype = {
   difficulty: 1,
   rule: '$n$-кутна призма: $2n$ вершин, $3n$ ребер, $n + 2$ грані. $n$-кутна піраміда: $n + 1$ вершина, $2n$ ребер, $n + 1$ грань.',
   generate(rng) {
-    const n = rng.int(3, 12);
+    const n = rng.int(3, 20);
     const prism = rng.next() < 0.5;
-    const ask = rng.pick(['v', 'e', 'f'] as const);
     const vals = prism ? { v: 2 * n, e: 3 * n, f: n + 2 } : { v: n + 1, e: 2 * n, f: n + 1 };
-    const word = { v: 'вершин', e: 'ребер', f: 'граней' }[ask];
+    const word = { v: 'вершин', e: 'ребер', f: 'граней' } as const;
+    const body = prism ? 'призма' : 'піраміда';
+    const why = prism
+      ? `Призма з $${n}$-кутником в основі: вершин $2 \\cdot ${n} = ${2 * n}$, ребер $3 \\cdot ${n} = ${3 * n}$ (по $${n}$ у кожній основі й $${n}$ бічних), граней $${n} + 2 = ${n + 2}$.`
+      : `Піраміда з $${n}$-кутником в основі: вершин $${n} + 1 = ${n + 1}$, ребер $2 \\cdot ${n} = ${2 * n}$ (по $${n}$ в основі й бічних), граней $${n} + 1 = ${n + 1}$.`;
+    const ask = rng.pick(['v', 'e', 'f'] as const);
+    if (rng.next() < 0.4) {
+      // Обернена задача: відома кількість ребер, знайти вершини або грані.
+      const want = rng.pick(['v', 'f'] as const);
+      return {
+        kind: 'short_answer',
+        stem: `${prism ? 'Призма' : 'Піраміда'} має ${vals.e} ${word.e}. Скільки ${word[want]} має ця ${body}?`,
+        value: vals[want],
+        steps: [`У ${prism ? 'призми' : 'піраміди'} з $n$-кутником в основі ${prism ? '$3n$' : '$2n$'} ребер: $n = ${vals.e} : ${prism ? 3 : 2} = ${n}$.`, why, `Відповідь: $${vals[want]}$.`],
+      };
+    }
     return {
       kind: 'short_answer',
-      stem: `Скільки ${word} має ${n}-кутна ${prism ? 'призма' : 'піраміда'}?`,
+      stem: `Скільки ${word[ask]} має ${n}-кутна ${body}?`,
       value: vals[ask],
-      steps: [
-        prism
-          ? `Призма має дві основи по $${n}$ вершин; ребра: по $${n}$ у кожній основі й $${n}$ бічних; грані: $${n}$ бічних і 2 основи.`
-          : `Піраміда: $${n}$ вершин основи і вершина; ребра: $${n}$ в основі й $${n}$ бічних; грані: $${n}$ бічних і основа.`,
-        `Відповідь: $${vals[ask]}$.`,
-      ],
+      steps: [why, `Відповідь: $${vals[ask]}$.`],
     };
   },
 };

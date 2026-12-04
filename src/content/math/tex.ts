@@ -93,3 +93,14 @@ export function arrangements(n: number, k: number): number {
 export function combinations(n: number, k: number): number {
   return arrangements(n, k) / factorial(k);
 }
+
+/** Усі піфагорові трійки (a < b < c) з гіпотенузою до max, разом із кратними. */
+export function pythTriples(max = 50): [number, number, number][] {
+  const out: [number, number, number][] = [];
+  for (let a = 3; a < max; a++)
+    for (let b = a + 1; b < max; b++) {
+      const c = Math.round(Math.hypot(a, b));
+      if (c <= max && c * c === a * a + b * b) out.push([a, b, c]);
+    }
+  return out;
+}

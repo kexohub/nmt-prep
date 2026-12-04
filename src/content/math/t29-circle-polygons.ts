@@ -1,7 +1,7 @@
 import { num, tnum } from '../../engine/format';
 import type { Prototype, Topic } from '../../engine/types';
 import { inscribedFig, rightInCircleFig, sectorFig, squareCircleFig } from './figs-plane';
-import { frac, gcd, M } from './tex';
+import { frac, gcd, M, pythTriples } from './tex';
 
 const angleSum: Prototype = {
   id: 'm29-angle-sum',
@@ -11,16 +11,24 @@ const angleSum: Prototype = {
   rule: 'Сума кутів опуклого $n$-кутника дорівнює $180^\\circ(n - 2)$.',
   trap: 'Віднімаємо 2 від кількості сторін, а не від добутку.',
   generate(rng) {
-    const n = rng.int(5, 15);
-    const regular = rng.next() < 0.5;
+    const n = rng.int(3, 20);
     const sum = 180 * (n - 2);
-    if (regular && Number.isInteger(sum / n)) {
+    const form = rng.pick(['sum', 'regular', 'reverse'] as const);
+    if (form === 'regular' && Number.isInteger(sum / n)) {
       return {
         kind: 'short_answer',
         stem: `Знайдіть внутрішній кут правильного ${n}-кутника (у градусах).`,
         value: sum / n,
         unit: '°',
         steps: [`Сума кутів: $180^\\circ \\cdot (${n} - 2) = ${sum}^\\circ$.`, `Усі кути рівні: $${sum}^\\circ : ${n} = ${sum / n}^\\circ$.`],
+      };
+    }
+    if (form === 'reverse') {
+      return {
+        kind: 'short_answer',
+        stem: `Сума внутрішніх кутів опуклого многокутника дорівнює ${M(`${sum}^\\circ`)}. Скільки сторін має цей многокутник?`,
+        value: n,
+        steps: [`$180^\\circ \\cdot (n - 2) = ${sum}^\\circ$, тому $n - 2 = ${sum} : 180 = ${n - 2}$.`, `$n = ${n}$.`],
       };
     }
     return {
@@ -40,9 +48,27 @@ const regularN: Prototype = {
   difficulty: 2,
   rule: 'Сума зовнішніх кутів будь-якого опуклого многокутника $360^\\circ$. У правильного $n$-кутника зовнішній кут $\\dfrac{360^\\circ}{n}$, внутрішній $180^\\circ - \\dfrac{360^\\circ}{n}$.',
   generate(rng) {
-    const n = rng.pick([3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36] as const);
+    const n = rng.pick([3, 4, 5, 6, 8, 9, 10, 12, 15, 18, 20, 24, 30, 36, 40, 45, 60, 72] as const);
     const ext = 360 / n;
     const inner = 180 - ext;
+    const form = rng.pick(['inner', 'ext', 'toExt'] as const);
+    if (form === 'ext') {
+      return {
+        kind: 'short_answer',
+        stem: `Зовнішній кут правильного многокутника дорівнює ${M(`${ext}^\\circ`)}. Скільки сторін має цей многокутник?`,
+        value: n,
+        steps: [`Сума зовнішніх кутів будь-якого опуклого многокутника — $360^\\circ$.`, `$n = 360^\\circ : ${ext}^\\circ = ${n}$.`],
+      };
+    }
+    if (form === 'toExt') {
+      return {
+        kind: 'short_answer',
+        stem: `Знайдіть зовнішній кут правильного ${n}-кутника (у градусах).`,
+        value: ext,
+        unit: '°',
+        steps: [`Сума зовнішніх кутів — $360^\\circ$, усі вони рівні: $360^\\circ : ${n} = ${ext}^\\circ$.`],
+      };
+    }
     return {
       kind: 'short_answer',
       stem: `Внутрішній кут правильного многокутника дорівнює ${M(`${inner}^\\circ`)}. Скільки сторін має цей многокутник?`,
@@ -134,7 +160,7 @@ const circumradius: Prototype = {
   generate(rng) {
     const kind = rng.pick(['right', 'square'] as const);
     if (kind === 'right') {
-      const [a, b, c] = rng.pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15], [8, 15, 17], [12, 16, 20], [7, 24, 25], [15, 20, 25]] as const);
+      const [a, b, c] = rng.pick(pythTriples(50));
       return {
         kind: 'short_answer',
         stem: `Катети прямокутного трикутника дорівнюють ${a} см і ${b} см. Знайдіть радіус описаного навколо нього кола.`,
@@ -144,7 +170,7 @@ const circumradius: Prototype = {
         steps: [`Гіпотенуза: $\\sqrt{${a}^2 + ${b}^2} = ${c}$ см.`, `$R = \\dfrac{c}{2} = ${tnum(c / 2)}$ см.`],
       };
     }
-    const s = 2 * rng.int(1, 12);
+    const s = rng.int(1, 30);
     return {
       kind: 'short_answer',
       stem: `Периметр квадрата дорівнює ${4 * s} см. Знайдіть радіус кола, вписаного в цей квадрат.`,
