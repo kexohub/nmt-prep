@@ -8,6 +8,7 @@ import { loadProgress, record, saveProgress } from './progress';
 import { Figure } from './Figure';
 import { Shortcut } from './Tricks';
 import { Rich } from './Rich';
+import { arrows } from './text';
 
 /** Стан тесту зберігається на пристрої, щоб випадкове перезавантаження нічого не зламало. */
 type ExamState = { seed: number; answers: ExamAnswer[]; startedAt: number; finishedAt: number | null; current: number };
@@ -340,17 +341,17 @@ function Results({ exam, state, onRestart }: { exam: ExamQuestion[]; state: Exam
                     t.rows.map((r, k) => (
                       <div key={k}>
                         <p className="muted">{k + 1}.</p>
-                        <ol className="steps">{r.steps.map((s, j) => <li key={j}><Rich text={s} /></li>)}</ol>
+                        <ol className="steps">{r.steps.map((s, j) => <li key={j}><Rich text={arrows(s)} /></li>)}</ol>
                       </div>
                     ))
                   ) : (
                     <>
-                      <ol className="steps">{t.steps.map((s, j) => <li key={j}><Rich text={s} /></li>)}</ol>
+                      <ol className="steps">{t.steps.map((s, j) => <li key={j}><Rich text={arrows(s)} /></li>)}</ol>
                       {t.solutionFigure && <Figure fig={t.solutionFigure} />}
                       {t.shortcut && <Shortcut steps={t.shortcut} />}
                     </>
                   )}
-                  <p className="rule"><Rich text={q.proto.rule} /></p>
+                  <p className="rule"><Rich text={arrows(q.proto.rule)} /></p>
                   {!full && <a className="btn ghost" href={`#/practice/${q.topicId}`}>Потренувати цю тему</a>}
                 </div>
               )}

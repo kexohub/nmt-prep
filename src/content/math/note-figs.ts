@@ -57,7 +57,7 @@ export const expIneq: Figure = plot({
   marks: [{ at: [3, 8], open: true, guides: 'x' }],
   polys: [{ pts: [[3, 0], [4, 0]] }],
   xticks: [3],
-  texts: [{ at: [1.2, 3.2], s: 'y = 2ˣ', push: [-1, 0], small: true }],
+  texts: [{ at: [-0.3, 3], s: 'y = 2ˣ', push: [-1, 0], small: true }],
 });
 
 // Тема 13. Відповідь логарифмічної нерівності — спільна частина з ОДЗ.

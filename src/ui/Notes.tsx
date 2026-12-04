@@ -1,6 +1,7 @@
 import type { Note } from '../engine/types';
 import { Figure } from './Figure';
 import { Rich } from './Rich';
+import { arrows } from './text';
 
 /** Конспект теми: розділи, у кожному — пункти «термін — пояснення» і приклад. */
 export function Notes({ notes }: { notes: Note[] }) {
@@ -15,11 +16,11 @@ export function Notes({ notes }: { notes: Note[] }) {
               <div key={i} className="note-row">
                 <dt><Rich text={it.term} /></dt>
                 <dd>
-                  <Rich text={it.text} />
+                  <Rich text={arrows(it.text)} />
                   {it.example && (
                     <div className="note-ex">
                       <span className="muted">Приклад: </span>
-                      <Rich text={it.example} />
+                      <Rich text={arrows(it.example)} />
                     </div>
                   )}
                   {it.figure && <Figure fig={it.figure} />}

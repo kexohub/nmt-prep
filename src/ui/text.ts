@@ -31,7 +31,19 @@ export function numberDots(text: string): string {
 
 /** Кожне речення і кожна частина через «;» — з нового рядка (для лайфхаків і коротких пояснень). */
 export function toLines(text: string): string {
-  return split(text)
+  return split(arrows(text))
     .map((p, i, all) => (isMath(p) ? p : p.replace(i + 1 < all.length ? /([.!?;])[ \t]+(?=\S|$)/g : /([.!?;])[ \t]+(?=\S)/g, '$1\n')))
     .join('');
+}
+
+/**
+ * «$2^{x+1} = 8$: $x + 1 = 3$» — двокрапку після формули дитина плутає з діленням,
+ * тому те, що з неї випливає, переносимо на новий рядок зі стрілкою: «… = 8\n⇒ x + 1 = 3».
+ */
+export function arrows(text: string): string {
+  const parts = split(text);
+  for (let i = 1; i < parts.length; i++) {
+    if (!isMath(parts[i]) && isMath(parts[i - 1])) parts[i] = parts[i].replace(/^:[ \t]+(?=\S|$)/, '\n⇒ ');
+  }
+  return parts.join('');
 }

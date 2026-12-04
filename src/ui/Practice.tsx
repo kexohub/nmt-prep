@@ -5,6 +5,7 @@ import { randomSeed } from '../engine/rng';
 import type { Prototype, Task, Topic } from '../engine/types';
 import { coverage, isMastered, loadProgress, nextPrototype, record, saveProgress } from './progress';
 import { Formula, Rich } from './Rich';
+import { arrows } from './text';
 import { Figure } from './Figure';
 import { Shortcut, TrickList } from './Tricks';
 
@@ -165,8 +166,8 @@ export function Practice({ topic }: { topic: Topic }) {
           </p>
 
           <h3>Правило</h3>
-          <div className="rule"><Rich text={proto.rule} block /></div>
-          {proto.trap && <p className="trap">⚠️ <Rich text={proto.trap} /></p>}
+          <div className="rule"><Rich text={arrows(proto.rule)} block /></div>
+          {proto.trap && <p className="trap">⚠️ <Rich text={arrows(proto.trap)} /></p>}
 
           <h3>Розв'язок цієї задачі</h3>
           <Steps steps={task.steps} />
@@ -216,7 +217,7 @@ function Steps({ steps }: { steps: string[] }) {
   return (
     <ol className="steps">
       {steps.map((s, i) => (
-        <li key={i}><Rich text={s} /></li>
+        <li key={i}><Rich text={arrows(s)} /></li>
       ))}
     </ol>
   );
