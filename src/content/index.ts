@@ -23,9 +23,12 @@ import { topic22 } from './math/t22-analysis';
 import { topic23 } from './math/t23-integral';
 import { topic24 } from './math/t24-combinatorics';
 import { topic25 } from './math/t25-probability';
+import { topic26 } from './math/t26-angles';
 import { topic27 } from './math/t27-triangles';
 import { topic28 } from './math/t28-quadrilaterals';
+import { topic29 } from './math/t29-circle-polygons';
 import { topic30 } from './math/t30-areas';
+import { topic31 } from './math/t31-coordinates';
 import type { Topic } from '../engine/types';
 
 /** Усі 35 тем математики (програма ЗНО/НМТ). ready = є прототипи. */
@@ -55,12 +58,12 @@ export const MATH_TOPICS: { number: number; title: string; topic?: Topic }[] = [
   { number: 23, title: topic23.title, topic: topic23 },
   { number: 24, title: topic24.title, topic: topic24 },
   { number: 25, title: topic25.title, topic: topic25 },
-  { number: 26, title: 'Кути і прямі на площині' },
+  { number: 26, title: topic26.title, topic: topic26 },
   { number: 27, title: topic27.title, topic: topic27 },
   { number: 28, title: topic28.title, topic: topic28 },
-  { number: 29, title: 'Коло і круг, многокутники' },
+  { number: 29, title: topic29.title, topic: topic29 },
   { number: 30, title: topic30.title, topic: topic30 },
-  { number: 31, title: 'Координати і вектори на площині' },
+  { number: 31, title: topic31.title, topic: topic31 },
   { number: 32, title: 'Прямі і площини у просторі' },
   { number: 33, title: 'Многогранники' },
   { number: 34, title: 'Тіла обертання' },
