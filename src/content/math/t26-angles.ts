@@ -1,4 +1,5 @@
 import type { Prototype, Topic } from '../../engine/types';
+import { adjacentFig, bisectorFig, clockFig, parallelFig } from './figs-plane';
 import { M } from './tex';
 
 /** Кут у градусах; хибні варіанти округлюємо до цілих, як у справжньому тесті. */
@@ -23,6 +24,7 @@ const adjacent: Prototype = {
         return {
           kind: 'single_choice',
           stem: `Суміжні кути відносяться як ${p} : ${q}. Знайдіть ${askBig ? 'більший' : 'менший'} з них.`,
+          figure: adjacentFig(`${p}x`, `${q}x`, Math.min(135, Math.max(45, (180 * q) / (p + q)))),
           correct: deg(v),
           distractors: [deg((askBig ? p : q) * part), deg(part), deg((askBig ? q : p) * (90 / (p + q))), deg(360 / (p + q) * (askBig ? q : p) > 179 ? 90 : (360 / (p + q)) * (askBig ? q : p)), deg(v + 10), deg(180 - part)],
           steps: [`Нехай кути $${p}x$ і $${q}x$: $${p + q}x = 180^\\circ$, $x = ${part}^\\circ$.`, `${askBig ? 'Більший' : 'Менший'}: $${askBig ? q : p} \\cdot ${part}^\\circ = ${v}^\\circ$.`],
@@ -37,6 +39,7 @@ const adjacent: Prototype = {
       return {
         kind: 'single_choice',
         stem: `Один із суміжних кутів на ${deg(d)} більший за інший. Знайдіть менший кут.`,
+        figure: adjacentFig('x', `x + ${d}°`, Math.min(135, big)),
         correct: deg(small),
         distractors: [deg(big), deg((180 + d) / 2 === big ? big - 5 : (180 + d) / 2), deg(90 - d / 2 > 0 ? 90 - d / 2 : 45), deg(180 - d), deg(small + 10)],
         steps: [`$x + (x + ${d}^\\circ) = 180^\\circ$, $2x = ${180 - d}^\\circ$.`, `$x = ${small}^\\circ$.`],
@@ -61,6 +64,7 @@ const parallel: Prototype = {
     return {
       kind: 'single_choice',
       stem: `Дві паралельні прямі перетнуто січною. Один із ${name} кутів дорівнює ${deg(a)}. Знайдіть другий кут цієї пари.`,
+      figure: parallelFig(kind, a),
       correct: deg(v),
       distractors: [deg(kind === 'same' ? a : 180 - a), deg(90 - (a % 90)), deg(360 - a), deg(a / 2 === Math.floor(a / 2) ? a / 2 : a + 1), deg(v + 10)],
       steps: [kind === 'same' ? `Внутрішні односторонні кути в сумі дають $180^\\circ$: $180^\\circ - ${a}^\\circ = ${v}^\\circ$.` : `${kind === 'corr' ? 'Відповідні' : 'Внутрішні різносторонні'} кути при паралельних прямих рівні: $${v}^\\circ$.`],
@@ -86,6 +90,7 @@ const clock: Prototype = {
     return {
       kind: 'short_answer',
       stem: `Який кут (у градусах) утворюють годинна і хвилинна стрілки о ${h}:${half ? '30' : '00'}? Укажіть менший із кутів.`,
+      figure: clockFig(h, m),
       value: v,
       unit: '°',
       steps: half
@@ -111,6 +116,7 @@ const bisector: Prototype = {
       return {
         kind: 'single_choice',
         stem: `Промінь ${M('OC')} — бісектриса кута ${M('AOB')}, ${M(`\\angle AOB = ${a}^\\circ`)}. Знайдіть кут ${M('AOC')}.`,
+        figure: bisectorFig('half', a),
         correct: deg(a / 2),
         distractors: [deg(a), deg(2 * a > 179 ? 90 : 2 * a), deg(180 - a), deg(90 - a / 2 > 0 ? 90 - a / 2 : 30), deg(a / 2 + 10)],
         steps: [`Бісектриса ділить кут навпіл: $${a}^\\circ : 2 = ${a / 2}^\\circ$.`],
@@ -121,6 +127,7 @@ const bisector: Prototype = {
     return {
       kind: 'single_choice',
       stem: `Кути ${M('AOB')} і ${M('BOC')} суміжні, ${M(`\\angle AOB = ${a}^\\circ`)}. Знайдіть кут між бісектрисою кута ${M('AOB')} і променем ${M('OC')}.`,
+      figure: bisectorFig('withAdj', a),
       correct: deg(v),
       distractors: [deg(a / 2), deg(b), deg(90), deg(b / 2 + a / 2 === v ? b / 2 : b / 2 + a / 2), deg(180 - a / 2 === v ? v - 10 : 180 - a / 2)],
       steps: [`$\\angle BOC = 180^\\circ - ${a}^\\circ = ${b}^\\circ$.`, `Бісектриса відтинає від $\\angle AOB$ половину біля променя $OB$: $${a / 2}^\\circ$.`, `Шуканий кут: $${a / 2}^\\circ + ${b}^\\circ = ${v}^\\circ$.`],

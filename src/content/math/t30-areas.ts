@@ -1,5 +1,6 @@
 import { num, tnum } from '../../engine/format';
 import type { Prototype, Topic } from '../../engine/types';
+import { circleFig, heightTriangleFig, rightTriangleFig, sideAngleFig, trapezoidFig } from './figs-plane';
 import { M } from './tex';
 
 /** k·π у LaTeX: 1 → π, 9 → 9π. */
@@ -23,6 +24,7 @@ const circle: Prototype = {
       return {
         kind: 'single_choice',
         stem: `Знайдіть площу круга, якщо його ${given}.`,
+        figure: circleFig(byDiameter, byDiameter ? `d = ${2 * R}` : `R = ${R}`),
         correct: PI(R * R, 'см²'),
         distractors: [PI(2 * R, 'см²'), PI(4 * R * R, 'см²'), PI(R, 'см²'), PI(2 * R * R, 'см²'), PI(R * R + 1, 'см²')],
         steps: [...first, `$S = \\pi R^2 = \\pi \\cdot ${R}^2 = ${kpi(R * R)}$ см².`],
@@ -31,6 +33,7 @@ const circle: Prototype = {
     return {
       kind: 'single_choice',
       stem: `Знайдіть довжину кола, якщо його ${given}.`,
+      figure: circleFig(byDiameter, byDiameter ? `d = ${2 * R}` : `R = ${R}`),
       correct: PI(2 * R, 'см'),
       distractors: [PI(R, 'см'), PI(R * R, 'см'), PI(4 * R, 'см'), PI(R / 2, 'см'), PI(2 * R + 1, 'см')],
       steps: [...first, `$C = 2\\pi R = 2\\pi \\cdot ${R} = ${kpi(2 * R)}$ см.`],
@@ -51,6 +54,7 @@ const triangleArea: Prototype = {
     const h = rng.int(2, 14);
     const S = (a * h) / 2;
     return {
+      figure: right ? rightTriangleFig(h, a, `${h}`, `${a}`, '') : heightTriangleFig(a, h, `${a}`, `${h}`),
       kind: 'single_choice',
       stem: right
         ? `Катети прямокутного трикутника дорівнюють ${a} см і ${h} см. Знайдіть його площу.`
@@ -76,6 +80,7 @@ const trapezoidArea: Prototype = {
     return {
       kind: 'short_answer',
       stem: `Основи трапеції дорівнюють ${a} см і ${b} см, а висота — ${h} см. Знайдіть площу трапеції.`,
+      figure: trapezoidFig(a, b, { top: `${a}`, bottom: `${b}`, height: `${h}` }),
       value: S,
       unit: 'см²',
       steps: [`$S = \\dfrac{${a} + ${b}}{2} \\cdot ${h} = ${tnum((a + b) / 2)} \\cdot ${h} = ${tnum(S)}$ см².`],
@@ -100,6 +105,7 @@ const sideAngleArea: Prototype = {
     return {
       kind: 'short_answer',
       stem: `Дві сторони ${fig} дорівнюють ${a} см і ${b} см, а кут між ними — ${M(`${ang}^\\circ`)}. Знайдіть площу ${fig}.`,
+      figure: sideAngleFig(para, a, b, ang),
       value: S,
       unit: 'см²',
       steps: [

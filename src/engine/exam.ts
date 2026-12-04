@@ -1,3 +1,4 @@
+import type { Figure } from './figure';
 import { buildTask } from './build';
 import { isClose } from './format';
 import { createRng } from './rng';
@@ -16,7 +17,7 @@ export type MatchingTask = {
   kind: 'matching';
   prototypeId: string;
   /** Три умови (1, 2, 3), до кожної треба дібрати варіант А–Д. */
-  rows: { stem: string; steps: string[] }[];
+  rows: { stem: string; steps: string[]; figure?: Figure }[];
   options: string[];
   /** Для кожного рядка — індекс правильного варіанта в options. */
   answer: number[];
@@ -69,7 +70,7 @@ function buildMatching(proto: Prototype, seed: number): MatchingTask | null {
     return {
       kind: 'matching',
       prototypeId: proto.id,
-      rows: rows.map((t) => ({ stem: t.stem, steps: t.steps })),
+      rows: rows.map((t) => ({ stem: t.stem, steps: t.steps, figure: t.figure })),
       options,
       answer: rows.map((t) => options.indexOf(t.options[t.correctIndex])),
     };

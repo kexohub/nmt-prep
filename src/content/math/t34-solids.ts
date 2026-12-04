@@ -1,4 +1,5 @@
 import type { Prototype, Topic } from '../../engine/types';
+import { coneFig, cylinderFig, rotationFig, sphereFig } from './figs-space';
 import { gcd, M } from './tex';
 
 /** p/q · π у LaTeX. */
@@ -27,6 +28,7 @@ const cylinder: Prototype = {
       return {
         kind: 'single_choice',
         stem: `У циліндра ${given}, висота ${h} см. Знайдіть об'єм циліндра.`,
+        figure: cylinderFig(byD ? `d = ${2 * R}` : `R = ${R}`, `h = ${h}`, byD),
         correct: opt(R * R * h, 1, 'см³'),
         distractors: [opt(2 * R * h, 1, 'см³'), opt(4 * R * R * h, 1, 'см³'), opt(R * R * h, 3, 'см³'), opt(R * h, 1, 'см³'), opt(R * R * h * 2, 1, 'см³')],
         steps: [...(byD ? [`$R = ${2 * R} : 2 = ${R}$ см.`] : []), `$V = \\pi \\cdot ${R}^2 \\cdot ${h} = ${kpi(R * R * h)}$ см³.`],
@@ -35,6 +37,7 @@ const cylinder: Prototype = {
     return {
       kind: 'single_choice',
       stem: `У циліндра ${given}, висота ${h} см. Знайдіть площу бічної поверхні.`,
+      figure: cylinderFig(byD ? `d = ${2 * R}` : `R = ${R}`, `h = ${h}`, byD),
       correct: opt(2 * R * h, 1, 'см²'),
       distractors: [opt(R * h, 1, 'см²'), opt(R * R * h, 1, 'см²'), opt(4 * R * h, 1, 'см²'), opt(2 * R * h + 2 * R * R, 1, 'см²'), opt(2 * R * R, 1, 'см²')],
       steps: [...(byD ? [`$R = ${2 * R} : 2 = ${R}$ см.`] : []), `$S_{\\text{біч}} = 2\\pi \\cdot ${R} \\cdot ${h} = ${kpi(2 * R * h)}$ см².`],
@@ -56,6 +59,7 @@ const cone: Prototype = {
       return {
         kind: 'single_choice',
         stem: `Радіус основи конуса ${R} см, висота ${h} см. Знайдіть об'єм конуса.`,
+        figure: coneFig(`${R}`, `${h}`, ''),
         correct: opt(R * R * h, 3, 'см³'),
         distractors: [opt(R * R * h, 1, 'см³'), opt(R * h, 3, 'см³'), opt(R * l, 1, 'см³'), opt(R * R * h, 2, 'см³'), opt(R * R * l, 3, 'см³')],
         steps: [`$V = \\dfrac{1}{3}\\pi \\cdot ${R}^2 \\cdot ${h} = ${kpi(R * R * h, 3)}$ см³.`],
@@ -65,6 +69,7 @@ const cone: Prototype = {
       return {
         kind: 'single_choice',
         stem: `Радіус основи конуса ${R} см, висота ${h} см. Знайдіть площу бічної поверхні конуса.`,
+        figure: coneFig(`${R}`, `${h}`, ''),
         correct: opt(R * l, 1, 'см²'),
         distractors: [opt(R * h, 1, 'см²'), opt(2 * R * l, 1, 'см²'), opt(R * R + R * l, 1, 'см²'), opt(R * R * h, 3, 'см²'), opt(l * l, 1, 'см²')],
         steps: [`Твірна: $l = \\sqrt{${R}^2 + ${h}^2} = ${l}$ см.`, `$S_{\\text{біч}} = \\pi \\cdot ${R} \\cdot ${l} = ${kpi(R * l)}$ см².`],
@@ -73,6 +78,7 @@ const cone: Prototype = {
     return {
       kind: 'single_choice',
       stem: `Радіус основи конуса ${R} см, висота ${h} см. Знайдіть твірну конуса.`,
+      figure: coneFig(`${R}`, `${h}`, '?'),
       correct: `${l} см`,
       distractors: [`${R + h} см`, `${Math.abs(h - R) || 1} см`, M(`\\sqrt{${R + h}}`) + ' см', `${2 * R} см`, `${l + 1} см`],
       steps: [`$l = \\sqrt{R^2 + h^2} = \\sqrt{${R * R} + ${h * h}} = ${l}$ см.`],
@@ -94,6 +100,7 @@ const sphere: Prototype = {
       return {
         kind: 'single_choice',
         stem: `Радіус кулі ${R} см. Знайдіть її об'єм.`,
+        figure: sphereFig(`R = ${R}`),
         correct: opt(4 * R ** 3, 3, 'см³'),
         distractors: [opt(4 * R * R, 1, 'см³'), opt(R ** 3, 1, 'см³'), opt(4 * R ** 3, 1, 'см³'), opt(R ** 3, 3, 'см³'), opt(2 * R ** 3, 3, 'см³')],
         steps: [`$V = \\dfrac{4}{3}\\pi \\cdot ${R}^3 = ${kpi(4 * R ** 3, 3)}$ см³.`],
@@ -102,6 +109,7 @@ const sphere: Prototype = {
     return {
       kind: 'single_choice',
       stem: `Радіус сфери ${R} см. Знайдіть площу сфери.`,
+      figure: sphereFig(`R = ${R}`),
       correct: opt(4 * R * R, 1, 'см²'),
       distractors: [opt(R * R, 1, 'см²'), opt(2 * R * R, 1, 'см²'), opt(4 * R ** 3, 3, 'см²'), opt(4 * R, 1, 'см²'), opt(8 * R * R, 1, 'см²')],
       steps: [`$S = 4\\pi \\cdot ${R}^2 = ${kpi(4 * R * R)}$ см².`],
@@ -125,6 +133,7 @@ const rotation: Prototype = {
       return {
         kind: 'single_choice',
         stem: `Прямокутний трикутник з катетами ${a} см і ${b} см обертається навколо катета завдовжки ${a} см. Знайдіть об'єм утвореного тіла.`,
+        figure: rotationFig(true, a, b),
         correct: opt(b * b * a, 3, 'см³'),
         distractors: [opt(a * a * b, 3, 'см³'), opt(b * b * a, 1, 'см³'), opt(a * a * b, 1, 'см³'), opt(a * b, 3, 'см³'), opt(b * b * a, 2, 'см³')],
         steps: [`Утворюється конус: висота $h = ${a}$ см (катет-вісь), радіус $R = ${b}$ см.`, `$V = \\dfrac{1}{3}\\pi \\cdot ${b}^2 \\cdot ${a} = ${kpi(b * b * a, 3)}$ см³.`],
@@ -133,6 +142,7 @@ const rotation: Prototype = {
     return {
       kind: 'single_choice',
       stem: `Прямокутник зі сторонами ${a} см і ${b} см обертається навколо сторони завдовжки ${a} см. Знайдіть об'єм утвореного тіла.`,
+      figure: rotationFig(false, a, b),
       correct: opt(b * b * a, 1, 'см³'),
       distractors: [opt(a * a * b, 1, 'см³'), opt(b * b * a, 3, 'см³'), opt(2 * a * b, 1, 'см³'), opt(a * b, 1, 'см³'), opt(4 * b * b * a, 1, 'см³')],
       steps: [`Утворюється циліндр: висота $h = ${a}$ см (сторона-вісь), радіус $R = ${b}$ см.`, `$V = \\pi \\cdot ${b}^2 \\cdot ${a} = ${kpi(b * b * a)}$ см³.`],

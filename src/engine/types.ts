@@ -1,3 +1,4 @@
+import type { Figure } from './figure';
 import type { Rng } from './rng';
 
 /** Текст із формулами: звичайний текст, формули між $...$ (KaTeX). */
@@ -15,6 +16,8 @@ export type Draft =
       steps: Rich[];
       /** Швидший шлях саме для цих чисел (лайфхак), якщо він є. */
       shortcut?: Rich[];
+      /** Малюнок до умови. */
+      figure?: Figure;
     }
   | {
       kind: 'short_answer';
@@ -24,6 +27,7 @@ export type Draft =
       unit?: string;
       steps: Rich[];
       shortcut?: Rich[];
+      figure?: Figure;
     };
 
 export type Prototype = {
@@ -49,6 +53,7 @@ export type Task =
       correctIndex: number;
       steps: Rich[];
       shortcut?: Rich[];
+      figure?: Figure;
       points: 1;
     }
   | {
@@ -60,6 +65,7 @@ export type Task =
       unit?: string;
       steps: Rich[];
       shortcut?: Rich[];
+      figure?: Figure;
       points: 2;
     };
 

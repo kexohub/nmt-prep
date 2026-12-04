@@ -1,4 +1,5 @@
 import type { Prototype, Topic } from '../../engine/types';
+import { slantFig } from './figs-space';
 import { M } from './tex';
 
 const projection: Prototype = {
@@ -15,6 +16,7 @@ const projection: Prototype = {
       return {
         kind: 'short_answer',
         stem: `З точки до площини проведено перпендикуляр завдовжки ${a} см і похилу завдовжки ${c} см. Знайдіть довжину проєкції похилої.`,
+        figure: slantFig({ perp: `${a}`, slant: `${c}`, proj: '?' }),
         value: b,
         unit: 'см',
         steps: [`$p = \\sqrt{l^2 - h^2} = \\sqrt{${c * c} - ${a * a}} = \\sqrt{${b * b}} = ${b}$ см.`],
@@ -24,6 +26,7 @@ const projection: Prototype = {
       return {
         kind: 'short_answer',
         stem: `Точка віддалена від площини на ${a} см. З неї проведено похилу, проєкція якої дорівнює ${b} см. Знайдіть довжину похилої.`,
+        figure: slantFig({ perp: `${a}`, proj: `${b}`, slant: '?' }),
         value: c,
         unit: 'см',
         steps: [`$l = \\sqrt{h^2 + p^2} = \\sqrt{${a * a} + ${b * b}} = ${c}$ см.`],
@@ -32,6 +35,7 @@ const projection: Prototype = {
     return {
       kind: 'short_answer',
       stem: `Похила завдовжки ${c} см має проєкцію ${b} см. Знайдіть відстань від точки до площини.`,
+      figure: slantFig({ slant: `${c}`, proj: `${b}`, perp: '?' }),
       value: a,
       unit: 'см',
       steps: [`$h = \\sqrt{l^2 - p^2} = \\sqrt{${c * c} - ${b * b}} = ${a}$ см.`],
@@ -53,6 +57,7 @@ const angle: Prototype = {
       return {
         kind: 'single_choice',
         stem: `Похила завдовжки ${2 * k} см утворює з площиною кут ${M('30^\\circ')}. Знайдіть відстань від кінця похилої до площини.`,
+        figure: slantFig({ slant: `${2 * k}`, angle: '30°', perp: '?' }),
         correct: `${k} см`,
         distractors: [M(`${k}\\sqrt{3}`) + ' см', M(`${k}\\sqrt{2}`) + ' см', `${2 * k} см`, `${4 * k} см`, `${k + 1} см`],
         steps: [`$h = l \\sin 30^\\circ = ${2 * k} \\cdot \\dfrac{1}{2} = ${k}$ см.`],
@@ -62,6 +67,7 @@ const angle: Prototype = {
       return {
         kind: 'single_choice',
         stem: `Точка віддалена від площини на ${k} см. Похила з цієї точки утворює з площиною кут ${M('45^\\circ')}. Знайдіть проєкцію похилої.`,
+        figure: slantFig({ perp: `${k}`, angle: '45°', proj: '?' }),
         correct: `${k} см`,
         distractors: [M(`${k}\\sqrt{2}`) + ' см', M(`${k}\\sqrt{3}`) + ' см', `${2 * k} см`, M(`\\dfrac{${k}}{2}`) + ' см', `${k + 1} см`],
         steps: [`Трикутник рівнобедрений прямокутний (кути по $45^\\circ$), тому проєкція дорівнює перпендикуляру: $${k}$ см.`],
@@ -70,6 +76,7 @@ const angle: Prototype = {
     return {
       kind: 'single_choice',
       stem: `Похила завдовжки ${2 * k} см утворює з площиною кут ${M('60^\\circ')}. Знайдіть довжину її проєкції.`,
+      figure: slantFig({ slant: `${2 * k}`, angle: '60°', proj: '?' }),
       correct: `${k} см`,
       distractors: [M(`${k}\\sqrt{3}`) + ' см', M(`${k}\\sqrt{2}`) + ' см', `${2 * k} см`, M(`${2 * k}\\sqrt{3}`) + ' см', `${k + 2} см`],
       steps: [`$p = l \\cos 60^\\circ = ${2 * k} \\cdot \\dfrac{1}{2} = ${k}$ см.`],
