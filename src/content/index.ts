@@ -2,6 +2,9 @@ import { topic03 } from './math/t03-powers';
 import { topic04 } from './math/t04-percent';
 import { topic05 } from './math/t05-word-problems';
 import { topic10 } from './math/t10-equations';
+import { topic19 } from './math/t19-functions';
+import { topic24 } from './math/t24-combinatorics';
+import { topic25 } from './math/t25-probability';
 import type { Topic } from '../engine/types';
 
 /** Усі 35 тем математики (програма ЗНО/НМТ). ready = є прототипи. */
@@ -24,13 +27,13 @@ export const MATH_TOPICS: { number: number; title: string; topic?: Topic }[] = [
   { number: 16, title: 'Рівняння з модулем і параметром' },
   { number: 17, title: 'Текстові задачі на рівняння' },
   { number: 18, title: 'Арифметична і геометрична прогресії' },
-  { number: 19, title: 'Функції: властивості, лінійна і квадратична' },
+  { number: 19, title: topic19.title, topic: topic19 },
   { number: 20, title: 'Степенева, показникова, логарифмічна, тригонометричні функції' },
   { number: 21, title: 'Похідна' },
   { number: 22, title: 'Дослідження функції' },
   { number: 23, title: 'Первісна та інтеграл' },
-  { number: 24, title: 'Комбінаторика' },
-  { number: 25, title: 'Ймовірність і статистика' },
+  { number: 24, title: topic24.title, topic: topic24 },
+  { number: 25, title: topic25.title, topic: topic25 },
   { number: 26, title: 'Кути і прямі на площині' },
   { number: 27, title: 'Трикутники' },
   { number: 28, title: 'Чотирикутники' },
