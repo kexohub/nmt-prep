@@ -8,6 +8,9 @@ import { topic07 } from './math/t07-rational';
 import { topic08 } from './math/t08-logarithms';
 import { topic09 } from './math/t09-trigonometry';
 import { topic10 } from './math/t10-equations';
+import { topic11 } from './math/t11-rational-equations';
+import { topic12 } from './math/t12-exponential';
+import { topic13 } from './math/t13-log-equations';
 import { topic18 } from './math/t18-progressions';
 import { topic19 } from './math/t19-functions';
 import { topic24 } from './math/t24-combinatorics';
@@ -29,9 +32,9 @@ export const MATH_TOPICS: { number: number; title: string; topic?: Topic }[] = [
   { number: 8, title: topic08.title, topic: topic08 },
   { number: 9, title: topic09.title, topic: topic09 },
   { number: 10, title: topic10.title, topic: topic10 },
-  { number: 11, title: 'Раціональні та ірраціональні рівняння' },
-  { number: 12, title: 'Показникові рівняння і нерівності' },
-  { number: 13, title: 'Логарифмічні рівняння і нерівності' },
+  { number: 11, title: topic11.title, topic: topic11 },
+  { number: 12, title: topic12.title, topic: topic12 },
+  { number: 13, title: topic13.title, topic: topic13 },
   { number: 14, title: 'Тригонометричні рівняння' },
   { number: 15, title: 'Системи рівнянь і нерівностей' },
   { number: 16, title: 'Рівняння з модулем і параметром' },
