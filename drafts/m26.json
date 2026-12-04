@@ -1,0 +1,354 @@
+{
+  "topic": "m26",
+  "generatedPerPrototype": 5,
+  "tasks": [
+    {
+      "kind": "single_choice",
+      "prototypeId": "m26-adjacent",
+      "seed": 1000,
+      "stem": "Один із суміжних кутів на $32^\\circ$ більший за інший. Знайдіть менший кут.",
+      "options": [
+        "$148^\\circ$",
+        "$84^\\circ$",
+        "$74^\\circ$",
+        "$101^\\circ$",
+        "$106^\\circ$"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "$x + (x + 32^\\circ) = 180^\\circ$, $2x = 148^\\circ$.",
+        "$x = 74^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m26-adjacent",
+      "seed": 1031,
+      "stem": "Один із суміжних кутів на $34^\\circ$ більший за інший. Знайдіть менший кут.",
+      "options": [
+        "$146^\\circ$",
+        "$73^\\circ$",
+        "$102^\\circ$",
+        "$83^\\circ$",
+        "$107^\\circ$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "$x + (x + 34^\\circ) = 180^\\circ$, $2x = 146^\\circ$.",
+        "$x = 73^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m26-adjacent",
+      "seed": 1062,
+      "stem": "Один із суміжних кутів на $76^\\circ$ більший за інший. Знайдіть менший кут.",
+      "options": [
+        "$52^\\circ$",
+        "$104^\\circ$",
+        "$62^\\circ$",
+        "$123^\\circ$",
+        "$128^\\circ$"
+      ],
+      "correctIndex": 0,
+      "steps": [
+        "$x + (x + 76^\\circ) = 180^\\circ$, $2x = 104^\\circ$.",
+        "$x = 52^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m26-adjacent",
+      "seed": 1093,
+      "stem": "Суміжні кути відносяться як 1 : 8. Знайдіть більший з них.",
+      "options": [
+        "$170^\\circ$",
+        "$160^\\circ$",
+        "$20^\\circ$",
+        "$90^\\circ$",
+        "$80^\\circ$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "Нехай кути $1x$ і $8x$: $9x = 180^\\circ$, $x = 20^\\circ$.",
+        "Більший: $8 \\cdot 20^\\circ = 160^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m26-adjacent",
+      "seed": 1124,
+      "stem": "Один із суміжних кутів на $62^\\circ$ більший за інший. Знайдіть менший кут.",
+      "options": [
+        "$59^\\circ$",
+        "$116^\\circ$",
+        "$118^\\circ$",
+        "$121^\\circ$",
+        "$69^\\circ$"
+      ],
+      "correctIndex": 0,
+      "steps": [
+        "$x + (x + 62^\\circ) = 180^\\circ$, $2x = 118^\\circ$.",
+        "$x = 59^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m26-bisector",
+      "seed": 1000,
+      "stem": "Кути $AOB$ і $BOC$ суміжні, $\\angle AOB = 134^\\circ$. Знайдіть кут між бісектрисою кута $AOB$ і променем $OC$.",
+      "options": [
+        "$90^\\circ$",
+        "$103^\\circ$",
+        "$113^\\circ$",
+        "$46^\\circ$",
+        "$67^\\circ$"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "$\\angle BOC = 180^\\circ - 134^\\circ = 46^\\circ$.",
+        "Бісектриса відтинає від $\\angle AOB$ половину біля променя $OB$: $67^\\circ$.",
+        "Шуканий кут: $67^\\circ + 46^\\circ = 113^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m26-bisector",
+      "seed": 1031,
+      "stem": "Кути $AOB$ і $BOC$ суміжні, $\\angle AOB = 152^\\circ$. Знайдіть кут між бісектрисою кута $AOB$ і променем $OC$.",
+      "options": [
+        "$90^\\circ$",
+        "$104^\\circ$",
+        "$28^\\circ$",
+        "$94^\\circ$",
+        "$76^\\circ$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "$\\angle BOC = 180^\\circ - 152^\\circ = 28^\\circ$.",
+        "Бісектриса відтинає від $\\angle AOB$ половину біля променя $OB$: $76^\\circ$.",
+        "Шуканий кут: $76^\\circ + 28^\\circ = 104^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m26-bisector",
+      "seed": 1062,
+      "stem": "Промінь $OC$ — бісектриса кута $AOB$, $\\angle AOB = 136^\\circ$. Знайдіть кут $AOC$.",
+      "options": [
+        "$136^\\circ$",
+        "$68^\\circ$",
+        "$90^\\circ$",
+        "$78^\\circ$",
+        "$44^\\circ$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "Бісектриса ділить кут навпіл: $136^\\circ : 2 = 68^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m26-bisector",
+      "seed": 1093,
+      "stem": "Кути $AOB$ і $BOC$ суміжні, $\\angle AOB = 48^\\circ$. Знайдіть кут між бісектрисою кута $AOB$ і променем $OC$.",
+      "options": [
+        "$156^\\circ$",
+        "$90^\\circ$",
+        "$24^\\circ$",
+        "$146^\\circ$",
+        "$132^\\circ$"
+      ],
+      "correctIndex": 0,
+      "steps": [
+        "$\\angle BOC = 180^\\circ - 48^\\circ = 132^\\circ$.",
+        "Бісектриса відтинає від $\\angle AOB$ половину біля променя $OB$: $24^\\circ$.",
+        "Шуканий кут: $24^\\circ + 132^\\circ = 156^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m26-bisector",
+      "seed": 1124,
+      "stem": "Кути $AOB$ і $BOC$ суміжні, $\\angle AOB = 148^\\circ$. Знайдіть кут між бісектрисою кута $AOB$ і променем $OC$.",
+      "options": [
+        "$106^\\circ$",
+        "$32^\\circ$",
+        "$90^\\circ$",
+        "$74^\\circ$",
+        "$96^\\circ$"
+      ],
+      "correctIndex": 0,
+      "steps": [
+        "$\\angle BOC = 180^\\circ - 148^\\circ = 32^\\circ$.",
+        "Бісектриса відтинає від $\\angle AOB$ половину біля променя $OB$: $74^\\circ$.",
+        "Шуканий кут: $74^\\circ + 32^\\circ = 106^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m26-parallel",
+      "seed": 1000,
+      "stem": "Дві паралельні прямі перетнуто січною. Один із внутрішніх односторонніх кутів дорівнює $129^\\circ$. Знайдіть другий кут цієї пари.",
+      "options": [
+        "$130^\\circ$",
+        "$61^\\circ$",
+        "$51^\\circ$",
+        "$231^\\circ$",
+        "$129^\\circ$"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "Внутрішні односторонні кути в сумі дають $180^\\circ$: $180^\\circ - 129^\\circ = 51^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m26-parallel",
+      "seed": 1031,
+      "stem": "Дві паралельні прямі перетнуто січною. Один із внутрішніх односторонніх кутів дорівнює $146^\\circ$. Знайдіть другий кут цієї пари.",
+      "options": [
+        "$73^\\circ$",
+        "$34^\\circ$",
+        "$214^\\circ$",
+        "$44^\\circ$",
+        "$146^\\circ$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "Внутрішні односторонні кути в сумі дають $180^\\circ$: $180^\\circ - 146^\\circ = 34^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m26-parallel",
+      "seed": 1062,
+      "stem": "Дві паралельні прямі перетнуто січною. Один із внутрішніх різносторонніх кутів дорівнює $130^\\circ$. Знайдіть другий кут цієї пари.",
+      "options": [
+        "$130^\\circ$",
+        "$65^\\circ$",
+        "$140^\\circ$",
+        "$230^\\circ$",
+        "$50^\\circ$"
+      ],
+      "correctIndex": 0,
+      "steps": [
+        "Внутрішні різносторонні кути при паралельних прямих рівні: $130^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m26-parallel",
+      "seed": 1093,
+      "stem": "Дві паралельні прямі перетнуто січною. Один із внутрішніх односторонніх кутів дорівнює $44^\\circ$. Знайдіть другий кут цієї пари.",
+      "options": [
+        "$22^\\circ$",
+        "$136^\\circ$",
+        "$146^\\circ$",
+        "$316^\\circ$",
+        "$46^\\circ$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "Внутрішні односторонні кути в сумі дають $180^\\circ$: $180^\\circ - 44^\\circ = 136^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m26-parallel",
+      "seed": 1124,
+      "stem": "Дві паралельні прямі перетнуто січною. Один із внутрішніх різносторонніх кутів дорівнює $144^\\circ$. Знайдіть другий кут цієї пари.",
+      "options": [
+        "$144^\\circ$",
+        "$216^\\circ$",
+        "$72^\\circ$",
+        "$36^\\circ$",
+        "$154^\\circ$"
+      ],
+      "correctIndex": 0,
+      "steps": [
+        "Внутрішні різносторонні кути при паралельних прямих рівні: $144^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m26-clock",
+      "seed": 1000,
+      "stem": "Який кут (у градусах) утворюють годинна і хвилинна стрілки о 9:00? Укажіть менший із кутів.",
+      "value": 90,
+      "unit": "°",
+      "steps": [
+        "Між стрілками 3 поділок по $30^\\circ$.",
+        "$3 \\cdot 30^\\circ = 90^\\circ$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m26-clock",
+      "seed": 1031,
+      "stem": "Який кут (у градусах) утворюють годинна і хвилинна стрілки о 11:00? Укажіть менший із кутів.",
+      "value": 30,
+      "unit": "°",
+      "steps": [
+        "Між стрілками 1 поділок по $30^\\circ$.",
+        "$1 \\cdot 30^\\circ = 30^\\circ$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m26-clock",
+      "seed": 1062,
+      "stem": "Який кут (у градусах) утворюють годинна і хвилинна стрілки о 9:30? Укажіть менший із кутів.",
+      "value": 105,
+      "unit": "°",
+      "steps": [
+        "Хвилинна стрілка — на 6 (кут $180^\\circ$ від 12). Годинна — посередині між 9 і 10: $9 \\cdot 30^\\circ + 15^\\circ = 285^\\circ$.",
+        "Різниця: $|285^\\circ - 180^\\circ| = 105^\\circ$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m26-clock",
+      "seed": 1093,
+      "stem": "Який кут (у градусах) утворюють годинна і хвилинна стрілки о 2:00? Укажіть менший із кутів.",
+      "value": 60,
+      "unit": "°",
+      "steps": [
+        "Між стрілками 2 поділок по $30^\\circ$.",
+        "$2 \\cdot 30^\\circ = 60^\\circ$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m26-clock",
+      "seed": 1124,
+      "stem": "Який кут (у градусах) утворюють годинна і хвилинна стрілки о 10:00? Укажіть менший із кутів.",
+      "value": 60,
+      "unit": "°",
+      "steps": [
+        "Між стрілками 2 поділок по $30^\\circ$.",
+        "$2 \\cdot 30^\\circ = 60^\\circ$."
+      ],
+      "points": 2
+    }
+  ]
+}
