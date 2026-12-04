@@ -63,6 +63,7 @@ h3 { font-size: 1rem; margin: 20px 0 6px; }
 .card.good { border-color: var(--good); background: var(--good-soft); }
 .card.review { border-color: var(--bad); }
 .formulas { margin: 0; display: grid; gap: 4px; }
+.formulas > div, .formulas dd { min-width: 0; }
 .formulas dt { color: var(--muted); font-size: 0.9rem; }
 .formulas dd { margin: 0 0 8px; }
 .formula { overflow-x: auto; overflow-y: hidden; }
@@ -180,3 +181,8 @@ h3 { font-size: 1rem; margin: 20px 0 6px; }
 .figure text { fill: var(--text); font: 600 15px system-ui, sans-serif; }
 .figure text.small { font-size: 12px; font-weight: 400; fill: var(--muted, #888); }
 .match-rows .figure { justify-content: flex-start; }
+
+/* Пояснення з дробами: більше місця між рядками, розділовий знак тримається формули. */
+.trick p, .shortcut p, .steps li, .rule { line-height: 1.75; }
+.trick .katex, .shortcut .katex, .rule .katex { display: inline-block; margin: 0.25em 0; }
+.nobr { white-space: nowrap; }
