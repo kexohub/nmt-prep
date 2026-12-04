@@ -14,6 +14,12 @@ function check(text: string) {
   }
 }
 
+describe('конспект', () => {
+  it('є в кожній темі', () => {
+    for (const topic of READY_TOPICS) expect(topic.notes?.length ?? 0, topic.id).toBeGreaterThanOrEqual(1);
+  });
+});
+
 describe('лайфхаки', () => {
   it('є в кожній темі', () => {
     for (const topic of READY_TOPICS) expect(topic.tricks?.length ?? 0, topic.id).toBeGreaterThanOrEqual(3);
@@ -23,7 +29,7 @@ describe('лайфхаки', () => {
 describe('формули рендеряться без помилок', () => {
   for (const topic of READY_TOPICS) {
     it(`тема ${topic.number}`, () => {
-      topic.summary.forEach(check);
+      for (const note of topic.notes ?? []) [note.title, ...note.items.flatMap((i) => [i.term, i.text, i.example ?? ''])].forEach(check);
       for (const tr of topic.tricks ?? []) [tr.title, tr.text, tr.example, tr.caution ?? ''].forEach(check);
       topic.formulas.forEach((f) => expect(() => katex.renderToString(f.tex, { throwOnError: true, displayMode: true }), f.tex).not.toThrow());
       for (const proto of topic.prototypes) {

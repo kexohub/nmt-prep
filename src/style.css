@@ -186,3 +186,18 @@ h3 { font-size: 1rem; margin: 20px 0 6px; }
 .trick p, .shortcut p, .steps li, .rule { line-height: 1.75; }
 .trick .katex, .shortcut .katex, .rule .katex { display: inline-block; margin: 0.25em 0; }
 .nobr { white-space: nowrap; }
+
+/* Конспект: «термін — пояснення», приклад під поясненням. На телефоні термін над поясненням, на ширшому екрані — дві колонки. */
+.notes { display: grid; gap: 14px; }
+.note h3 { margin: 4px 0 6px; font-size: 1.02rem; color: var(--accent); }
+.note dl { margin: 0; }
+.note-row { padding: 7px 0; border-top: 1px solid var(--line); line-height: 1.6; }
+.note-row:first-child { border-top: none; }
+.note-row dt { font-weight: 700; }
+.note-row dd { margin: 2px 0 0; min-width: 0; overflow-x: auto; overflow-y: hidden; padding: 0.2em 0; }
+.note-ex { font-size: 0.95rem; margin-top: 2px; }
+.note .katex { display: inline-block; margin: 0.15em 0; }
+@media (min-width: 560px) {
+  .note-row { display: grid; grid-template-columns: minmax(8.5em, 32%) 1fr; gap: 12px; align-items: baseline; }
+  .note-row dd { margin: 0; }
+}

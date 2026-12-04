@@ -34,6 +34,9 @@ import { topic33 } from './math/t33-polyhedra';
 import { topic34 } from './math/t34-solids';
 import { topic35 } from './math/t35-space-coordinates';
 import type { Topic } from '../engine/types';
+import { NOTES_A } from './math/notes-a';
+import { NOTES_B } from './math/notes-b';
+import { NOTES_C } from './math/notes-c';
 import { TRICKS } from './math/tricks';
 
 /** Усі 35 тем математики (програма ЗНО/НМТ). ready = є прототипи. */
@@ -75,6 +78,10 @@ export const MATH_TOPICS: { number: number; title: string; topic?: Topic }[] = [
   { number: 35, title: topic35.title, topic: topic35 },
 ];
 
-for (const t of MATH_TOPICS) if (t.topic && TRICKS[t.topic.id]) t.topic.tricks = TRICKS[t.topic.id];
+const NOTES = { ...NOTES_A, ...NOTES_B, ...NOTES_C };
+for (const t of MATH_TOPICS) {
+  if (t.topic && TRICKS[t.topic.id]) t.topic.tricks = TRICKS[t.topic.id];
+  if (t.topic && NOTES[t.topic.id]) t.topic.notes = NOTES[t.topic.id];
+}
 
 export const READY_TOPICS: Topic[] = MATH_TOPICS.flatMap((t) => (t.topic ? [t.topic] : []));
