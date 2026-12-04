@@ -1,0 +1,152 @@
+import { num } from '../../engine/format';
+import type { Prototype, Topic } from '../../engine/types';
+import { M } from './tex';
+
+/** Цілі (a, b, c, d) з a² + b² + c² = d². */
+const QUADS = [[1, 2, 2, 3], [2, 3, 6, 7], [1, 4, 8, 9], [4, 4, 7, 9], [2, 6, 9, 11], [6, 6, 7, 11], [3, 4, 12, 13], [2, 10, 11, 15], [2, 5, 14, 15], [4, 8, 8, 12]] as const;
+
+const cube: Prototype = {
+  id: 'm33-cube',
+  topic: 'm33',
+  title: 'Куб',
+  difficulty: 1,
+  rule: 'Куб з ребром $a$: об\'єм $V = a^3$, площа поверхні $S = 6a^2$, діагональ $d = a\\sqrt{3}$.',
+  trap: 'Поверхня куба — шість граней, а не чотири.',
+  generate(rng) {
+    const a = rng.int(2, 10);
+    const ask = rng.pick(['volume', 'surface', 'edge'] as const);
+    if (ask === 'volume') {
+      return {
+        kind: 'short_answer',
+        stem: `Площа поверхні куба дорівнює ${6 * a * a} см². Знайдіть його об'єм.`,
+        value: a ** 3,
+        unit: 'см³',
+        steps: [`Площа однієї грані: $${6 * a * a} : 6 = ${a * a}$ см², ребро $a = ${a}$ см.`, `$V = ${a}^3 = ${a ** 3}$ см³.`],
+      };
+    }
+    if (ask === 'surface') {
+      return {
+        kind: 'short_answer',
+        stem: `Об'єм куба дорівнює ${a ** 3} см³. Знайдіть площу його поверхні.`,
+        value: 6 * a * a,
+        unit: 'см²',
+        steps: [`Ребро: $a = \\sqrt[3]{${a ** 3}} = ${a}$ см.`, `$S = 6a^2 = 6 \\cdot ${a * a} = ${6 * a * a}$ см².`],
+      };
+    }
+    return {
+      kind: 'single_choice',
+      stem: `Ребро куба дорівнює ${a} см. Знайдіть діагональ куба.`,
+      correct: M(`${a}\\sqrt{3}`) + ' см',
+      distractors: [M(`${a}\\sqrt{2}`) + ' см', `${3 * a} см`, `${a * a} см`, M(`${2 * a}\\sqrt{3}`) + ' см', M(`\\sqrt{${2 * a}}`) + ' см'],
+      steps: [`$d = \\sqrt{a^2 + a^2 + a^2} = a\\sqrt{3} = ${a}\\sqrt{3}$ см.`],
+    };
+  },
+};
+
+const boxDiagonal: Prototype = {
+  id: 'm33-box-diagonal',
+  topic: 'm33',
+  title: 'Діагональ прямокутного паралелепіпеда',
+  difficulty: 2,
+  rule: '$d^2 = a^2 + b^2 + c^2$, де $a$, $b$, $c$ — виміри паралелепіпеда.',
+  generate(rng) {
+    const [a, b, c, d] = rng.pick(QUADS);
+    const k = rng.pick([1, 1, 2] as const);
+    const [x, y, z] = rng.shuffle([a * k, b * k, c * k]);
+    return {
+      kind: 'short_answer',
+      stem: `Виміри прямокутного паралелепіпеда дорівнюють ${x} см, ${y} см і ${z} см. Знайдіть його діагональ.`,
+      value: d * k,
+      unit: 'см',
+      steps: [`$d = \\sqrt{${x}^2 + ${y}^2 + ${z}^2} = \\sqrt{${x * x + y * y + z * z}} = ${d * k}$ см.`],
+    };
+  },
+};
+
+const prismVolume: Prototype = {
+  id: 'm33-prism',
+  topic: 'm33',
+  title: 'Об\'єм призми',
+  difficulty: 2,
+  rule: 'Об\'єм призми $V = S_{\\text{осн}} \\cdot h$.',
+  trap: 'Площа прямокутного трикутника в основі — половина добутку катетів.',
+  generate(rng) {
+    const a = rng.int(2, 10);
+    const b = rng.int(2, 10);
+    const h = rng.int(2, 12);
+    const S = (a * b) / 2;
+    return {
+      kind: 'short_answer',
+      stem: `Основа прямої призми — прямокутний трикутник з катетами ${a} см і ${b} см. Висота призми ${h} см. Знайдіть об'єм призми.`,
+      value: S * h,
+      unit: 'см³',
+      steps: [`$S_{\\text{осн}} = \\dfrac{${a} \\cdot ${b}}{2} = ${num(S).replace(',', '{,}')}$ см².`, `$V = ${num(S).replace(',', '{,}')} \\cdot ${h} = ${num(S * h).replace(',', '{,}')}$ см³.`],
+    };
+  },
+};
+
+const pyramidVolume: Prototype = {
+  id: 'm33-pyramid',
+  topic: 'm33',
+  title: 'Об\'єм піраміди',
+  difficulty: 2,
+  rule: 'Об\'єм піраміди $V = \\dfrac{1}{3} S_{\\text{осн}} \\cdot h$.',
+  trap: 'Не забудьте множник $\\dfrac{1}{3}$ — без нього вийде об\'єм призми.',
+  generate(rng) {
+    const a = rng.int(2, 12);
+    const h = 3 * rng.int(1, 6);
+    const V = (a * a * h) / 3;
+    return {
+      kind: 'single_choice',
+      stem: `Основа піраміди — квадрат зі стороною ${a} см, висота піраміди ${h} см. Знайдіть об'єм піраміди.`,
+      correct: `${num(V)} см³`,
+      distractors: [`${num(a * a * h)} см³`, `${num((a * a * h) / 2)} см³`, `${num((a * h) / 3)} см³`, `${num((4 * a * h) / 3)} см³`, `${num(V + a)} см³`],
+      steps: [`$S_{\\text{осн}} = ${a}^2 = ${a * a}$ см².`, `$V = \\dfrac{1}{3} \\cdot ${a * a} \\cdot ${h} = ${V}$ см³.`],
+    };
+  },
+};
+
+const elements: Prototype = {
+  id: 'm33-elements',
+  topic: 'm33',
+  title: 'Вершини, ребра, грані',
+  difficulty: 1,
+  rule: '$n$-кутна призма: $2n$ вершин, $3n$ ребер, $n + 2$ грані. $n$-кутна піраміда: $n + 1$ вершина, $2n$ ребер, $n + 1$ грань.',
+  generate(rng) {
+    const n = rng.int(3, 12);
+    const prism = rng.next() < 0.5;
+    const ask = rng.pick(['v', 'e', 'f'] as const);
+    const vals = prism ? { v: 2 * n, e: 3 * n, f: n + 2 } : { v: n + 1, e: 2 * n, f: n + 1 };
+    const word = { v: 'вершин', e: 'ребер', f: 'граней' }[ask];
+    return {
+      kind: 'short_answer',
+      stem: `Скільки ${word} має ${n}-кутна ${prism ? 'призма' : 'піраміда'}?`,
+      value: vals[ask],
+      steps: [
+        prism
+          ? `Призма має дві основи по $${n}$ вершин; ребра: по $${n}$ у кожній основі й $${n}$ бічних; грані: $${n}$ бічних і 2 основи.`
+          : `Піраміда: $${n}$ вершин основи і вершина; ребра: $${n}$ в основі й $${n}$ бічних; грані: $${n}$ бічних і основа.`,
+        `Відповідь: $${vals[ask]}$.`,
+      ],
+    };
+  },
+};
+
+export const topic33: Topic = {
+  id: 'm33',
+  subject: 'math',
+  number: 33,
+  title: 'Многогранники',
+  summary: [
+    'Призма: дві рівні основи і бічні грані-паралелограми. Прямокутний паралелепіпед — призма, у якої всі грані прямокутники; куб — усі грані квадрати.',
+    'Піраміда: основа-многокутник і бічні грані-трикутники зі спільною вершиною.',
+    'Об\'єм призми $S_{\\text{осн}} \\cdot h$, піраміди — утричі менший: $\\dfrac{1}{3}S_{\\text{осн}} \\cdot h$.',
+  ],
+  formulas: [
+    { name: 'Куб', tex: 'V = a^3,\\quad S = 6a^2,\\quad d = a\\sqrt{3}' },
+    { name: 'Прямокутний паралелепіпед', tex: 'V = abc,\\quad d^2 = a^2 + b^2 + c^2' },
+    { name: 'Призма', tex: 'V = S_{\\text{осн}} \\cdot h' },
+    { name: 'Піраміда', tex: 'V = \\dfrac{1}{3} S_{\\text{осн}} \\cdot h' },
+  ],
+  prototypes: [elements, cube, boxDiagonal, prismVolume, pyramidVolume],
+};
