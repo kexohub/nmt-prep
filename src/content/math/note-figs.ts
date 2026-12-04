@@ -1,0 +1,234 @@
+import type { Figure, P } from '../../engine/figure';
+import { plot } from './graphs';
+import { numLine } from './numline';
+
+/** Малюнки до конспектів: числові прямі з проміжками і графіки. Усі числа збігаються з прикладами в конспекті. */
+
+const I = Infinity;
+const under = (f: (x: number) => number, a: number, b: number): P[] => {
+  const pts: P[] = [[a, 0]];
+  for (let i = 0; i <= 60; i++) {
+    const x = a + ((b - a) * i) / 60;
+    pts.push([x, f(x)]);
+  }
+  pts.push([b, 0]);
+  return pts;
+};
+
+// Тема 2. Модуль і проміжки.
+export const absValue = numLine({ from: -6, to: 6, dots: [{ at: -5 }, { at: 5 }], labels: [0], spans: [{ a: -5, b: 0, label: '5' }, { a: 0, b: 5, label: '5' }] });
+export const absDistance = numLine({ from: 1, to: 9, dots: [{ at: 3 }, { at: 7 }], spans: [{ a: 3, b: 7, label: '4' }] });
+export const absEq = numLine({ from: -5, to: 5, dots: [{ at: -3 }, { at: 3 }], labels: [0], spans: [{ a: -3, b: 0, label: '3' }, { a: 0, b: 3, label: '3' }] });
+export const absLess = numLine({ from: -4, to: 4, bands: [{ a: -2, b: 2 }], result: { a: -2, b: 2 }, labels: [0] });
+export const absMore = numLine({ from: -5, to: 5, bands: [{ a: -I, b: -2 }, { a: 2, b: I }], result: [{ a: -I, b: -2 }, { a: 2, b: I }], labels: [0] });
+
+export const segment = numLine({ from: 0, to: 6, bands: [{ a: 1, b: 4, aIn: true, bIn: true }], result: { a: 1, b: 4, aIn: true, bIn: true }, labels: [0] });
+export const interval = numLine({ from: 0, to: 6, bands: [{ a: 1, b: 4 }], result: { a: 1, b: 4 }, labels: [0] });
+export const ray = numLine({ from: 0, to: 7, bands: [{ a: 3, b: I, aIn: true }], result: { a: 3, b: I, aIn: true }, labels: [0] });
+const two = [{ a: 1, b: 5, aIn: true, bIn: true }, { a: 3, b: 8, aIn: true, bIn: true, row: 2 as const }];
+export const intersection = numLine({ from: 0, to: 9, bands: two, result: { a: 3, b: 5, aIn: true, bIn: true } });
+export const union = numLine({ from: 0, to: 9, bands: two, result: { a: 1, b: 8, aIn: true, bIn: true } });
+
+// Тема 10. Нерівності.
+export const linearIneq = numLine({ from: -6, to: 1, bands: [{ a: -I, b: -3 }], result: { a: -I, b: -3 }, labels: [0] });
+const q = (x: number) => x * x - 2 * x - 3;
+export const quadIneq: Figure = plot({
+  x: [-2, 4],
+  y: [-4, 5],
+  areas: [under(q, -1, 3)],
+  hatch: true,
+  curves: [{ f: q, from: -2, to: 4 }],
+  polys: [{ pts: [[-1, 0], [3, 0]] }],
+  marks: [{ at: [-1, 0], open: true }, { at: [3, 0], open: true }],
+  texts: [
+    { at: [-1, 0], s: '−1', push: [-1, -1], small: true },
+    { at: [3, 0], s: '3', push: [1, -1], small: true },
+  ],
+});
+
+// Тема 12. Показникова нерівність 2^x > 8.
+const e2 = (x: number) => 2 ** x;
+export const expIneq: Figure = plot({
+  x: [-2, 4],
+  y: [-1, 9],
+  curves: [{ f: e2, from: -2, to: 3, bold: false }, { f: e2, from: 3, to: 4 }],
+  hlines: [8],
+  yticks: [8],
+  marks: [{ at: [3, 8], open: true, guides: 'x' }],
+  polys: [{ pts: [[3, 0], [4, 0]] }],
+  xticks: [3],
+  texts: [{ at: [1.2, 3.2], s: 'y = 2ˣ', push: [-1, 0], small: true }],
+});
+
+// Тема 13. Відповідь логарифмічної нерівності — спільна частина з ОДЗ.
+export const logOdz = numLine({ from: -1, to: 1.5, bands: [{ a: 0, b: I }, { a: -I, b: 0.5, row: 2 }], result: { a: 0, b: 0.5 } });
+
+// Тема 14. Системи нерівностей.
+export const systemIneq = numLine({ from: 0, to: 7, bands: [{ a: 2, b: I }, { a: -I, b: 5, bIn: true, row: 2 }], result: { a: 2, b: 5, bIn: true }, labels: [0] });
+export const systemNone = numLine({ from: -1, to: 7, bands: [{ a: 5, b: I }, { a: -I, b: 1, row: 2 }], labels: [0] });
+
+// Тема 16. Модуль у рівнянні: графік y = |x − 2| і пряма y = b.
+const vee = { pts: [[-4, 6], [2, 0], [8, 6]] as P[] };
+export const absTwoRoots: Figure = plot({
+  x: [-4, 8],
+  y: [-1, 6],
+  polys: [vee],
+  hlines: [5],
+  yticks: [5],
+  marks: [{ at: [-3, 5], guides: 'x' }, { at: [7, 5], guides: 'x' }],
+  xticks: [-3, 2, 7],
+  texts: [{ at: [4.2, 1.6], s: 'y = |x − 2|', push: [1, 0], small: true }],
+});
+export const absNoRoots: Figure = plot({
+  x: [-4, 8],
+  y: [-2, 6],
+  polys: [vee],
+  hlines: [-1],
+  yticks: [-1],
+  xticks: [2],
+  texts: [{ at: [4.2, 1.6], s: 'y = |x − 2|', push: [1, 0], small: true }],
+});
+
+// Тема 19. Функції.
+export const zeroFn: Figure = plot({
+  x: [-1, 5],
+  y: [-5, 3],
+  polys: [{ pts: [[0.5, -5], [4.5, 3]] }],
+  marks: [{ at: [3, 0] }],
+  xticks: [3],
+  texts: [{ at: [4.2, 2.4], s: 'y = 2x − 6', push: [-1, 0], small: true }],
+});
+export const slopes: Figure = plot({
+  x: [-3, 3],
+  y: [-3, 5],
+  polys: [{ pts: [[-2, -3], [2, 5]] }, { pts: [[-2, 5], [2, -3]], dash: true }],
+  texts: [
+    { at: [2, 5], s: 'k > 0', push: [1, 0], small: true },
+    { at: [2, -3], s: 'k < 0', push: [1, 0], small: true },
+  ],
+});
+export const intercept: Figure = plot({
+  x: [-2, 3],
+  y: [-5, 5],
+  polys: [{ pts: [[-1 / 3, -5], [3, 5]] }],
+  marks: [{ at: [0, -4], label: '(0; −4)', push: [-1, 0] }],
+  texts: [{ at: [2.2, 2.6], s: 'y = 3x − 4', push: [-1, 0], small: true }],
+});
+export const parabolaBranches: Figure = plot({
+  x: [-3, 3],
+  y: [-4, 4],
+  curves: [{ f: (x) => x * x, from: -2, to: 2 }, { f: (x) => -x * x, from: -2, to: 2, dash: true }],
+  texts: [
+    { at: [2, 4], s: 'a > 0', push: [1, 0], small: true },
+    { at: [2, -4], s: 'a < 0', push: [1, 0], small: true },
+  ],
+});
+export const vertex: Figure = plot({
+  x: [-1, 5],
+  y: [-4, 6],
+  curves: [{ f: (x) => x * x - 4 * x + 1, from: -1, to: 5 }],
+  marks: [{ at: [2, -3], label: '(2; −3)', push: [1, -1], guides: true }],
+});
+
+// Тема 20. Показникова, логарифмічна, синус.
+export const expPair: Figure = plot({
+  x: [-3, 3],
+  y: [-1, 8],
+  curves: [{ f: e2, from: -3, to: 3 }, { f: (x) => 0.5 ** x, from: -3, to: 3, dash: true }],
+  marks: [{ at: [0, 1] }],
+  texts: [
+    { at: [2.6, 6], s: 'y = 2ˣ', push: [1, 0], small: true },
+    { at: [-2.6, 6], s: 'y = 0,5ˣ', push: [-1, 0], small: true },
+  ],
+});
+export const logPair: Figure = plot({
+  x: [-1, 8],
+  y: [-3, 3],
+  curves: [{ f: Math.log2, from: 0.125, to: 8 }, { f: (x) => -Math.log2(x), from: 0.125, to: 8, dash: true }],
+  marks: [{ at: [1, 0] }],
+  texts: [
+    { at: [8, 3], s: 'log₂x', push: [0, 1], small: true },
+    { at: [8, -3], s: 'log₀,₅x', push: [0, -1], small: true },
+  ],
+});
+export const sine: Figure = plot({
+  x: [-7, 7],
+  y: [-1.6, 1.6],
+  sketch: true,
+  curves: [{ f: Math.sin, from: -7, to: 7 }],
+  hlines: [1, -1],
+  yticks: [1, -1],
+  texts: [
+    { at: [Math.PI, 0], s: 'π', push: [0.4, 1], small: true },
+    { at: [2 * Math.PI, 0], s: '2π', push: [0.5, -1], small: true },
+    { at: [-Math.PI, 0], s: '−π', push: [-0.4, -1], small: true },
+  ],
+});
+
+// Тема 22. Похідна.
+const g = (x: number) => x * x - 4 * x;
+export const monotone: Figure = plot({
+  x: [-1, 5],
+  y: [-5, 5],
+  curves: [{ f: g, from: -1, to: 5 }],
+  marks: [{ at: [2, -4], guides: 'x' }],
+  xticks: [2],
+  texts: [
+    { at: [1.2, -4.6], s: 'спадає', push: [-1, 0], small: true },
+    { at: [2.8, -4.6], s: 'зростає', push: [1, 0], small: true },
+  ],
+});
+export const extrema: Figure = plot({
+  x: [-2.5, 2.5],
+  y: [-3, 3],
+  curves: [{ f: (x) => x ** 3 - 3 * x, from: -2.1, to: 2.1 }],
+  marks: [
+    { at: [-1, 2], label: 'max', push: [0, 1], guides: 'x' },
+    { at: [1, -2], label: 'min', push: [0, -1], guides: 'x' },
+  ],
+  xticks: [-1, 1],
+});
+export const segmentMax: Figure = plot({
+  x: [-4, 6],
+  y: [-1, 10],
+  curves: [{ f: (x) => x * x, from: -2, to: -1, dash: true }, { f: (x) => x * x, from: -1, to: 3 }, { f: (x) => x * x, from: 3, to: 3.15, dash: true }],
+  marks: [
+    { at: [-1, 1], label: 'f(−1) = 1', push: [-1, 0] },
+    { at: [0, 0], label: 'f(0) = 0', push: [1, -1] },
+    { at: [3, 9], label: 'f(3) = 9', push: [1, 0] },
+  ],
+});
+
+// Тема 23. Площа під графіком.
+export const areaUnder: Figure = plot({
+  x: [-1, 5],
+  y: [-1, 10],
+  areas: [under((x) => x * x, 0, 3)],
+  hatch: true,
+  curves: [{ f: (x) => x * x, from: -1, to: 3.15 }],
+  xticks: [3],
+  texts: [
+    { at: [3, 2], s: 'S = 9', push: [1, 0] },
+    { at: [3.15, 9.9], s: 'y = x²', push: [1, 0], small: true },
+  ],
+});
+
+// Тема 9. Чверті одиничного кола.
+const quarter = (x: number, y: number, num: string, sign: string) => [
+  { t: 'text' as const, at: [x, y + 0.14] as P, s: num },
+  { t: 'text' as const, at: [x, y - 0.14] as P, s: sign, small: true },
+];
+export const quarters: Figure = {
+  big: true,
+  items: [
+    { t: 'arrow', a: [-1.25, 0], b: [1.3, 0], axis: true },
+    { t: 'arrow', a: [0, -1.25], b: [0, 1.3], axis: true },
+    { t: 'circle', c: [0, 0], r: 1 },
+    { t: 'text', at: [1.3, 0], s: 'x', push: [0.3, -1], small: true },
+    { t: 'text', at: [0, 1.3], s: 'y', push: [1, -0.3], small: true },
+    ...quarter(0.5, 0.48, 'I', 'усі +'),
+    ...quarter(-0.5, 0.48, 'II', 'sin +'),
+    ...quarter(-0.5, -0.48, 'III', 'tg, ctg +'),
+    ...quarter(0.5, -0.48, 'IV', 'cos +'),
+  ],
+};

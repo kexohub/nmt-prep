@@ -1,4 +1,5 @@
 import type { Note } from '../engine/types';
+import { Figure } from './Figure';
 import { Rich } from './Rich';
 
 /** Конспект теми: розділи, у кожному — пункти «термін — пояснення» і приклад. */
@@ -8,6 +9,7 @@ export function Notes({ notes }: { notes: Note[] }) {
       {notes.map((n) => (
         <div key={n.title} className="note">
           <h3><Rich text={n.title} /></h3>
+          {n.figure && <Figure fig={n.figure} />}
           <dl>
             {n.items.map((it, i) => (
               <div key={i} className="note-row">
@@ -20,6 +22,7 @@ export function Notes({ notes }: { notes: Note[] }) {
                       <Rich text={it.example} />
                     </div>
                   )}
+                  {it.figure && <Figure fig={it.figure} />}
                 </dd>
               </div>
             ))}

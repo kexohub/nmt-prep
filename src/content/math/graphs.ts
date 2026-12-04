@@ -25,6 +25,8 @@ export type PlotOpts = {
   polys?: { pts: P[]; bold?: boolean; dash?: boolean }[];
   /** Зафарбовані області. */
   areas?: P[][];
+  /** Штрихувати області замість заливки (осі під ними лишаються видимі). */
+  hatch?: boolean;
   marks?: Mark[];
   /** Підписані поділки на осях. */
   xticks?: number[];
@@ -52,7 +54,7 @@ export function plot(o: PlotOpts): Figure {
   const T = (p: P): P => [p[0] * sx, p[1] * sy];
   const items: FigItem[] = [];
 
-  for (const a of o.areas ?? []) items.push({ t: 'line', pts: a.map(T), closed: true, area: true });
+  for (const a of o.areas ?? []) items.push(o.hatch ? { t: 'line', pts: a.map(T), closed: true, hatch: 1 } : { t: 'line', pts: a.map(T), closed: true, area: true });
 
   if (!grid) {
     const e = 0.5;
