@@ -30,7 +30,12 @@ for (const topic of READY_TOPICS) {
         md.push(`Відповідь: **${num(t.value)}**${t.unit ? ' ' + t.unit : ''}`, '');
       }
       md.push(...t.steps.map((s, i) => `${i + 1}. ${s}`), '');
+      if (t.shortcut) md.push(`⚡ Швидше: ${t.shortcut.join(' ')}`, '');
     }
+  }
+  if (topic.tricks?.length) {
+    md.push('## Лайфхаки теми', '');
+    for (const tr of topic.tricks) md.push(`**${tr.title}.** ${tr.text}`, '', `Приклад: ${tr.example}`, '', ...(tr.caution ? [`Зверни увагу: ${tr.caution}`, ''] : []));
   }
   writeFileSync(`drafts/${topic.id}.md`, md.join('\n'));
   writeFileSync(`drafts/${topic.id}.json`, JSON.stringify({ topic: topic.id, generatedPerPrototype: perPrototype, tasks }, null, 2));

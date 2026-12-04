@@ -1,6 +1,6 @@
 import { num } from '../../engine/format';
 import type { Prototype, Topic } from '../../engine/types';
-import { M } from './tex';
+import { M, quadHint } from './tex';
 
 /** Цілі (a, b, c, d) з a² + b² + c² = d². */
 const QUADS = [[1, 2, 2, 3], [2, 3, 6, 7], [1, 4, 8, 9], [4, 4, 7, 9], [2, 6, 9, 11], [6, 6, 7, 11], [3, 4, 12, 13], [2, 10, 11, 15], [2, 5, 14, 15], [4, 8, 8, 12]] as const;
@@ -59,6 +59,7 @@ const boxDiagonal: Prototype = {
       value: d * k,
       unit: 'см',
       steps: [`$d = \\sqrt{${x}^2 + ${y}^2 + ${z}^2} = \\sqrt{${x * x + y * y + z * z}} = ${d * k}$ см.`],
+      shortcut: quadHint(x, y, z, d * k) ? [`Виміри $${x}, ${y}, ${z}$ — це «просторова трійка» $${quadHint(x, y, z, d * k)}$. Діагональ $${d * k}$ см.`] : undefined,
     };
   },
 };

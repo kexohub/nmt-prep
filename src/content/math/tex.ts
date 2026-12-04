@@ -19,6 +19,35 @@ export function poly(parts: [number, string][]): string {
   return out.join(' ') || '0';
 }
 
+/** Основні піфагорові трійки, які варто знати напам'ять. */
+const BASE_TRIPLES = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25]];
+
+/**
+ * Якщо (a, b, c) — кратне відомої трійки, повертає підказку на зразок «(3, 4, 5) · 2», інакше null.
+ * Порядок катетів не важливий.
+ */
+export function tripleHint(a: number, b: number, c: number): string | null {
+  const [x, y] = a < b ? [a, b] : [b, a];
+  for (const [p, q, r] of BASE_TRIPLES) {
+    const k = c / r;
+    if (Number.isInteger(k) && x === p * k && y === q * k) return k === 1 ? `(${p}, ${q}, ${r})` : `(${p}, ${q}, ${r}) \\cdot ${k}`;
+  }
+  return null;
+}
+
+/** «Просторові трійки»: a² + b² + c² = d², які є в лайфхаках тем 33 і 35. */
+const BASE_QUADS = [[1, 2, 2, 3], [2, 3, 6, 7], [1, 4, 8, 9], [2, 6, 9, 11]];
+
+/** Якщо (x, y, z, d) — кратне відомої просторової трійки (у будь-якому порядку), повертає підказку, інакше null. */
+export function quadHint(x: number, y: number, z: number, d: number): string | null {
+  const s = [x, y, z].sort((p, q) => p - q);
+  for (const [a, b, c, r] of BASE_QUADS) {
+    const k = d / r;
+    if (Number.isInteger(k) && s[0] === a * k && s[1] === b * k && s[2] === c * k) return k === 1 ? `(${a}, ${b}, ${c}) \\to ${r}` : `(${a}, ${b}, ${c}) \\to ${r}$, помножена на $${k}`;
+  }
+  return null;
+}
+
 export function gcd(a: number, b: number): number {
   a = Math.abs(a);
   b = Math.abs(b);

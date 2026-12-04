@@ -1,6 +1,6 @@
 import { tnum } from '../../engine/format';
 import type { Prototype, Topic } from '../../engine/types';
-import { M } from './tex';
+import { M, quadHint } from './tex';
 
 const par = (x: number) => (x < 0 ? `(${x})` : `${x}`);
 const P = (x: number | string, y: number | string, z: number | string) => `(${x};\\ ${y};\\ ${z})`;
@@ -22,6 +22,7 @@ const distance: Prototype = {
       stem: `Знайдіть відстань між точками ${M(`A${P(a[0], a[1], a[2])}`)} і ${M(`B${P(b[0], b[1], b[2])}`)}.`,
       value: d,
       steps: [`$AB = \\sqrt{${dx * dx} + ${dy * dy} + ${dz * dz}} = \\sqrt{${d * d}} = ${d}$.`],
+      shortcut: quadHint(dx, dy, dz, d) ? [`Різниці координат $${dx}, ${dy}, ${dz}$ — це «просторова трійка» $${quadHint(dx, dy, dz, d)}$. Відстань $${d}$.`] : undefined,
     };
   },
 };

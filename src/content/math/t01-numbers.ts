@@ -4,6 +4,16 @@ import { frac, gcd, M } from './tex';
 
 const lcm = (a: number, b: number) => (a / gcd(a, b)) * b;
 
+/** НСК перебором кратних більшого числа — якщо до відповіді не більше 6 кроків. */
+function multiplesHint(a: number, b: number, L: number): string[] | undefined {
+  const big = Math.max(a, b);
+  const small = Math.min(a, b);
+  const k = L / big;
+  if (k > 6) return undefined;
+  const list = Array.from({ length: k }, (_, i) => big * (i + 1));
+  return [`Перебирай кратні більшого числа: $${list.join(',\\ ')}$. Перше, що ділиться на $${small}$, — це $${L}$.`];
+}
+
 /** Пара чисел a = g·x, b = g·y з НСД рівно g. */
 function pair(rng: { int(a: number, b: number): number }) {
   for (;;) {
@@ -30,6 +40,10 @@ const gcdP: Prototype = {
       correct: num(g),
       distractors: [num(lcm(a, b)), num(a * b), num(2 * g), num(x * y), num(g === 2 ? 4 : g / 2), num(Math.min(a, b)), num(1)],
       steps: [`$${a} = ${g} \\cdot ${x}$, $${b} = ${g} \\cdot ${y}$, а числа $${x}$ і $${y}$ не мають спільних дільників, крім 1.`, `НСД$(${a};\\ ${b}) = ${g}$.`],
+      shortcut: [
+        `НСД ділить і різницю чисел: $${Math.max(a, b)} - ${Math.min(a, b)} = ${Math.abs(a - b)}$. Тож НСД — один із дільників числа $${Math.abs(a - b)}$.`,
+        `Перевіряй дільники $${Math.abs(a - b)}$ від найбільшого: перший, на який діляться і $${a}$, і $${b}$, — це $${g}$.`,
+      ],
     };
   },
 };
@@ -51,6 +65,7 @@ const lcmP: Prototype = {
         value: L,
         unit: 'хв',
         steps: [`Шукаємо найменше число, що ділиться і на ${a}, і на ${b}: це НСК.`, `НСД$(${a};\\ ${b}) = ${g}$, тому НСК $= \\dfrac{${a} \\cdot ${b}}{${g}} = ${L}$ хв.`],
+        shortcut: multiplesHint(a, b, L),
       };
     }
     return {
@@ -58,6 +73,7 @@ const lcmP: Prototype = {
       stem: `Знайдіть найменше спільне кратне чисел ${a} і ${b}.`,
       value: L,
       steps: [`НСД$(${a};\\ ${b}) = ${g}$.`, `НСК $= \\dfrac{${a} \\cdot ${b}}{${g}} = \\dfrac{${a * b}}{${g}} = ${L}$.`],
+      shortcut: multiplesHint(a, b, L),
     };
   },
 };

@@ -44,6 +44,10 @@ const work: Prototype = {
         `За 1 год разом: $\\dfrac{1}{${a}} + \\dfrac{1}{${b}} = \\dfrac{${b} + ${a}}{${a * b}} = \\dfrac{${a + b}}{${a * b}}$ роботи.`,
         `Уся робота: $1 : \\dfrac{${a + b}}{${a * b}} = \\dfrac{${a * b}}{${a + b}} = ${tnum(t)}$ год.`,
       ],
+      shortcut:
+        a === b
+          ? [`Обидва працюють однаково швидко, тож разом удвічі швидше: $${a} : 2 = ${tnum(t)}$ год.`]
+          : [`Для двох працівників є готова формула «добуток на суму»: $\\dfrac{${a} \\cdot ${b}}{${a} + ${b}} = \\dfrac{${a * b}}{${a + b}} = ${tnum(t)}$ год.`],
     };
   },
 };
@@ -68,6 +72,9 @@ const avgSpeed: Prototype = {
         `Час туди: $${d} : ${v1} = ${tnum(d / v1)}$ год, назад: $${d} : ${v2} = ${tnum(d / v2)}$ год.`,
         `Увесь шлях $${2 * d}$ км, увесь час $${tnum(d / v1 + d / v2)}$ год.`,
         `$${2 * d} : ${tnum(d / v1 + d / v2)} = ${tnum(avg)}$ км/год.`,
+      ],
+      shortcut: [
+        `Відстані туди й назад однакові, тож відстань не потрібна: $v_{\\text{сер}} = \\dfrac{2 v_1 v_2}{v_1 + v_2} = \\dfrac{2 \\cdot ${v1} \\cdot ${v2}}{${v1 + v2}} = ${tnum(avg)}$ км/год.`,
       ],
     };
   },
@@ -94,6 +101,9 @@ const units: Prototype = {
       steps: toKmh
         ? [`За годину (3600 с) тіло пройде $${ms} \\cdot 3600 = ${ms * 3600}$ м $= ${tnum(kmh)}$ км.`, `Отже, $${ms}$ м/с $= ${tnum(kmh)}$ км/год.`]
         : [`$${tnum(kmh)}$ км/год $= \\dfrac{${tnum(kmh * 1000)}\\ \\text{м}}{3600\\ \\text{с}}$.`, `$${tnum(kmh * 1000)} : 3600 = ${ms}$ м/с.`],
+      shortcut: toKmh
+        ? [`Множимо на $3{,}6$ як «на 4 мінус 0,4»: $${ms} \\cdot 4 - ${ms} \\cdot 0{,}4 = ${4 * ms} - ${tnum(0.4 * ms)} = ${tnum(kmh)}$ км/год.`]
+        : [`Ділимо на $3{,}6$, позбувшись коми: $${tnum(kmh)} : 3{,}6 = ${tnum(kmh * 10)} : 36 = ${ms}$ м/с.`],
     };
   },
 };
@@ -121,6 +131,17 @@ const river: Prototype = {
   },
 };
 
+/** Множення на ціну, близьку до круглої: 4 · 49 = 4 · 50 − 4. */
+function viaRound(items: [number, number][], total: number, bill: number): string[] | undefined {
+  const lines = items
+    .filter(([n, p]) => n > 1 && p % 10 >= 7)
+    .map(([n, p]) => {
+      const r = Math.ceil(p / 10) * 10;
+      return `$${n} \\cdot ${p} = ${n} \\cdot ${r} - ${n} \\cdot ${r - p} = ${n * r} - ${n * (r - p)} = ${n * p}$.`;
+    });
+  return lines.length ? ['Ціну, близьку до круглої, множ через кругле число:', ...lines, `Разом $${total}$ грн, решта $${bill - total}$ грн.`] : undefined;
+}
+
 const shopping: Prototype = {
   id: 'm05-shopping',
   topic: 'm05',
@@ -140,6 +161,7 @@ const shopping: Prototype = {
       value: bill - total,
       unit: 'грн',
       steps: [`Зошити: $${n1} \\cdot ${p1} = ${n1 * p1}$ грн, ручки: $${n2} \\cdot ${p2} = ${n2 * p2}$ грн.`, `Разом $${total}$ грн. Решта: $${bill} - ${total} = ${bill - total}$ грн.`],
+      shortcut: viaRound([[n1, p1], [n2, p2]], total, bill),
     };
   },
 };

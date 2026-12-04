@@ -91,6 +91,16 @@ const mean: Prototype = {
         stem: `Учень отримав за тиждень такі бали: ${list.join('; ')}. Знайдіть середнє арифметичне цих балів.`,
         value: avg,
         steps: [`Сума: $${list.join(' + ')} = ${sum}$.`, `Чисел ${n}, тому середнє $${sum} : ${n} = ${avg}$.`],
+        shortcut: (() => {
+          const b = Math.round(avg / 5) * 5 || 5;
+          const devs = list.map((x) => x - b);
+          const total = devs.reduce((s, x) => s + x, 0);
+          const shown = devs.map((x, i) => (i === 0 ? `${x}` : x < 0 ? `- ${-x}` : `+ ${x}`)).join(' ');
+          return [
+            `Візьми зручне число поруч, наприклад $${b}$, і порахуй, на скільки кожен бал більший чи менший: $${shown} = ${total}$.`,
+            `Середнє $= ${b} ${total < 0 ? '-' : '+'} \\dfrac{${Math.abs(total)}}{${n}} = ${b} ${total < 0 ? '-' : '+'} ${Math.abs(total) / n} = ${avg}$.`,
+          ];
+        })(),
       };
     }
   },

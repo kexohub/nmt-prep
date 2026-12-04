@@ -1,8 +1,66 @@
 import { num, tnum } from '../../engine/format';
 import type { Prototype, Topic } from '../../engine/types';
+import { gcd } from './tex';
 
 const P = (x: number) => `${num(x, 1)} %`;
 const UAH = (x: number) => `${num(x)} грн`;
+
+const T = (x: number) => tnum(x);
+
+/**
+ * Як порахувати p % від a усно: через 10 %, 5 %, чверть, п'яту частину тощо.
+ * Повертає рядки пояснення; останнє число в них — результат.
+ */
+export function percentShortcut(p: number, a: number): string[] {
+  const ten = a / 10;
+  const res = (a * p) / 100;
+  const tenLine = `$10\\,\\%$ від $${T(a)}$ — це десята частина (кома зсувається на один знак): $${T(ten)}$.`;
+  switch (p) {
+    case 10:
+      return [tenLine];
+    case 50:
+      return [`$50\\,\\%$ — це половина: $${T(a)} : 2 = ${T(res)}$.`];
+    case 25:
+      return [`$25\\,\\%$ — це чверть: $${T(a)} : 4 = ${T(res)}$.`];
+    case 20:
+      return [`$20\\,\\%$ — це п'ята частина: $${T(a)} : 5 = ${T(res)}$.`];
+    case 75:
+      return [`$75\\,\\% = 100\\,\\% - 25\\,\\%$. Чверть: $${T(a)} : 4 = ${T(a / 4)}$.`, `$${T(a)} - ${T(a / 4)} = ${T(res)}$.`];
+    case 5:
+      return [tenLine, `$5\\,\\%$ — половина від цього: $${T(ten)} : 2 = ${T(res)}$.`];
+    case 15:
+      return [tenLine, `$5\\,\\%$ — половина: $${T(ten / 2)}$.`, `$15\\,\\% = 10\\,\\% + 5\\,\\%$: $${T(ten)} + ${T(ten / 2)} = ${T(res)}$.`];
+    case 45:
+      return [`$50\\,\\%$ — половина: $${T(a / 2)}$; $\\;5\\,\\%$ — половина від $10\\,\\%$: $${T(ten / 2)}$.`, `$45\\,\\% = 50\\,\\% - 5\\,\\%$: $${T(a / 2)} - ${T(ten / 2)} = ${T(res)}$.`];
+    case 80:
+      return [tenLine, `$80\\,\\% = 8 \\cdot 10\\,\\%$: $${T(ten)} \\cdot 8 = ${T(res)}$.`, `Або $80\\,\\% = 100\\,\\% - 20\\,\\%$: $${T(a)} - ${T(2 * ten)} = ${T(res)}$.`];
+    case 90:
+      return [tenLine, `$90\\,\\% = 100\\,\\% - 10\\,\\%$: $${T(a)} - ${T(ten)} = ${T(res)}$.`];
+    default:
+      if (p % 10 === 0) return [tenLine, `$${p}\\,\\% = ${p / 10} \\cdot 10\\,\\%$: $${T(ten)} \\cdot ${p / 10} = ${T(res)}$.`];
+      return [];
+  }
+}
+
+/** Скоротити дріб part/whole і довести знаменник до 100. */
+function fractionPercent(part: number, whole: number, p: number): string[] {
+  const g = gcd(part, whole);
+  const m = part / g;
+  const n = whole / g;
+  // Прийом корисний лише для «впізнаваних» дробів: половини, чверті, п'ятої, десятої частини.
+  if (![2, 4, 5, 10].includes(n)) return [];
+  return [`Скороти дріб: $\\dfrac{${T(part)}}{${T(whole)}} = \\dfrac{${m}}{${n}}$, а далі доведи знаменник до 100: $\\dfrac{${m}}{${n}} = \\dfrac{${m * (100 / n)}}{100} = ${p}\\,\\%$.`];
+}
+
+/** Ціле за відомими q % (q кратне 5): спершу 5 % або 10 % чи 25 %, потім множимо. */
+function wholeShortcut(q: number, part: number): string[] {
+  const whole = (part * 100) / q;
+  const unit = q % 50 === 0 ? 50 : q % 25 === 0 ? 25 : q % 10 === 0 ? 10 : 5;
+  const k = q / unit;
+  const u = part / k;
+  const first = k === 1 ? `$${T(part)}$ — це $${unit}\\,\\%$.` : `$${q}\\,\\% = ${k} \\cdot ${unit}\\,\\%$, тож $${unit}\\,\\% = ${T(part)} : ${k} = ${T(u)}$.`;
+  return [first, `$100\\,\\% = ${100 / unit} \\cdot ${unit}\\,\\%$: $${T(u)} \\cdot ${100 / unit} = ${T(whole)}$.`];
+}
 
 const percentOf: Prototype = {
   id: 'm04-percent-of',
@@ -13,7 +71,8 @@ const percentOf: Prototype = {
   trap: 'Не діли на відсоток і не забувай поділити на 100.',
   generate(rng) {
     const p = rng.pick([5, 10, 15, 20, 25, 30, 40, 45, 60, 75, 80]);
-    const a = 20 * rng.int(3, 100);
+    // Іноді «незручне» число на зразок 1125: 10 % від нього дробове, і саме тут прийом найкорисніший.
+    const a = rng.next() < 0.5 ? 20 * rng.int(3, 100) : 20 * rng.int(10, 100) + 5 * rng.pick([1, 3]);
     const ans = (a * p) / 100;
     return {
       kind: 'single_choice',
@@ -24,6 +83,38 @@ const percentOf: Prototype = {
         `${p} % — це $\\dfrac{${p}}{100} = ${tnum(p / 100)}$.`,
         `$${tnum(a)} \\cdot ${tnum(p / 100)} = ${tnum(ans)}$.`,
       ],
+      shortcut: percentShortcut(p, a),
+    };
+  },
+};
+
+const swapPercent: Prototype = {
+  id: 'm04-swap',
+  topic: 'm04',
+  title: 'Відсоток від числа: поміняй місцями',
+  difficulty: 1,
+  rule: '$a\\,\\%$ від $b$ дорівнює $b\\,\\%$ від $a$, бо обидва дорівнюють $\\dfrac{a \\cdot b}{100}$',
+  trap: 'Не діли на відсоток: $36\\,\\%$ від $25$ — це не $25 : 36$.',
+  generate(rng) {
+    // b — «зручне» число (25, 50, 20, 75, 10), p — «незручний» відсоток. Відповідь ціла або з однією цифрою після коми.
+    const b = rng.pick([25, 50, 20, 75, 10, 25, 50]);
+    const step = b === 25 || b === 75 ? 4 : b === 50 ? 2 : b === 20 ? 5 : 1;
+    const p = step * rng.int(Math.ceil(11 / step), Math.floor(98 / step));
+    const ans = (p * b) / 100;
+    const how: Record<number, string> = {
+      25: `$25\\,\\%$ — це чверть: $${p} : 4 = ${ans}$`,
+      50: `$50\\,\\%$ — це половина: $${p} : 2 = ${ans}$`,
+      20: `$20\\,\\%$ — це п'ята частина: $${p} : 5 = ${ans}$`,
+      75: `$75\\,\\%$ — це три чверті: $${p} : 4 \\cdot 3 = ${p / 4} \\cdot 3 = ${ans}$`,
+      10: `$10\\,\\%$ — це десята частина: $${p} : 10 = ${tnum(ans)}$`,
+    };
+    return {
+      kind: 'single_choice',
+      stem: `Обчисліть ${p} % від числа ${b}.`,
+      correct: num(ans),
+      distractors: [num(ans * 10), num(ans / 10), num(b - ans), num(p - b), num(b / p, 2), num(ans + b / 10), num(ans * 2)],
+      steps: [`$${p}\\,\\% = ${tnum(p / 100)}$.`, `$${b} \\cdot ${tnum(p / 100)} = ${tnum(ans)}$.`],
+      shortcut: [`Поміняй числа місцями: ${p} % від ${b} = ${b} % від ${p}.`, `${how[b]}.`],
     };
   },
 };
@@ -49,6 +140,7 @@ const wholeByPart: Prototype = {
         `Шукаємо ціле: $${tnum(part)} : ${tnum(p / 100)} = ${tnum(whole)}$.`,
         `Перевірка: $${tnum(whole)} \\cdot ${tnum(p / 100)} = ${tnum(part)}$ ✓`,
       ],
+      shortcut: wholeShortcut(p, part),
     };
   },
 };
@@ -70,6 +162,7 @@ const whatPercent: Prototype = {
       correct: P(p),
       distractors: [P((b / a) * 100), P(100 - p), P(a), P(p / 10), P(p * 2), P(p + 5)],
       steps: [`Ділимо частину на ціле: $\\dfrac{${tnum(a)}}{${tnum(b)}} = ${tnum(p / 100)}$.`, `$${tnum(p / 100)} \\cdot 100\\,\\% = ${p}\\,\\%$.`],
+      shortcut: fractionPercent(a, b, p),
     };
   },
 };
@@ -98,6 +191,7 @@ const priceChange: Prototype = {
         `${up ? 'Після підвищення' : 'Після зниження'} ціна становить $100\\,\\% ${up ? '+' : '-'} ${p}\\,\\% = ${100 + (up ? p : -p)}\\,\\%$ від початкової, тобто множимо на $${tnum(k)}$.`,
         `$${tnum(a)} \\cdot ${tnum(k)} = ${tnum(ans)}$ грн.`,
       ],
+      shortcut: [...percentShortcut(p, a), `Отже, ціна ${up ? 'зросла' : 'знизилася'} на $${tnum(change)}$ грн: $${tnum(a)} ${up ? '+' : '-'} ${tnum(change)} = ${tnum(ans)}$ грн.`],
     };
   },
 };
@@ -124,6 +218,7 @@ const changePercent: Prototype = {
         `Ціна змінилася на $${tnum(diff)}$ грн.`,
         `Порівнюємо зі СТАРОЮ ціною: $\\dfrac{${tnum(diff)}}{${tnum(a)}} = ${tnum(p / 100)} = ${p}\\,\\%$.`,
       ],
+      shortcut: fractionPercent(diff, a, p),
     };
   },
 };
@@ -151,6 +246,7 @@ const successive: Prototype = {
         `Множимо коефіцієнти: $${tnum(k1)} \\cdot ${tnum(k2)} = ${tnum(result, 4)}$.`,
         `Отже, нова ціна — ${num(result * 100, 2)} % від початкової, тобто на ${P(net)} менша.`,
       ],
+      shortcut: [`Після «$+p\\,\\%$, потім $-p\\,\\%$» (у будь-якому порядку) ціна завжди падає на $\\dfrac{p^2}{100}\\,\\%$: $\\dfrac{${p}^2}{100} = ${tnum(net)}\\,\\%$.`],
     };
   },
 };
@@ -227,6 +323,16 @@ const compound: Prototype = {
         `Щороку сума множиться на $${tnum(1 + r / 100)}$.`,
         `$${tnum(s0)} \\cdot ${tnum(1 + r / 100)}^2 = ${tnum(s0)} \\cdot ${tnum((1 + r / 100) ** 2, 4)} = ${tnum(s)}$.`,
       ],
+      shortcut: (() => {
+        const s1 = (s0 * (100 + r)) / 100;
+        const i1 = (s0 * r) / 100;
+        const i2 = (s1 * r) / 100;
+        return [
+          `Рахуй рік за роком через $10\\,\\%$ (кома на один знак)${r === 5 ? ' і половину від них' : r === 20 ? ' і подвоєння' : ''}.`,
+          `1-й рік: $${r}\\,\\%$ від $${tnum(s0)}$ — це $${tnum(i1)}$, на рахунку $${tnum(s1)}$.`,
+          `2-й рік: $${r}\\,\\%$ від $${tnum(s1)}$ — це $${tnum(i2)}$, на рахунку $${tnum(s1 + i2)}$ грн.`,
+        ];
+      })(),
     };
   },
 };
@@ -283,6 +389,7 @@ const originalPrice: Prototype = {
         `Після знижки залишилося $100\\,\\% - ${p}\\,\\% = ${100 - p}\\,\\%$ ціни, тобто $${tnum((100 - p) / 100)}$.`,
         `$${tnum(b)} : ${tnum((100 - p) / 100)} = ${tnum(a)}$ грн.`,
       ],
+      shortcut: [`Нова ціна — це $${100 - p}\\,\\%$ старої.`, ...wholeShortcut(100 - p, b)],
     };
   },
 };
@@ -304,6 +411,7 @@ const growthPercent: Prototype = {
       value: p,
       unit: '%',
       steps: [`Приріст: $${b} - ${a} = ${b - a}$.`, `$\\dfrac{${b - a}}{${a}} = ${tnum(p / 100)} = ${p}\\,\\%$.`],
+      shortcut: [`Знайди $1\\,\\%$ від старого значення: $${a} : 100 = ${tnum(a / 100)}$. Приріст $${b - a}$ — це $${b - a} : ${tnum(a / 100)} = ${p}$ таких відсотків.`],
     };
   },
 };
@@ -337,6 +445,7 @@ export const topic04: Topic = {
     'Три головні задачі: знайти відсоток від числа (множимо), знайти число за його відсотком (ділимо) і знайти, скільки відсотків одне число становить від іншого (ділимо частину на ціле).',
     'Зміну ціни зручно рахувати множенням: +20 % — множимо на $1{,}2$, −20 % — множимо на $0{,}8$. Кілька змін поспіль — множимо коефіцієнти.',
     'Відношення $a : b$ означає, що ціле складається з $a + b$ однакових частин.',
+    'Відсотки зручно рахувати усно: $10\\,\\%$ — це десята частина числа, $25\\,\\%$ — чверть, $50\\,\\%$ — половина. Прийоми з прикладами — у розділі «Лайфхаки» нижче.',
   ],
   formulas: [
     { name: 'Відсоток від числа', tex: 'a \\cdot \\dfrac{p}{100}' },
@@ -344,7 +453,7 @@ export const topic04: Topic = {
     { name: 'Скільки відсотків', tex: '\\dfrac{a}{b} \\cdot 100\\,\\%' },
     { name: 'Зміна на p %', tex: 'a \\cdot \\left(1 \\pm \\dfrac{p}{100}\\right)' },
     { name: 'Складні відсотки', tex: 'S_0 \\cdot \\left(1 + \\dfrac{r}{100}\\right)^n' },
-    { name: 'Пропорція', tex: 'a : b = c : d \;\\Rightarrow\; ad = bc' },
+    { name: 'Пропорція', tex: 'a : b = c : d \\;\\Rightarrow\\; ad = bc' },
   ],
-  prototypes: [percentOf, wholeByPart, whatPercent, remainder, proportion, ratio, priceChange, changePercent, originalPrice, growthPercent, successive, compound, mixture],
+  prototypes: [percentOf, swapPercent, wholeByPart, whatPercent, remainder, proportion, ratio, priceChange, changePercent, originalPrice, growthPercent, successive, compound, mixture],
 };

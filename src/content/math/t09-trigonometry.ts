@@ -116,6 +116,10 @@ const pythagIdentity: Prototype = {
         `Кут у ${['', 'I', 'II', 'III', 'IV'][quarter]} чверті: синус ${sinSign > 0 ? 'додатний' : "від'ємний"}, косинус ${cosSign > 0 ? 'додатний' : "від'ємний"}.`,
         askTg ? `$\\operatorname{tg}\\alpha = \\dfrac{\\sin\\alpha}{\\cos\\alpha} = ${ans}$.` : `$${askName} = ${ans}$.`,
       ],
+      shortcut: [
+        `Без квадратів: ${giveSin ? `$${p}$ і $${h}$` : `$${q}$ і $${h}$`} — це числа з піфагорової трійки $(${Math.min(p, q)}, ${Math.max(p, q)}, ${h})$. Уяви прямокутний трикутник з гіпотенузою $${h}$: ${giveSin ? `протилежний катет $${p}$, тож прилеглий $${q}$` : `прилеглий катет $${q}$, тож протилежний $${p}$`}.`,
+        `${askTg ? `$|\\operatorname{tg}\\alpha| = ${frac(p, q)}$` : giveSin ? `$|\\cos\\alpha| = ${frac(q, h)}$` : `$|\\sin\\alpha| = ${frac(p, h)}$`}, а знак беремо за чвертю: $${askName} = ${ans}$.`,
+      ],
     };
   },
 };

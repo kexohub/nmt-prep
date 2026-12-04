@@ -48,6 +48,55 @@ const diffSquares: Prototype = {
   },
 };
 
+const mental: Prototype = {
+  id: 'm06-mental',
+  topic: 'm06',
+  title: 'Усний рахунок через формули',
+  difficulty: 1,
+  rule: '$(a - b)(a + b) = a^2 - b^2$, $\\;(a \\pm b)^2 = a^2 \\pm 2ab + b^2$: беремо $a$ круглим, і рахувати стає легко.',
+  trap: 'У $(a - b)(a + b)$ квадрат $b^2$ віднімається, а не додається.',
+  generate(rng) {
+    const mode = rng.pick(['product', 'square', 'five'] as const);
+    if (mode === 'product') {
+      // (R − d)(R + d) = R² − d²
+      const R = rng.pick([20, 30, 40, 50, 60, 70, 80, 90, 100]);
+      const d = rng.int(1, 9);
+      const v = R * R - d * d;
+      return {
+        kind: 'short_answer',
+        stem: `Обчисліть ${M(`${R - d} \\cdot ${R + d}`)}.`,
+        value: v,
+        steps: [`Числа $${R - d}$ і $${R + d}$ однаково віддалені від $${R}$: це $(${R} - ${d})(${R} + ${d})$.`, `За різницею квадратів: $${R}^2 - ${d}^2 = ${R * R} - ${d * d} = ${v}$.`],
+      };
+    }
+    if (mode === 'square') {
+      // (R ± d)²
+      const R = rng.pick([30, 40, 50, 60, 70, 80, 90, 100]);
+      const d = rng.int(1, 2);
+      const plus = rng.next() < 0.5;
+      const n = plus ? R + d : R - d;
+      const v = n * n;
+      return {
+        kind: 'short_answer',
+        stem: `Обчисліть ${M(`${n}^2`)}.`,
+        value: v,
+        steps: [`$${n} = ${R} ${plus ? '+' : '-'} ${d}$.`, `$(${R} ${plus ? '+' : '-'} ${d})^2 = ${R * R} ${plus ? '+' : '-'} ${2 * R * d} + ${d * d} = ${v}$.`],
+      };
+    }
+    // (10k + 5)²
+    const k = rng.int(1, 9);
+    const n = 10 * k + 5;
+    const v = n * n;
+    return {
+      kind: 'short_answer',
+      stem: `Обчисліть ${M(`${n}^2`)}.`,
+      value: v,
+      steps: [`$(${10 * k} + 5)^2 = ${100 * k * k} + 2 \\cdot ${10 * k} \\cdot 5 + 25 = ${100 * k * k} + ${100 * k} + 25 = ${v}$.`],
+      shortcut: [`Число закінчується на 5: помнож число десятків на наступне за ним і допиши 25.`, `$${k} \\cdot ${k + 1} = ${k * (k + 1)}$, дописуємо 25: $${v}$.`],
+    };
+  },
+};
+
 const factor: Prototype = {
   id: 'm06-factor',
   topic: 'm06',
@@ -135,5 +184,5 @@ export const topic06: Topic = {
     { name: 'Сума кубів', tex: 'a^3 + b^3 = (a + b)(a^2 - ab + b^2)' },
     { name: 'Різниця кубів', tex: 'a^3 - b^3 = (a - b)(a^2 + ab + b^2)' },
   ],
-  prototypes: [square, diffSquares, factor, simplifyValue],
+  prototypes: [mental, square, diffSquares, factor, simplifyValue],
 };
