@@ -4,6 +4,9 @@ import { topic03 } from './math/t03-powers';
 import { topic04 } from './math/t04-percent';
 import { topic05 } from './math/t05-word-problems';
 import { topic06 } from './math/t06-polynomials';
+import { topic07 } from './math/t07-rational';
+import { topic08 } from './math/t08-logarithms';
+import { topic09 } from './math/t09-trigonometry';
 import { topic10 } from './math/t10-equations';
 import { topic18 } from './math/t18-progressions';
 import { topic19 } from './math/t19-functions';
@@ -22,9 +25,9 @@ export const MATH_TOPICS: { number: number; title: string; topic?: Topic }[] = [
   { number: 4, title: topic04.title, topic: topic04 },
   { number: 5, title: topic05.title, topic: topic05 },
   { number: 6, title: topic06.title, topic: topic06 },
-  { number: 7, title: 'Дробово-раціональні вирази' },
-  { number: 8, title: 'Логарифми' },
-  { number: 9, title: 'Тригонометричні вирази' },
+  { number: 7, title: topic07.title, topic: topic07 },
+  { number: 8, title: topic08.title, topic: topic08 },
+  { number: 9, title: topic09.title, topic: topic09 },
   { number: 10, title: topic10.title, topic: topic10 },
   { number: 11, title: 'Раціональні та ірраціональні рівняння' },
   { number: 12, title: 'Показникові рівняння і нерівності' },

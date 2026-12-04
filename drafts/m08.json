@@ -1,0 +1,376 @@
+{
+  "topic": "m08",
+  "generatedPerPrototype": 5,
+  "tasks": [
+    {
+      "kind": "short_answer",
+      "prototypeId": "m08-value",
+      "seed": 1000,
+      "stem": "Обчисліть $\\log_{5} 25$.",
+      "value": 2,
+      "steps": [
+        "$25 = 5^{2}$.",
+        "Отже, $\\log_{5} 25 = 2$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m08-value",
+      "seed": 1031,
+      "stem": "Обчисліть $\\lg 1000$.",
+      "value": 3,
+      "steps": [
+        "$1000 = 10^{3}$.",
+        "Отже, $\\lg 1000 = 3$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m08-value",
+      "seed": 1062,
+      "stem": "Обчисліть $\\lg 10$.",
+      "value": 1,
+      "steps": [
+        "$10 = 10^{1}$.",
+        "Отже, $\\lg 10 = 1$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m08-value",
+      "seed": 1093,
+      "stem": "Обчисліть $\\log_{2} 32$.",
+      "value": 5,
+      "steps": [
+        "$32 = 2^{5}$.",
+        "Отже, $\\log_{2} 32 = 5$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m08-value",
+      "seed": 1124,
+      "stem": "Обчисліть $\\lg 100$.",
+      "value": 2,
+      "steps": [
+        "$100 = 10^{2}$.",
+        "Отже, $\\lg 100 = 2$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m08-equation",
+      "seed": 1000,
+      "stem": "Розв'яжіть рівняння $\\log_{5}(x + 2) = 3$.",
+      "options": [
+        "13",
+        "123",
+        "127",
+        "125",
+        "1"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "$x + 2 = 5^{3} = 125$.",
+        "$x = 123$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m08-equation",
+      "seed": 1031,
+      "stem": "Розв'яжіть рівняння $\\log_{5}(x) = 3$.",
+      "options": [
+        "243",
+        "3",
+        "125",
+        "15",
+        "126"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "$x = 5^{3} = 125$.",
+        "$x = 125$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m08-equation",
+      "seed": 1062,
+      "stem": "Розв'яжіть рівняння $\\log_{5}(x + 2) = 2$.",
+      "options": [
+        "30",
+        "25",
+        "8",
+        "23",
+        "27"
+      ],
+      "correctIndex": 3,
+      "steps": [
+        "$x + 2 = 5^{2} = 25$.",
+        "$x = 23$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m08-equation",
+      "seed": 1093,
+      "stem": "Розв'яжіть рівняння $\\log_{2}(x - 5) = 5$.",
+      "options": [
+        "27",
+        "30",
+        "37",
+        "38",
+        "10"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "$x - 5 = 2^{5} = 32$.",
+        "$x = 37$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m08-equation",
+      "seed": 1124,
+      "stem": "Розв'яжіть рівняння $\\log_{5}(x - 5) = 3$.",
+      "options": [
+        "131",
+        "8",
+        "130",
+        "120",
+        "125"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "$x - 5 = 5^{3} = 125$.",
+        "$x = 130$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m08-identity",
+      "seed": 1000,
+      "stem": "Обчисліть $7^{2 + \\log_{7} 11}$.",
+      "options": [
+        "77",
+        "49",
+        "539",
+        "13",
+        "3773"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "$7^{2 + \\log_{7} 11} = 7^{2} \\cdot 7^{\\log_{7} 11} = 49 \\cdot 11 = 539$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m08-identity",
+      "seed": 1031,
+      "stem": "Обчисліть $7^{1 + \\log_{7} 11}$.",
+      "options": [
+        "7",
+        "539",
+        "12",
+        "18",
+        "77"
+      ],
+      "correctIndex": 4,
+      "steps": [
+        "$7^{1 + \\log_{7} 11} = 7^{1} \\cdot 7^{\\log_{7} 11} = 7 \\cdot 11 = 77$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m08-identity",
+      "seed": 1062,
+      "stem": "Обчисліть $7^{1 + \\log_{7} 7}$.",
+      "options": [
+        "14",
+        "7",
+        "49",
+        "8",
+        "343"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "$7^{1 + \\log_{7} 7} = 7^{1} \\cdot 7^{\\log_{7} 7} = 7 \\cdot 7 = 49$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m08-identity",
+      "seed": 1093,
+      "stem": "Обчисліть $2^{\\log_{2} 11}$.",
+      "options": [
+        "121",
+        "11",
+        "22",
+        "1",
+        "12"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "За основною логарифмічною тотожністю $2^{\\log_{2} 11} = 11$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m08-identity",
+      "seed": 1124,
+      "stem": "Обчисліть $7^{\\log_{7} 9}$.",
+      "options": [
+        "9",
+        "1",
+        "4 782 969",
+        "10",
+        "63"
+      ],
+      "correctIndex": 0,
+      "steps": [
+        "За основною логарифмічною тотожністю $7^{\\log_{7} 9} = 9$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m08-sum",
+      "seed": 1000,
+      "stem": "Обчисліть $\\lg 9000 - \\lg 9$.",
+      "value": 3,
+      "steps": [
+        "$\\lg 9000 - \\lg 9 = \\lg \\dfrac{9000}{9} = \\lg 1000$.",
+        "$1000 = 10^{3}$, тому відповідь $3$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m08-sum",
+      "seed": 1031,
+      "stem": "Обчисліть $\\lg 250 + \\lg 4$.",
+      "value": 3,
+      "steps": [
+        "$\\lg 250 + \\lg 4 = \\lg (250 \\cdot 4) = \\lg 1000$.",
+        "$1000 = 10^{3}$, тому відповідь $3$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m08-sum",
+      "seed": 1062,
+      "stem": "Обчисліть $\\lg 900 - \\lg 9$.",
+      "value": 2,
+      "steps": [
+        "$\\lg 900 - \\lg 9 = \\lg \\dfrac{900}{9} = \\lg 100$.",
+        "$100 = 10^{2}$, тому відповідь $2$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m08-sum",
+      "seed": 1093,
+      "stem": "Обчисліть $\\log_{2} 64 - \\log_{2} 4$.",
+      "value": 4,
+      "steps": [
+        "$\\log_{2} 64 - \\log_{2} 4 = \\log_{2} \\dfrac{64}{4} = \\log_{2} 16$.",
+        "$16 = 2^{4}$, тому відповідь $4$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m08-sum",
+      "seed": 1124,
+      "stem": "Обчисліть $\\lg 4 + \\lg 250$.",
+      "value": 3,
+      "steps": [
+        "$\\lg 4 + \\lg 250 = \\lg (4 \\cdot 250) = \\lg 1000$.",
+        "$1000 = 10^{3}$, тому відповідь $3$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m08-change-base",
+      "seed": 1000,
+      "stem": "Обчисліть $\\log_{9} 27$.",
+      "value": 1.5,
+      "steps": [
+        "$9 = 3^{2}$, $27 = 3^{3}$.",
+        "$\\log_{3^{2}} 3^{3} = \\dfrac{3}{2} = \\dfrac{3}{2}$.",
+        "Десятковим дробом: $1{,}5$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m08-change-base",
+      "seed": 1031,
+      "stem": "Обчисліть $\\log_{9} 27$.",
+      "value": 1.5,
+      "steps": [
+        "$9 = 3^{2}$, $27 = 3^{3}$.",
+        "$\\log_{3^{2}} 3^{3} = \\dfrac{3}{2} = \\dfrac{3}{2}$.",
+        "Десятковим дробом: $1{,}5$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m08-change-base",
+      "seed": 1062,
+      "stem": "Обчисліть $\\log_{9} 27$.",
+      "value": 1.5,
+      "steps": [
+        "$9 = 3^{2}$, $27 = 3^{3}$.",
+        "$\\log_{3^{2}} 3^{3} = \\dfrac{3}{2} = \\dfrac{3}{2}$.",
+        "Десятковим дробом: $1{,}5$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m08-change-base",
+      "seed": 1093,
+      "stem": "Обчисліть $\\log_{16} 2$.",
+      "value": 0.25,
+      "steps": [
+        "$16 = 2^{4}$, $2 = 2^{1}$.",
+        "$\\log_{2^{4}} 2^{1} = \\dfrac{1}{4} = \\dfrac{1}{4}$.",
+        "Десятковим дробом: $0{,}25$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m08-change-base",
+      "seed": 1124,
+      "stem": "Обчисліть $\\log_{9} 3$.",
+      "value": 0.5,
+      "steps": [
+        "$9 = 3^{2}$, $3 = 3^{1}$.",
+        "$\\log_{3^{2}} 3^{1} = \\dfrac{1}{2} = \\dfrac{1}{2}$.",
+        "Десятковим дробом: $0{,}5$."
+      ],
+      "points": 2
+    }
+  ]
+}

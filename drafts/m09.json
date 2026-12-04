@@ -1,0 +1,441 @@
+{
+  "topic": "m09",
+  "generatedPerPrototype": 5,
+  "tasks": [
+    {
+      "kind": "single_choice",
+      "prototypeId": "m09-deg-rad",
+      "seed": 1000,
+      "stem": "Виразіть $\\dfrac{3\\pi}{2}$ радіан у градусах.",
+      "options": [
+        "$90^\\circ$",
+        "$86^\\circ$",
+        "$135^\\circ$",
+        "$270^\\circ$",
+        "$540^\\circ$"
+      ],
+      "correctIndex": 3,
+      "steps": [
+        "Замінюємо $\\pi$ на $180^\\circ$: $\\dfrac{3\\pi}{2} = 270^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m09-deg-rad",
+      "seed": 1031,
+      "stem": "Виразіть $\\dfrac{7\\pi}{4}$ радіан у градусах.",
+      "options": [
+        "$45^\\circ$",
+        "$100^\\circ$",
+        "$315^\\circ$",
+        "$630^\\circ$",
+        "$345^\\circ$"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "Замінюємо $\\pi$ на $180^\\circ$: $\\dfrac{7\\pi}{4} = 315^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m09-deg-rad",
+      "seed": 1062,
+      "stem": "Виразіть $270^\\circ$ у радіанах.",
+      "options": [
+        "$\\dfrac{\\pi}{2}$",
+        "$\\dfrac{3\\pi}{2}$",
+        "$\\pi$",
+        "$\\dfrac{5\\pi}{3}$",
+        "$\\dfrac{270}{\\pi}$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "$270^\\circ = \\dfrac{270 \\cdot \\pi}{180} = \\dfrac{3\\pi}{2}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m09-deg-rad",
+      "seed": 1093,
+      "stem": "Виразіть $\\dfrac{\\pi}{5}$ радіан у градусах.",
+      "options": [
+        "$66^\\circ$",
+        "$36^\\circ$",
+        "$11^\\circ$",
+        "$18^\\circ$",
+        "$72^\\circ$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "Замінюємо $\\pi$ на $180^\\circ$: $\\dfrac{\\pi}{5} = 36^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m09-deg-rad",
+      "seed": 1124,
+      "stem": "Виразіть $315^\\circ$ у радіанах.",
+      "options": [
+        "$\\dfrac{7\\pi}{4}$",
+        "$\\dfrac{315}{\\pi}$",
+        "$315\\pi$",
+        "$\\dfrac{5\\pi}{4}$",
+        "$\\dfrac{23\\pi}{12}$"
+      ],
+      "correctIndex": 0,
+      "steps": [
+        "$315^\\circ = \\dfrac{315 \\cdot \\pi}{180} = \\dfrac{7\\pi}{4}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m09-table",
+      "seed": 1000,
+      "stem": "Обчисліть $\\operatorname{tg} 150^\\circ$.",
+      "options": [
+        "$\\dfrac{\\sqrt{2}}{2}$",
+        "$-\\dfrac{\\sqrt{2}}{2}$",
+        "$-\\dfrac{\\sqrt{3}}{3}$",
+        "$\\dfrac{\\sqrt{3}}{2}$",
+        "$0$"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "Формула зведення: $\\operatorname{tg} 150^\\circ = -\\operatorname{tg} 30^\\circ$ (у II чверті синус додатний, косинус і тангенс від'ємні).",
+        "$\\operatorname{tg} 150^\\circ = -\\dfrac{\\sqrt{3}}{3}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m09-table",
+      "seed": 1031,
+      "stem": "Обчисліть $\\operatorname{tg} 180^\\circ$.",
+      "options": [
+        "$-\\dfrac{\\sqrt{3}}{2}$",
+        "$\\dfrac{1}{2}$",
+        "$\\sqrt{3}$",
+        "$-\\dfrac{\\sqrt{2}}{2}$",
+        "$0$"
+      ],
+      "correctIndex": 4,
+      "steps": [
+        "$\\operatorname{tg} 180^\\circ = 0$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m09-table",
+      "seed": 1062,
+      "stem": "Обчисліть $\\cos 150^\\circ$.",
+      "options": [
+        "$-\\dfrac{\\sqrt{2}}{2}$",
+        "$-\\dfrac{\\sqrt{3}}{2}$",
+        "$0$",
+        "$\\dfrac{1}{2}$",
+        "$-1$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "Формула зведення: $\\cos 150^\\circ = -\\cos 30^\\circ$ (у II чверті синус додатний, косинус і тангенс від'ємні).",
+        "$\\cos 150^\\circ = -\\dfrac{\\sqrt{3}}{2}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m09-table",
+      "seed": 1093,
+      "stem": "Обчисліть $\\operatorname{tg} \\dfrac{\\pi}{4}$.",
+      "options": [
+        "$-\\dfrac{1}{2}$",
+        "$-\\dfrac{\\sqrt{3}}{2}$",
+        "$1$",
+        "$\\dfrac{\\sqrt{3}}{2}$",
+        "$\\dfrac{\\sqrt{2}}{2}$"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "$\\dfrac{\\pi}{4} = 45^\\circ$.",
+        "За таблицею значень.",
+        "$\\operatorname{tg} \\dfrac{\\pi}{4} = 1$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m09-table",
+      "seed": 1124,
+      "stem": "Обчисліть $\\cos \\pi$.",
+      "options": [
+        "$-\\dfrac{1}{2}$",
+        "$\\dfrac{\\sqrt{3}}{3}$",
+        "$\\sqrt{3}$",
+        "$-1$",
+        "$\\dfrac{1}{2}$"
+      ],
+      "correctIndex": 3,
+      "steps": [
+        "$\\pi = 180^\\circ$.",
+        "$\\cos \\pi = -1$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m09-reduction",
+      "seed": 1000,
+      "stem": "Спростіть вираз $\\sin(2\\pi - \\alpha)$.",
+      "options": [
+        "$\\sin\\alpha$",
+        "$\\operatorname{ctg}\\alpha$",
+        "$-\\cos\\alpha$",
+        "$-\\sin\\alpha$",
+        "$\\cos\\alpha$"
+      ],
+      "correctIndex": 3,
+      "steps": [
+        "За формулою зведення: $\\sin(2\\pi - \\alpha) = -\\sin\\alpha$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m09-reduction",
+      "seed": 1031,
+      "stem": "Спростіть вираз $\\operatorname{tg}(\\pi + \\alpha)$.",
+      "options": [
+        "$\\sin\\alpha$",
+        "$\\operatorname{ctg}\\alpha$",
+        "$\\operatorname{tg}\\alpha$",
+        "$-\\sin\\alpha$",
+        "$-\\cos\\alpha$"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "За формулою зведення: $\\operatorname{tg}(\\pi + \\alpha) = \\operatorname{tg}\\alpha$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m09-reduction",
+      "seed": 1062,
+      "stem": "Спростіть вираз $\\sin(2\\pi - \\alpha)$.",
+      "options": [
+        "$\\sin\\alpha$",
+        "$-\\sin\\alpha$",
+        "$\\cos\\alpha$",
+        "$-\\operatorname{tg}\\alpha$",
+        "$\\operatorname{ctg}\\alpha$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "За формулою зведення: $\\sin(2\\pi - \\alpha) = -\\sin\\alpha$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m09-reduction",
+      "seed": 1093,
+      "stem": "Спростіть вираз $\\sin(\\pi + \\alpha)$.",
+      "options": [
+        "$\\operatorname{tg}\\alpha$",
+        "$-\\sin\\alpha$",
+        "$\\operatorname{ctg}\\alpha$",
+        "$-\\cos\\alpha$",
+        "$\\cos\\alpha$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "За формулою зведення: $\\sin(\\pi + \\alpha) = -\\sin\\alpha$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m09-reduction",
+      "seed": 1124,
+      "stem": "Спростіть вираз $\\operatorname{tg}(\\pi + \\alpha)$.",
+      "options": [
+        "$\\operatorname{tg}\\alpha$",
+        "$\\cos\\alpha$",
+        "$\\operatorname{ctg}\\alpha$",
+        "$-\\sin\\alpha$",
+        "$-\\operatorname{tg}\\alpha$"
+      ],
+      "correctIndex": 0,
+      "steps": [
+        "За формулою зведення: $\\operatorname{tg}(\\pi + \\alpha) = \\operatorname{tg}\\alpha$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m09-identity",
+      "seed": 1000,
+      "stem": "Відомо, що $\\cos\\alpha = \\dfrac{24}{25}$ і $\\dfrac{3\\pi}{2} < \\alpha < 2\\pi$. Знайдіть $\\sin\\alpha$.",
+      "options": [
+        "$\\dfrac{24}{7}$",
+        "$\\dfrac{18}{25}$",
+        "$-\\dfrac{7}{25}$",
+        "$\\dfrac{7}{24}$",
+        "$\\dfrac{25}{24}$"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "$\\sin^2\\alpha = 1 - \\left(\\dfrac{24}{25}\\right)^2 = \\dfrac{49}{625}$, тож $|\\sin\\alpha| = \\dfrac{7}{25}$.",
+        "Кут у IV чверті: синус від'ємний, косинус додатний.",
+        "$\\sin\\alpha = -\\dfrac{7}{25}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m09-identity",
+      "seed": 1031,
+      "stem": "Відомо, що $\\cos\\alpha = \\dfrac{7}{25}$ і $\\dfrac{3\\pi}{2} < \\alpha < 2\\pi$. Знайдіть $\\sin\\alpha$.",
+      "options": [
+        "$\\dfrac{1}{25}$",
+        "$\\dfrac{7}{24}$",
+        "$\\dfrac{24}{7}$",
+        "$-\\dfrac{24}{25}$",
+        "$\\dfrac{25}{7}$"
+      ],
+      "correctIndex": 3,
+      "steps": [
+        "$\\sin^2\\alpha = 1 - \\left(\\dfrac{7}{25}\\right)^2 = \\dfrac{576}{625}$, тож $|\\sin\\alpha| = \\dfrac{24}{25}$.",
+        "Кут у IV чверті: синус від'ємний, косинус додатний.",
+        "$\\sin\\alpha = -\\dfrac{24}{25}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m09-identity",
+      "seed": 1062,
+      "stem": "Відомо, що $\\cos\\alpha = -\\dfrac{24}{25}$ і $\\dfrac{\\pi}{2} < \\alpha < \\pi$. Знайдіть $\\sin\\alpha$.",
+      "options": [
+        "$-\\dfrac{7}{25}$",
+        "$\\dfrac{18}{25}$",
+        "$-\\dfrac{24}{7}$",
+        "$\\dfrac{7}{24}$",
+        "$\\dfrac{7}{25}$"
+      ],
+      "correctIndex": 4,
+      "steps": [
+        "$\\sin^2\\alpha = 1 - \\left(\\dfrac{24}{25}\\right)^2 = \\dfrac{49}{625}$, тож $|\\sin\\alpha| = \\dfrac{7}{25}$.",
+        "Кут у II чверті: синус додатний, косинус від'ємний.",
+        "$\\sin\\alpha = \\dfrac{7}{25}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m09-identity",
+      "seed": 1093,
+      "stem": "Відомо, що $\\sin\\alpha = -\\dfrac{4}{5}$ і $\\dfrac{3\\pi}{2} < \\alpha < 2\\pi$. Знайдіть $\\operatorname{tg}\\alpha$.",
+      "options": [
+        "$\\dfrac{1}{5}$",
+        "$\\dfrac{4}{3}$",
+        "$-\\dfrac{4}{3}$",
+        "$\\dfrac{3}{4}$",
+        "$\\dfrac{5}{3}$"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "$\\cos^2\\alpha = 1 - \\left(\\dfrac{4}{5}\\right)^2 = \\dfrac{9}{25}$, тож $|\\cos\\alpha| = \\dfrac{3}{5}$.",
+        "Кут у IV чверті: синус від'ємний, косинус додатний.",
+        "$\\operatorname{tg}\\alpha = \\dfrac{\\sin\\alpha}{\\cos\\alpha} = -\\dfrac{4}{3}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m09-identity",
+      "seed": 1124,
+      "stem": "Відомо, що $\\sin\\alpha = -\\dfrac{24}{25}$ і $\\pi < \\alpha < \\dfrac{3\\pi}{2}$. Знайдіть $\\operatorname{tg}\\alpha$.",
+      "options": [
+        "$-\\dfrac{24}{7}$",
+        "$\\dfrac{25}{7}$",
+        "$\\dfrac{24}{7}$",
+        "$\\dfrac{1}{25}$",
+        "$-\\dfrac{7}{24}$"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "$\\cos^2\\alpha = 1 - \\left(\\dfrac{24}{25}\\right)^2 = \\dfrac{49}{625}$, тож $|\\cos\\alpha| = \\dfrac{7}{25}$.",
+        "Кут у III чверті: синус від'ємний, косинус від'ємний.",
+        "$\\operatorname{tg}\\alpha = \\dfrac{\\sin\\alpha}{\\cos\\alpha} = \\dfrac{24}{7}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m09-double",
+      "seed": 1000,
+      "stem": "Обчисліть $8\\left(\\cos^2 60^\\circ - \\sin^2 60^\\circ\\right)$.",
+      "value": -4,
+      "steps": [
+        "$\\cos^2 60^\\circ - \\sin^2 60^\\circ = \\cos 120^\\circ = -\\dfrac{1}{2}$.",
+        "$8 \\cdot \\left(-\\dfrac{1}{2}\\right) = -4$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m09-double",
+      "seed": 1031,
+      "stem": "Обчисліть $10\\left(\\cos^2 60^\\circ - \\sin^2 60^\\circ\\right)$.",
+      "value": -5,
+      "steps": [
+        "$\\cos^2 60^\\circ - \\sin^2 60^\\circ = \\cos 120^\\circ = -\\dfrac{1}{2}$.",
+        "$10 \\cdot \\left(-\\dfrac{1}{2}\\right) = -5$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m09-double",
+      "seed": 1062,
+      "stem": "Обчисліть $16\\sin 75^\\circ \\cos 75^\\circ$.",
+      "value": 4,
+      "steps": [
+        "$16\\sin 75^\\circ \\cos 75^\\circ = 8 \\cdot 2\\sin 75^\\circ \\cos 75^\\circ = 8\\sin 150^\\circ$.",
+        "$\\sin 150^\\circ = \\dfrac{1}{2}$, тому $8 \\cdot \\dfrac{1}{2} = 4$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m09-double",
+      "seed": 1093,
+      "stem": "Обчисліть $2\\left(\\cos^2 30^\\circ - \\sin^2 30^\\circ\\right)$.",
+      "value": 1,
+      "steps": [
+        "$\\cos^2 30^\\circ - \\sin^2 30^\\circ = \\cos 60^\\circ = \\dfrac{1}{2}$.",
+        "$2 \\cdot \\left(\\dfrac{1}{2}\\right) = 1$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m09-double",
+      "seed": 1124,
+      "stem": "Обчисліть $10\\left(\\cos^2 30^\\circ - \\sin^2 30^\\circ\\right)$.",
+      "value": 5,
+      "steps": [
+        "$\\cos^2 30^\\circ - \\sin^2 30^\\circ = \\cos 60^\\circ = \\dfrac{1}{2}$.",
+        "$10 \\cdot \\left(\\dfrac{1}{2}\\right) = 5$."
+      ],
+      "points": 2
+    }
+  ]
+}
