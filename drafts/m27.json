@@ -1,0 +1,470 @@
+{
+  "topic": "m27",
+  "generatedPerPrototype": 5,
+  "tasks": [
+    {
+      "kind": "single_choice",
+      "prototypeId": "m27-angle-sum",
+      "seed": 1000,
+      "stem": "Два кути трикутника дорівнюють $84^\\circ$ і $77^\\circ$. Знайдіть третій кут.",
+      "options": [
+        "$199^\\circ$",
+        "$7^\\circ$",
+        "$13^\\circ$",
+        "$161^\\circ$",
+        "$19^\\circ$"
+      ],
+      "correctIndex": 4,
+      "steps": [
+        "$180^\\circ - 84^\\circ - 77^\\circ = 19^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m27-angle-sum",
+      "seed": 1031,
+      "stem": "Два кути трикутника дорівнюють $94^\\circ$ і $76^\\circ$. Знайдіть третій кут.",
+      "options": [
+        "$18^\\circ$",
+        "$190^\\circ$",
+        "$86^\\circ$",
+        "$10^\\circ$",
+        "$170^\\circ$"
+      ],
+      "correctIndex": 3,
+      "steps": [
+        "$180^\\circ - 94^\\circ - 76^\\circ = 10^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m27-angle-sum",
+      "seed": 1062,
+      "stem": "Два кути трикутника дорівнюють $85^\\circ$ і $52^\\circ$. Знайдіть третій кут.",
+      "options": [
+        "$137^\\circ$",
+        "$223^\\circ$",
+        "$43^\\circ$",
+        "$33^\\circ$",
+        "$95^\\circ$"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "$180^\\circ - 85^\\circ - 52^\\circ = 43^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m27-angle-sum",
+      "seed": 1093,
+      "stem": "Два кути трикутника дорівнюють $32^\\circ$ і $75^\\circ$. Знайдіть третій кут.",
+      "options": [
+        "$148^\\circ$",
+        "$73^\\circ$",
+        "$83^\\circ$",
+        "$58^\\circ$",
+        "$43^\\circ$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "$180^\\circ - 32^\\circ - 75^\\circ = 73^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m27-angle-sum",
+      "seed": 1124,
+      "stem": "Два кути трикутника дорівнюють $93^\\circ$ і $59^\\circ$. Знайдіть третій кут.",
+      "options": [
+        "$31^\\circ$",
+        "$28^\\circ$",
+        "$152^\\circ$",
+        "$38^\\circ$",
+        "$34^\\circ$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "$180^\\circ - 93^\\circ - 59^\\circ = 28^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m27-midline",
+      "seed": 1000,
+      "stem": "Сторона $AC$ трикутника $ABC$ дорівнює 30 см. Знайдіть середню лінію, паралельну $AC$.",
+      "value": 15,
+      "unit": "см",
+      "steps": [
+        "Середня лінія дорівнює половині сторони: $30 : 2 = 15$ см."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m27-midline",
+      "seed": 1031,
+      "stem": "Сторона $AC$ трикутника $ABC$ дорівнює 34 см. Знайдіть середню лінію, паралельну $AC$.",
+      "value": 17,
+      "unit": "см",
+      "steps": [
+        "Середня лінія дорівнює половині сторони: $34 : 2 = 17$ см."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m27-midline",
+      "seed": 1062,
+      "stem": "Середня лінія трикутника, паралельна стороні $AC$, дорівнює 15 см. Знайдіть $AC$.",
+      "value": 30,
+      "unit": "см",
+      "steps": [
+        "Середня лінія вдвічі менша за сторону, тому $AC = 2 \\cdot 15 = 30$ см."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m27-midline",
+      "seed": 1093,
+      "stem": "Сторона $AC$ трикутника $ABC$ дорівнює 10 см. Знайдіть середню лінію, паралельну $AC$.",
+      "value": 5,
+      "unit": "см",
+      "steps": [
+        "Середня лінія дорівнює половині сторони: $10 : 2 = 5$ см."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m27-midline",
+      "seed": 1124,
+      "stem": "Сторона $AC$ трикутника $ABC$ дорівнює 34 см. Знайдіть середню лінію, паралельну $AC$.",
+      "value": 17,
+      "unit": "см",
+      "steps": [
+        "Середня лінія дорівнює половині сторони: $34 : 2 = 17$ см."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m27-pythagoras",
+      "seed": 1000,
+      "stem": "Гіпотенуза прямокутного трикутника дорівнює 25 см, а один із катетів — 20 см. Знайдіть другий катет.",
+      "value": 15,
+      "unit": "см",
+      "steps": [
+        "$b^2 = c^2 - a^2 = 25^2 - 20^2 = 625 - 400 = 225$.",
+        "$b = \\sqrt{225} = 15$ см."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m27-pythagoras",
+      "seed": 1031,
+      "stem": "Гіпотенуза прямокутного трикутника дорівнює 29 см, а один із катетів — 21 см. Знайдіть другий катет.",
+      "value": 20,
+      "unit": "см",
+      "steps": [
+        "$b^2 = c^2 - a^2 = 29^2 - 21^2 = 841 - 441 = 400$.",
+        "$b = \\sqrt{400} = 20$ см."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m27-pythagoras",
+      "seed": 1062,
+      "stem": "Гіпотенуза прямокутного трикутника дорівнює 26 см, а один із катетів — 10 см. Знайдіть другий катет.",
+      "value": 24,
+      "unit": "см",
+      "steps": [
+        "$b^2 = c^2 - a^2 = 26^2 - 10^2 = 676 - 100 = 576$.",
+        "$b = \\sqrt{576} = 24$ см."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m27-pythagoras",
+      "seed": 1093,
+      "stem": "Катети прямокутного трикутника дорівнюють 8 см і 6 см. Знайдіть гіпотенузу.",
+      "value": 10,
+      "unit": "см",
+      "steps": [
+        "$c^2 = 8^2 + 6^2 = 64 + 36 = 100$.",
+        "$c = \\sqrt{100} = 10$ см."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m27-pythagoras",
+      "seed": 1124,
+      "stem": "Катети прямокутного трикутника дорівнюють 21 см і 20 см. Знайдіть гіпотенузу.",
+      "value": 29,
+      "unit": "см",
+      "steps": [
+        "$c^2 = 21^2 + 20^2 = 441 + 400 = 841$.",
+        "$c = \\sqrt{841} = 29$ см."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m27-isosceles",
+      "seed": 1000,
+      "stem": "Кут при основі рівнобедреного трикутника дорівнює $75^\\circ$. Знайдіть кут при вершині.",
+      "options": [
+        "$105^\\circ$",
+        "$52.5^\\circ$",
+        "$150^\\circ$",
+        "$75^\\circ$",
+        "$30^\\circ$"
+      ],
+      "correctIndex": 4,
+      "steps": [
+        "Два кути при основі по $75^\\circ$.",
+        "Кут при вершині: $180^\\circ - 2 \\cdot 75^\\circ = 30^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m27-isosceles",
+      "seed": 1031,
+      "stem": "Кут при основі рівнобедреного трикутника дорівнює $74^\\circ$. Знайдіть кут при вершині.",
+      "options": [
+        "$53^\\circ$",
+        "$106^\\circ$",
+        "$42^\\circ$",
+        "$32^\\circ$",
+        "$74^\\circ$"
+      ],
+      "correctIndex": 3,
+      "steps": [
+        "Два кути при основі по $74^\\circ$.",
+        "Кут при вершині: $180^\\circ - 2 \\cdot 74^\\circ = 32^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m27-isosceles",
+      "seed": 1062,
+      "stem": "Кут при основі рівнобедреного трикутника дорівнює $55^\\circ$. Знайдіть кут при вершині.",
+      "options": [
+        "$55^\\circ$",
+        "$125^\\circ$",
+        "$70^\\circ$",
+        "$62.5^\\circ$",
+        "$80^\\circ$"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "Два кути при основі по $55^\\circ$.",
+        "Кут при вершині: $180^\\circ - 2 \\cdot 55^\\circ = 70^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m27-isosceles",
+      "seed": 1093,
+      "stem": "Кут при вершині рівнобедреного трикутника дорівнює $116^\\circ$. Знайдіть кут при основі.",
+      "options": [
+        "$42^\\circ$",
+        "$32^\\circ$",
+        "$37^\\circ$",
+        "$58^\\circ$",
+        "$116^\\circ$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "Кути при основі рівні, тому кожен $= \\dfrac{180^\\circ - 116^\\circ}{2} = 32^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m27-isosceles",
+      "seed": 1124,
+      "stem": "Кут при основі рівнобедреного трикутника дорівнює $61^\\circ$. Знайдіть кут при вершині.",
+      "options": [
+        "$122^\\circ$",
+        "$58^\\circ$",
+        "$61^\\circ$",
+        "$30^\\circ$",
+        "$59.5^\\circ$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "Два кути при основі по $61^\\circ$.",
+        "Кут при вершині: $180^\\circ - 2 \\cdot 61^\\circ = 58^\\circ$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m27-similar",
+      "seed": 1000,
+      "stem": "Трикутник $ABC$ подібний до трикутника $A_1B_1C_1$, $AB = 16$ см, $BC = 56$ см, $A_1B_1 = 40$ см. Знайдіть $B_1C_1$.",
+      "value": 140,
+      "unit": "см",
+      "steps": [
+        "Коефіцієнт подібності: $k = \\dfrac{A_1B_1}{AB} = \\dfrac{40}{16} = \\dfrac{5}{2}$.",
+        "$B_1C_1 = k \\cdot BC = \\dfrac{5}{2} \\cdot 56 = 140$ см."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m27-similar",
+      "seed": 1031,
+      "stem": "Трикутник $ABC$ подібний до трикутника $A_1B_1C_1$, $AB = 8$ см, $BC = 20$ см, $A_1B_1 = 24$ см. Знайдіть $B_1C_1$.",
+      "value": 60,
+      "unit": "см",
+      "steps": [
+        "Коефіцієнт подібності: $k = \\dfrac{A_1B_1}{AB} = \\dfrac{24}{8} = 3$.",
+        "$B_1C_1 = k \\cdot BC = 3 \\cdot 20 = 60$ см."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m27-similar",
+      "seed": 1062,
+      "stem": "Трикутник $ABC$ подібний до трикутника $A_1B_1C_1$, $AB = 20$ см, $BC = 50$ см, $A_1B_1 = 8$ см. Знайдіть $B_1C_1$.",
+      "value": 20,
+      "unit": "см",
+      "steps": [
+        "Коефіцієнт подібності: $k = \\dfrac{A_1B_1}{AB} = \\dfrac{8}{20} = \\dfrac{2}{5}$.",
+        "$B_1C_1 = k \\cdot BC = \\dfrac{2}{5} \\cdot 50 = 20$ см."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m27-similar",
+      "seed": 1093,
+      "stem": "Трикутник $ABC$ подібний до трикутника $A_1B_1C_1$, $AB = 24$ см, $BC = 36$ см, $A_1B_1 = 8$ см. Знайдіть $B_1C_1$.",
+      "value": 12,
+      "unit": "см",
+      "steps": [
+        "Коефіцієнт подібності: $k = \\dfrac{A_1B_1}{AB} = \\dfrac{8}{24} = \\dfrac{1}{3}$.",
+        "$B_1C_1 = k \\cdot BC = \\dfrac{1}{3} \\cdot 36 = 12$ см."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m27-similar",
+      "seed": 1124,
+      "stem": "Трикутник $ABC$ подібний до трикутника $A_1B_1C_1$, $AB = 6$ см, $BC = 9$ см, $A_1B_1 = 18$ см. Знайдіть $B_1C_1$.",
+      "value": 27,
+      "unit": "см",
+      "steps": [
+        "Коефіцієнт подібності: $k = \\dfrac{A_1B_1}{AB} = \\dfrac{18}{6} = 3$.",
+        "$B_1C_1 = k \\cdot BC = 3 \\cdot 9 = 27$ см."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m27-right-trig",
+      "seed": 1000,
+      "stem": "У прямокутному трикутнику гіпотенуза дорівнює 26 см, а один із гострих кутів — $60^\\circ$. Знайдіть катет, що лежить проти цього кута.",
+      "options": [
+        "13 см",
+        "$\\dfrac{26}{\\sqrt{3}}$ см",
+        "$26\\sqrt{3}$ см",
+        "$13\\sqrt{3}$ см",
+        "$13\\sqrt{2}$ см"
+      ],
+      "correctIndex": 3,
+      "steps": [
+        "$a = c \\sin 60^\\circ = 26 \\cdot \\dfrac{\\sqrt{3}}{2} = 13\\sqrt{3}$ см."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m27-right-trig",
+      "seed": 1031,
+      "stem": "У прямокутному трикутнику гіпотенуза дорівнює 28 см, а один із гострих кутів — $60^\\circ$. Знайдіть катет, що лежить проти цього кута.",
+      "options": [
+        "14 см",
+        "$\\dfrac{28}{\\sqrt{3}}$ см",
+        "$14\\sqrt{3}$ см",
+        "$14\\sqrt{2}$ см",
+        "56 см"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "$a = c \\sin 60^\\circ = 28 \\cdot \\dfrac{\\sqrt{3}}{2} = 14\\sqrt{3}$ см."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m27-right-trig",
+      "seed": 1062,
+      "stem": "У прямокутному трикутнику гіпотенуза дорівнює 26 см, а один із гострих кутів — $30^\\circ$. Знайдіть катет, що лежить проти цього кута.",
+      "options": [
+        "$13\\sqrt{3}$ см",
+        "52 см",
+        "13 см",
+        "$13\\sqrt{2}$ см",
+        "14 см"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "$a = c \\sin 30^\\circ = 26 \\cdot \\dfrac{1}{2} = 13$ см."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m27-right-trig",
+      "seed": 1093,
+      "stem": "У прямокутному трикутнику гіпотенуза дорівнює 8 см, а один із гострих кутів — $60^\\circ$. Знайдіть катет, що лежить проти цього кута.",
+      "options": [
+        "16 см",
+        "$4\\sqrt{3}$ см",
+        "$\\dfrac{8}{\\sqrt{3}}$ см",
+        "$8\\sqrt{3}$ см",
+        "$4\\sqrt{2}$ см"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "$a = c \\sin 60^\\circ = 8 \\cdot \\dfrac{\\sqrt{3}}{2} = 4\\sqrt{3}$ см."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m27-right-trig",
+      "seed": 1124,
+      "stem": "У прямокутному трикутнику гіпотенуза дорівнює 28 см, а один із гострих кутів — $30^\\circ$. Знайдіть катет, що лежить проти цього кута.",
+      "options": [
+        "9,33 см",
+        "14 см",
+        "$14\\sqrt{3}$ см",
+        "27 см",
+        "$14\\sqrt{2}$ см"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "$a = c \\sin 30^\\circ = 28 \\cdot \\dfrac{1}{2} = 14$ см."
+      ],
+      "points": 1
+    }
+  ]
+}
