@@ -1,0 +1,316 @@
+{
+  "topic": "m14",
+  "generatedPerPrototype": 5,
+  "tasks": [
+    {
+      "kind": "single_choice",
+      "prototypeId": "m14-general",
+      "seed": 1000,
+      "stem": "Укажіть усі розв'язки рівняння $\\cos x = \\dfrac{1}{2}$.",
+      "options": [
+        "$x = \\pm\\dfrac{\\pi}{3} + 2\\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = \\dfrac{\\pi}{4} + \\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = \\dfrac{\\pi}{2} + 2\\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = \\pi + 2\\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = \\dfrac{\\pi}{2} + \\pi n,\\ n \\in \\mathbb{Z}$"
+      ],
+      "correctIndex": 0,
+      "steps": [
+        "Це частинний випадок (або табличне значення). Розв'язки: $x = \\pm\\dfrac{\\pi}{3} + 2\\pi n,\\ n \\in \\mathbb{Z}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m14-general",
+      "seed": 1031,
+      "stem": "Укажіть усі розв'язки рівняння $\\cos x = \\dfrac{\\sqrt{2}}{2}$.",
+      "options": [
+        "$x = 2\\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = \\pm\\dfrac{\\pi}{4} + 2\\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = \\dfrac{\\pi}{4} + \\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = -\\dfrac{\\pi}{2} + 2\\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = \\pm\\dfrac{\\pi}{3} + 2\\pi n,\\ n \\in \\mathbb{Z}$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "Це частинний випадок (або табличне значення). Розв'язки: $x = \\pm\\dfrac{\\pi}{4} + 2\\pi n,\\ n \\in \\mathbb{Z}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m14-general",
+      "seed": 1062,
+      "stem": "Укажіть усі розв'язки рівняння $\\cos x = \\dfrac{1}{2}$.",
+      "options": [
+        "$x = \\dfrac{\\pi}{4} + \\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = (-1)^n\\dfrac{\\pi}{6} + \\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = \\pm\\dfrac{\\pi}{3} + 2\\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = \\pi + 2\\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = \\dfrac{\\pi}{2} + 2\\pi n,\\ n \\in \\mathbb{Z}$"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "Це частинний випадок (або табличне значення). Розв'язки: $x = \\pm\\dfrac{\\pi}{3} + 2\\pi n,\\ n \\in \\mathbb{Z}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m14-general",
+      "seed": 1093,
+      "stem": "Укажіть усі розв'язки рівняння $\\cos x = 0$.",
+      "options": [
+        "$x = \\pm\\dfrac{\\pi}{4} + 2\\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = 2\\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = -\\dfrac{\\pi}{2} + 2\\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = \\dfrac{\\pi}{2} + \\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = (-1)^n\\dfrac{\\pi}{6} + \\pi n,\\ n \\in \\mathbb{Z}$"
+      ],
+      "correctIndex": 3,
+      "steps": [
+        "Це частинний випадок (або табличне значення). Розв'язки: $x = \\dfrac{\\pi}{2} + \\pi n,\\ n \\in \\mathbb{Z}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m14-general",
+      "seed": 1124,
+      "stem": "Укажіть усі розв'язки рівняння $\\sin x = \\dfrac{1}{2}$.",
+      "options": [
+        "$x = \\dfrac{\\pi}{3} + \\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = \\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = (-1)^n\\dfrac{\\pi}{6} + \\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = 2\\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = \\pm\\dfrac{\\pi}{3} + 2\\pi n,\\ n \\in \\mathbb{Z}$"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "Це частинний випадок (або табличне значення). Розв'язки: $x = (-1)^n\\dfrac{\\pi}{6} + \\pi n,\\ n \\in \\mathbb{Z}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m14-smallest",
+      "seed": 1000,
+      "stem": "Знайдіть найменший додатний корінь рівняння $\\cos x = -1$. Відповідь запишіть у градусах.",
+      "value": 180,
+      "unit": "°",
+      "steps": [
+        "Переглядаємо кути від $0^\\circ$ за зростанням: першим потрібне значення дає $x = 180^\\circ$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m14-smallest",
+      "seed": 1031,
+      "stem": "Знайдіть найменший додатний корінь рівняння $\\operatorname{tg} x = \\sqrt{3}$. Відповідь запишіть у градусах.",
+      "value": 60,
+      "unit": "°",
+      "steps": [
+        "Переглядаємо кути від $0^\\circ$ за зростанням: першим потрібне значення дає $x = 60^\\circ$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m14-smallest",
+      "seed": 1062,
+      "stem": "Знайдіть найменший додатний корінь рівняння $\\cos x = -1$. Відповідь запишіть у градусах.",
+      "value": 180,
+      "unit": "°",
+      "steps": [
+        "Переглядаємо кути від $0^\\circ$ за зростанням: першим потрібне значення дає $x = 180^\\circ$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m14-smallest",
+      "seed": 1093,
+      "stem": "Знайдіть найменший додатний корінь рівняння $\\sin x = \\dfrac{\\sqrt{2}}{2}$. Відповідь запишіть у градусах.",
+      "value": 45,
+      "unit": "°",
+      "steps": [
+        "Переглядаємо кути від $0^\\circ$ за зростанням: першим потрібне значення дає $x = 45^\\circ$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m14-smallest",
+      "seed": 1124,
+      "stem": "Знайдіть найменший додатний корінь рівняння $\\operatorname{tg} x = -1$. Відповідь запишіть у градусах.",
+      "value": 135,
+      "unit": "°",
+      "steps": [
+        "Переглядаємо кути від $0^\\circ$ за зростанням: першим потрібне значення дає $x = 135^\\circ$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m14-linear-arg",
+      "seed": 1000,
+      "stem": "Розв'яжіть рівняння $\\operatorname{tg} 5x = 0$.",
+      "options": [
+        "$x = 5\\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = \\dfrac{\\pi}{5} + 2\\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = \\dfrac{\\pi}{10} + \\dfrac{\\pi n}{5},\\ n \\in \\mathbb{Z}$",
+        "$x = \\dfrac{\\pi n}{5},\\ n \\in \\mathbb{Z}$",
+        "$x = \\pi n,\\ n \\in \\mathbb{Z}$"
+      ],
+      "correctIndex": 3,
+      "steps": [
+        "$5x = \\pi n$.",
+        "Ділимо на $5$: $x = \\dfrac{\\pi n}{5},\\ n \\in \\mathbb{Z}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m14-linear-arg",
+      "seed": 1031,
+      "stem": "Розв'яжіть рівняння $\\operatorname{tg} 6x = 0$.",
+      "options": [
+        "$x = 6\\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = \\dfrac{\\pi}{6} + 2\\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = \\dfrac{\\pi n}{6},\\ n \\in \\mathbb{Z}$",
+        "$x = \\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = \\dfrac{2\\pi n}{6},\\ n \\in \\mathbb{Z}$"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "$6x = \\pi n$.",
+        "Ділимо на $6$: $x = \\dfrac{\\pi n}{6},\\ n \\in \\mathbb{Z}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m14-linear-arg",
+      "seed": 1062,
+      "stem": "Розв'яжіть рівняння $\\cos 6x = 0$.",
+      "options": [
+        "$x = \\dfrac{6\\pi}{2} + 6\\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = \\dfrac{\\pi}{12} + \\dfrac{\\pi n}{6},\\ n \\in \\mathbb{Z}$",
+        "$x = \\dfrac{\\pi}{2} + \\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = \\dfrac{\\pi}{6} + 2\\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = \\dfrac{\\pi n}{6},\\ n \\in \\mathbb{Z}$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "$6x = \\dfrac{\\pi}{2} + \\pi n$.",
+        "Ділимо на $6$: $x = \\dfrac{\\pi}{12} + \\dfrac{\\pi n}{6},\\ n \\in \\mathbb{Z}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m14-linear-arg",
+      "seed": 1093,
+      "stem": "Розв'яжіть рівняння $\\operatorname{tg} 2x = 0$.",
+      "options": [
+        "$x = \\dfrac{2\\pi n}{2},\\ n \\in \\mathbb{Z}$",
+        "$x = \\dfrac{\\pi n}{2},\\ n \\in \\mathbb{Z}$",
+        "$x = \\dfrac{\\pi}{2} + 2\\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = \\dfrac{\\pi}{4} + \\dfrac{\\pi n}{2},\\ n \\in \\mathbb{Z}$",
+        "$x = \\pi n,\\ n \\in \\mathbb{Z}$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "$2x = \\pi n$.",
+        "Ділимо на $2$: $x = \\dfrac{\\pi n}{2},\\ n \\in \\mathbb{Z}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m14-linear-arg",
+      "seed": 1124,
+      "stem": "Розв'яжіть рівняння $\\cos 6x = 0$.",
+      "options": [
+        "$x = \\dfrac{\\pi}{12} + \\dfrac{\\pi n}{6},\\ n \\in \\mathbb{Z}$",
+        "$x = \\dfrac{\\pi n}{6},\\ n \\in \\mathbb{Z}$",
+        "$x = \\dfrac{\\pi}{12} + \\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = \\dfrac{\\pi}{2} + \\pi n,\\ n \\in \\mathbb{Z}$",
+        "$x = \\dfrac{\\pi}{6} + 2\\pi n,\\ n \\in \\mathbb{Z}$"
+      ],
+      "correctIndex": 0,
+      "steps": [
+        "$6x = \\dfrac{\\pi}{2} + \\pi n$.",
+        "Ділимо на $6$: $x = \\dfrac{\\pi}{12} + \\dfrac{\\pi n}{6},\\ n \\in \\mathbb{Z}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m14-count",
+      "seed": 1000,
+      "stem": "Скільки коренів має рівняння $\\cos x = 1$ на відрізку $[0;\\ 4\\pi]$?",
+      "value": 3,
+      "steps": [
+        "У градусах відрізок — від $0^\\circ$ до $720^\\circ$; корені повторюються через $360^\\circ$, починаючи з $0^\\circ$.",
+        "Корені на відрізку: $0^\\circ$, $360^\\circ$, $720^\\circ$.",
+        "Усього: $3$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m14-count",
+      "seed": 1031,
+      "stem": "Скільки коренів має рівняння $\\operatorname{tg} x = 1$ на відрізку $[0;\\ 4\\pi]$?",
+      "value": 4,
+      "steps": [
+        "У градусах відрізок — від $0^\\circ$ до $720^\\circ$; корені повторюються через $180^\\circ$, починаючи з $45^\\circ$.",
+        "Корені на відрізку: $45^\\circ$, $225^\\circ$, $405^\\circ$, $585^\\circ$.",
+        "Усього: $4$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m14-count",
+      "seed": 1062,
+      "stem": "Скільки коренів має рівняння $\\operatorname{tg} x = 1$ на відрізку $[0;\\ 2\\pi]$?",
+      "value": 2,
+      "steps": [
+        "У градусах відрізок — від $0^\\circ$ до $360^\\circ$; корені повторюються через $180^\\circ$, починаючи з $45^\\circ$.",
+        "Корені на відрізку: $45^\\circ$, $225^\\circ$.",
+        "Усього: $2$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m14-count",
+      "seed": 1093,
+      "stem": "Скільки коренів має рівняння $\\sin x = 0$ на відрізку $[0;\\ 4\\pi]$?",
+      "value": 5,
+      "steps": [
+        "У градусах відрізок — від $0^\\circ$ до $720^\\circ$; корені повторюються через $180^\\circ$, починаючи з $0^\\circ$.",
+        "Корені на відрізку: $0^\\circ$, $180^\\circ$, $360^\\circ$, $540^\\circ$, $720^\\circ$.",
+        "Усього: $5$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m14-count",
+      "seed": 1124,
+      "stem": "Скільки коренів має рівняння $\\operatorname{tg} x = 1$ на відрізку $[0;\\ 3\\pi]$?",
+      "value": 3,
+      "steps": [
+        "У градусах відрізок — від $0^\\circ$ до $540^\\circ$; корені повторюються через $180^\\circ$, починаючи з $45^\\circ$.",
+        "Корені на відрізку: $45^\\circ$, $225^\\circ$, $405^\\circ$.",
+        "Усього: $3$."
+      ],
+      "points": 2
+    }
+  ]
+}

@@ -11,6 +11,10 @@ import { topic10 } from './math/t10-equations';
 import { topic11 } from './math/t11-rational-equations';
 import { topic12 } from './math/t12-exponential';
 import { topic13 } from './math/t13-log-equations';
+import { topic14 } from './math/t14-trig-equations';
+import { topic15 } from './math/t15-systems';
+import { topic16 } from './math/t16-parameter';
+import { topic17 } from './math/t17-word-equations';
 import { topic18 } from './math/t18-progressions';
 import { topic19 } from './math/t19-functions';
 import { topic24 } from './math/t24-combinatorics';
@@ -35,10 +39,10 @@ export const MATH_TOPICS: { number: number; title: string; topic?: Topic }[] = [
   { number: 11, title: topic11.title, topic: topic11 },
   { number: 12, title: topic12.title, topic: topic12 },
   { number: 13, title: topic13.title, topic: topic13 },
-  { number: 14, title: 'Тригонометричні рівняння' },
-  { number: 15, title: 'Системи рівнянь і нерівностей' },
-  { number: 16, title: 'Рівняння з модулем і параметром' },
-  { number: 17, title: 'Текстові задачі на рівняння' },
+  { number: 14, title: topic14.title, topic: topic14 },
+  { number: 15, title: topic15.title, topic: topic15 },
+  { number: 16, title: topic16.title, topic: topic16 },
+  { number: 17, title: topic17.title, topic: topic17 },
   { number: 18, title: topic18.title, topic: topic18 },
   { number: 19, title: topic19.title, topic: topic19 },
   { number: 20, title: 'Степенева, показникова, логарифмічна, тригонометричні функції' },
