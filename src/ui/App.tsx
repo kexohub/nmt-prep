@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
 import { MATH_TOPICS } from '../content';
 import type { Topic } from '../engine/types';
+import { Exam } from './Exam';
 import { Practice } from './Practice';
 import { coverage, isMastered, loadProgress } from './progress';
 import { Formula, Rich } from './Rich';
 
-type View = { name: 'home' } | { name: 'topic'; id: string } | { name: 'practice'; id: string };
+type View = { name: 'home' } | { name: 'exam' } | { name: 'topic'; id: string } | { name: 'practice'; id: string };
 
 function parseHash(): View {
   const [, kind, id] = location.hash.split('/');
+  if (kind === 'exam') return { name: 'exam' };
   if (kind === 'topic' && id) return { name: 'topic', id };
   if (kind === 'practice' && id) return { name: 'practice', id };
   return { name: 'home' };
@@ -25,7 +27,7 @@ export function App() {
     return () => window.removeEventListener('hashchange', on);
   }, []);
 
-  const topic = view.name !== 'home' ? MATH_TOPICS.find((t) => t.topic?.id === view.id)?.topic : undefined;
+  const topic = view.name === 'topic' || view.name === 'practice' ? MATH_TOPICS.find((t) => t.topic?.id === view.id)?.topic : undefined;
 
   return (
     <div className="app">
@@ -36,7 +38,8 @@ export function App() {
         {view.name === 'home' && <Home />}
         {view.name === 'topic' && topic && <TopicPage topic={topic} />}
         {view.name === 'practice' && topic && <Practice topic={topic} />}
-        {view.name !== 'home' && !topic && <p>Тему не знайдено. <a href="#/">До списку тем</a></p>}
+        {view.name === 'exam' && <Exam />}
+        {(view.name === 'topic' || view.name === 'practice') && !topic &&<p>Тему не знайдено. <a href="#/">До списку тем</a></p>}
       </main>
       <footer className="foot">Безкоштовно. Завдання складено за програмою НМТ; демоваріанти — © УЦОЯО.</footer>
     </div>
@@ -46,6 +49,10 @@ export function App() {
 function Home() {
   return (
     <>
+      <a className="card exam-card" href="#/exam">
+        <b>Пробний НМТ</b>
+        <span className="muted">22 завдання, 32 бали, результат за шкалою 100–200 і поради, що доопрацювати</span>
+      </a>
       <h1>Обери тему</h1>
       <p className="muted">Кожна тема: короткий конспект, потім тренування. Якщо помилка — розберемо разом і спробуєш ще раз.</p>
       <ol className="topics">
