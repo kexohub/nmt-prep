@@ -37,7 +37,7 @@ export function App() {
       <main>
         {view.name === 'home' && <Home />}
         {view.name === 'topic' && topic && <TopicPage topic={topic} />}
-        {view.name === 'practice' && topic && <Practice topic={topic} />}
+        {view.name === 'practice' && topic && <Practice key={topic.id} topic={topic} />}
         {view.name === 'exam' && <Exam />}
         {(view.name === 'topic' || view.name === 'practice') && !topic &&<p>Тему не знайдено. <a href="#/">До списку тем</a></p>}
       </main>

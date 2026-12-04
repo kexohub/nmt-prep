@@ -29,6 +29,10 @@ import { topic28 } from './math/t28-quadrilaterals';
 import { topic29 } from './math/t29-circle-polygons';
 import { topic30 } from './math/t30-areas';
 import { topic31 } from './math/t31-coordinates';
+import { topic32 } from './math/t32-lines-planes';
+import { topic33 } from './math/t33-polyhedra';
+import { topic34 } from './math/t34-solids';
+import { topic35 } from './math/t35-space-coordinates';
 import type { Topic } from '../engine/types';
 
 /** Усі 35 тем математики (програма ЗНО/НМТ). ready = є прототипи. */
@@ -64,10 +68,10 @@ export const MATH_TOPICS: { number: number; title: string; topic?: Topic }[] = [
   { number: 29, title: topic29.title, topic: topic29 },
   { number: 30, title: topic30.title, topic: topic30 },
   { number: 31, title: topic31.title, topic: topic31 },
-  { number: 32, title: 'Прямі і площини у просторі' },
-  { number: 33, title: 'Многогранники' },
-  { number: 34, title: 'Тіла обертання' },
-  { number: 35, title: 'Координати і вектори у просторі' },
+  { number: 32, title: topic32.title, topic: topic32 },
+  { number: 33, title: topic33.title, topic: topic33 },
+  { number: 34, title: topic34.title, topic: topic34 },
+  { number: 35, title: topic35.title, topic: topic35 },
 ];
 
 export const READY_TOPICS: Topic[] = MATH_TOPICS.flatMap((t) => (t.topic ? [t.topic] : []));
