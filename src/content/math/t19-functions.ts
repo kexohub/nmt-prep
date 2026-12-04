@@ -1,0 +1,228 @@
+import type { Prototype, Topic } from '../../engine/types';
+import { M, poly, pt } from './tex';
+
+const nonZero = (rng: { int(a: number, b: number): number }, min: number, max: number) => {
+  for (;;) {
+    const v = rng.int(min, max);
+    if (v !== 0) return v;
+  }
+};
+/** Число в дужках, якщо від'ємне: 3 → 3, −3 → (−3). */
+const par = (x: number) => (x < 0 ? `(${x})` : `${x}`);
+
+const linValue: Prototype = {
+  id: 'm19-lin-value',
+  topic: 'm19',
+  title: 'Значення лінійної функції',
+  difficulty: 1,
+  rule: 'Щоб знайти $f(x_0)$, підставте $x_0$ замість $x$ у формулу функції.',
+  trap: "Підставляючи від'ємне число, беріть його в дужки: $-2 \\cdot (-3) = 6$.",
+  generate(rng) {
+    const k = nonZero(rng, -6, 6);
+    const b = rng.int(-9, 9);
+    const x0 = nonZero(rng, -6, 6);
+    const v = k * x0 + b;
+    return {
+      kind: 'short_answer',
+      stem: `Функцію задано формулою ${M(`f(x) = ${poly([[k, 'x'], [b, '']])}`)}. Знайдіть ${M(`f(${x0})`)}.`,
+      value: v,
+      steps: [`$f(${x0}) = ${k} \\cdot ${par(x0)}${b === 0 ? '' : b > 0 ? ` + ${b}` : ` - ${-b}`} = ${v}$.`],
+    };
+  },
+};
+
+const linZero: Prototype = {
+  id: 'm19-lin-zero',
+  topic: 'm19',
+  title: 'Перетин графіка з осями',
+  difficulty: 1,
+  rule: 'З віссю $Ox$: $y = 0$, розв\'язуємо рівняння $kx + b = 0$. З віссю $Oy$: $x = 0$, тоді $y = b$.',
+  trap: 'Точка на осі $Ox$ має вигляд $(x;\\ 0)$, а на осі $Oy$ — $(0;\\ y)$. Не переплутайте порядок координат.',
+  generate(rng) {
+    const r = nonZero(rng, -6, 6);
+    const k = nonZero(rng, -4, 4);
+    const b = -k * r;
+    const axisX = rng.next() < 0.6;
+    const f = poly([[k, 'x'], [b, '']]);
+    if (axisX) {
+      return {
+        kind: 'single_choice',
+        stem: `Укажіть координати точки перетину графіка функції ${M(`y = ${f}`)} з віссю ${M('Ox')}.`,
+        correct: M(pt(r, 0)),
+        distractors: [M(pt(0, r)), M(pt(-r, 0)), M(pt(0, b)), M(pt(b, 0)), M(pt(0, -r)), M(pt(k, 0))],
+        steps: [`На осі $Ox$ маємо $y = 0$: $${f} = 0$.`, `$${k === 1 ? '' : k === -1 ? '-' : k}x = ${-b}$, звідки $x = ${r}$.`, `Точка $${pt(r, 0)}$.`],
+      };
+    }
+    return {
+      kind: 'single_choice',
+      stem: `Укажіть координати точки перетину графіка функції ${M(`y = ${f}`)} з віссю ${M('Oy')}.`,
+      correct: M(pt(0, b)),
+      distractors: [M(pt(b, 0)), M(pt(0, k)), M(pt(r, 0)), M(pt(0, -b)), M(pt(0, r)), M(pt(k, b))],
+      steps: [`На осі $Oy$ маємо $x = 0$: $y = ${k} \\cdot 0 ${b > 0 ? '+' : '-'} ${Math.abs(b)} = ${b}$.`, `Точка $${pt(0, b)}$.`],
+    };
+  },
+};
+
+const slope: Prototype = {
+  id: 'm19-slope',
+  topic: 'm19',
+  title: 'Кутовий коефіцієнт прямої',
+  difficulty: 2,
+  rule: 'Пряма через точки $(x_1;\\ y_1)$ і $(x_2;\\ y_2)$ має кутовий коефіцієнт $k = \\dfrac{y_2 - y_1}{x_2 - x_1}$.',
+  trap: 'У чисельнику різниця $y$, у знаменнику — різниця $x$, і обидві в одному порядку.',
+  generate(rng) {
+    const k = nonZero(rng, -5, 5);
+    const b = rng.int(-6, 6);
+    const x1 = rng.int(-4, 3);
+    const x2 = x1 + rng.int(1, 4);
+    const [y1, y2] = [k * x1 + b, k * x2 + b];
+    return {
+      kind: 'short_answer',
+      stem: `Графік лінійної функції ${M('y = kx + b')} проходить через точки ${M(`A${pt(x1, y1)}`)} і ${M(`B${pt(x2, y2)}`)}. Знайдіть ${M('k')}.`,
+      value: k,
+      steps: [`$k = \\dfrac{${y2} - ${par(y1)}}{${x2} - ${par(x1)}} = \\dfrac{${y2 - y1}}{${x2 - x1}} = ${k}$.`],
+    };
+  },
+};
+
+/** Парабола y = a(x − p)² + q, записана у вигляді ax² + bx + c. */
+function parabola(rng: { int(a: number, b: number): number; pick<T>(x: readonly T[]): T }) {
+  const a = rng.pick([1, -1, 2, -2] as const);
+  const p = nonZero(rng, -4, 4);
+  const q = rng.int(-6, 6);
+  const b = -2 * a * p;
+  const c = a * p * p + q;
+  return { a, p, q, b, c, f: poly([[a, 'x^2'], [b, 'x'], [c, '']]) };
+}
+
+const vertex: Prototype = {
+  id: 'm19-vertex',
+  topic: 'm19',
+  title: 'Вершина параболи',
+  difficulty: 2,
+  rule: 'Вершина параболи $y = ax^2 + bx + c$: $x_0 = -\\dfrac{b}{2a}$, $y_0 = y(x_0)$.',
+  trap: 'У формулі $x_0 = -\\dfrac{b}{2a}$ легко загубити мінус або двійку в знаменнику.',
+  generate(rng) {
+    const { a, p, q, b, c, f } = parabola(rng);
+    return {
+      kind: 'single_choice',
+      stem: `Укажіть координати вершини параболи ${M(`y = ${f}`)}.`,
+      correct: M(pt(p, q)),
+      distractors: [M(pt(-p, q)), M(pt(p, -q)), M(pt(q, p)), M(pt(-p, -q)), M(pt(-b / a, q)), M(pt(p, q + a))],
+      steps: [
+        `$x_0 = -\\dfrac{b}{2a} = -\\dfrac{${b}}{2 \\cdot ${par(a)}} = ${p}$.`,
+        `$y_0 = ${a} \\cdot ${par(p)}^2 + ${par(b)} \\cdot ${par(p)} + ${par(c)} = ${q}$.`,
+        `Вершина: $${pt(p, q)}$.`,
+      ],
+    };
+  },
+};
+
+const range: Prototype = {
+  id: 'm19-range',
+  topic: 'm19',
+  title: 'Область значень квадратичної функції',
+  difficulty: 3,
+  rule: 'Якщо $a > 0$, вітки параболи напрямлені вгору і $E(y) = [y_0;\\ +\\infty)$; якщо $a < 0$ — вниз і $E(y) = (-\\infty;\\ y_0]$.',
+  trap: 'Область значень залежить від $y_0$ вершини, а не від $x_0$.',
+  generate(rng) {
+    for (;;) {
+      const { a, p, q, f } = parabola(rng);
+      if (p === q) continue;
+      const up = (y: number) => `[${y};\\ +\\infty)`;
+      const down = (y: number) => `(-\\infty;\\ ${y}]`;
+      const ans = a > 0 ? up(q) : down(q);
+      return {
+        kind: 'single_choice',
+        stem: `Знайдіть область значень функції ${M(`y = ${f}`)}.`,
+        correct: M(ans),
+        distractors: [M(a > 0 ? down(q) : up(q)), M(a > 0 ? up(p) : down(p)), M(a > 0 ? down(p) : up(p)), M('(-\\infty;\\ +\\infty)'), M(a > 0 ? `(${q};\\ +\\infty)` : `(-\\infty;\\ ${q})`), M(a > 0 ? up(-q) : down(-q))],
+        steps: [
+          `Вершина: $x_0 = ${p}$, $y_0 = y(${p}) = ${q}$.`,
+          a > 0 ? `$a = ${a} > 0$, вітки вгору, тому найменше значення $${q}$.` : `$a = ${a} < 0$, вітки вниз, тому найбільше значення $${q}$.`,
+          `$E(y) = ${ans}$.`,
+        ],
+      };
+    }
+  },
+};
+
+const domain: Prototype = {
+  id: 'm19-domain',
+  topic: 'm19',
+  title: 'Область визначення',
+  difficulty: 2,
+  rule: "Під коренем парного степеня — невід'ємне число; на нуль ділити не можна.",
+  trap: 'Для $\\sqrt{x - a}$ межа $x = a$ входить (квадратна дужка), а для $\\dfrac{1}{x - a}$ — виключається.',
+  generate(rng) {
+    const a = nonZero(rng, -7, 7);
+    const kind = rng.pick(['sqrt', 'sqrtRev', 'frac', 'sqrtFrac'] as const);
+    const xa = poly([[1, 'x'], [-a, '']]);
+    const ax = poly([[a, ''], [-1, 'x']]);
+    const right = `[${a};\\ +\\infty)`;
+    const left = `(-\\infty;\\ ${a}]`;
+    const rightOpen = `(${a};\\ +\\infty)`;
+    const leftOpen = `(-\\infty;\\ ${a})`;
+    const notA = `(-\\infty;\\ ${a}) \\cup (${a};\\ +\\infty)`;
+    const neg = `[${-a};\\ +\\infty)`;
+    const table = {
+      sqrt: { f: `\\sqrt{${xa}}`, ans: right, cond: `$${xa} \\ge 0$, тобто $x \\ge ${a}$.` },
+      sqrtRev: { f: `\\sqrt{${ax}}`, ans: left, cond: `$${ax} \\ge 0$, тобто $x \\le ${a}$.` },
+      frac: { f: `\\dfrac{5}{${xa}}`, ans: notA, cond: `$${xa} \\ne 0$, тобто $x \\ne ${a}$.` },
+      sqrtFrac: { f: `\\dfrac{1}{\\sqrt{${xa}}}`, ans: rightOpen, cond: `Під коренем додатне число (бо корінь у знаменнику): $${xa} > 0$, тобто $x > ${a}$.` },
+    } as const;
+    const { f, ans, cond } = table[kind];
+    return {
+      kind: 'single_choice',
+      stem: `Знайдіть область визначення функції ${M(`y = ${f}`)}.`,
+      correct: M(ans),
+      distractors: [right, left, rightOpen, leftOpen, notA, neg, '(-\\infty;\\ +\\infty)'].filter((s) => s !== ans).map(M),
+      steps: [cond, `$D(y) = ${ans}$.`],
+    };
+  },
+};
+
+const monotone: Prototype = {
+  id: 'm19-monotone',
+  topic: 'm19',
+  title: 'Зростання і спадання параболи',
+  difficulty: 3,
+  rule: 'Для $a > 0$ парабола спадає на $(-\\infty;\\ x_0]$ і зростає на $[x_0;\\ +\\infty)$; для $a < 0$ — навпаки.',
+  generate(rng) {
+    const { a, p, q, f } = parabola(rng);
+    const grows = rng.next() < 0.5;
+    const right = `[${p};\\ +\\infty)`;
+    const left = `(-\\infty;\\ ${p}]`;
+    const ans = (a > 0) === grows ? right : left;
+    return {
+      kind: 'single_choice',
+      stem: `Укажіть проміжок, на якому функція ${M(`y = ${f}`)} ${grows ? 'зростає' : 'спадає'}.`,
+      correct: M(ans),
+      distractors: [ans === right ? left : right, `[${-p};\\ +\\infty)`, `(-\\infty;\\ ${-p}]`, '(-\\infty;\\ +\\infty)', `[${q};\\ +\\infty)`].filter((s) => s !== ans).map(M),
+      steps: [
+        `Вершина: $x_0 = -\\dfrac{b}{2a} = ${p}$.`,
+        a > 0 ? 'Вітки вгору: ліворуч від вершини функція спадає, праворуч — зростає.' : 'Вітки вниз: ліворуч від вершини функція зростає, праворуч — спадає.',
+        `Отже, функція ${grows ? 'зростає' : 'спадає'} на $${ans}$.`,
+      ],
+    };
+  },
+};
+
+export const topic19: Topic = {
+  id: 'm19',
+  subject: 'math',
+  number: 19,
+  title: 'Функції: властивості, лінійна і квадратична',
+  summary: [
+    'Функція ставить кожному $x$ з області визначення $D(y)$ одне значення $y$. Усі такі значення утворюють область значень $E(y)$.',
+    'Лінійна функція $y = kx + b$: графік — пряма. $k$ — кутовий коефіцієнт (якщо $k > 0$, функція зростає; $k < 0$ — спадає), $b$ — точка перетину з віссю $Oy$.',
+    'Квадратична функція $y = ax^2 + bx + c$: графік — парабола з вершиною в точці $x_0 = -\\dfrac{b}{2a}$. Якщо $a > 0$, вітки напрямлені вгору, якщо $a < 0$ — вниз.',
+  ],
+  formulas: [
+    { name: 'Лінійна функція', tex: 'y = kx + b' },
+    { name: 'Кутовий коефіцієнт', tex: 'k = \\dfrac{y_2 - y_1}{x_2 - x_1}' },
+    { name: 'Вершина параболи', tex: 'x_0 = -\\dfrac{b}{2a},\\quad y_0 = y(x_0)' },
+    { name: 'Вигляд через вершину', tex: 'y = a(x - x_0)^2 + y_0' },
+  ],
+  prototypes: [linValue, linZero, slope, domain, vertex, range, monotone],
+};
