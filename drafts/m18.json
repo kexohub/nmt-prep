@@ -1,0 +1,411 @@
+{
+  "topic": "m18",
+  "generatedPerPrototype": 5,
+  "tasks": [
+    {
+      "kind": "short_answer",
+      "prototypeId": "m18-arith-nth",
+      "seed": 1000,
+      "stem": "Арифметична прогресія починається так: 10; 15; 20; … Знайдіть її 19-й член.",
+      "value": 100,
+      "steps": [
+        "$a_1 = 10$, $d = 15 - 10 = 5$.",
+        "$a_{19} = 10 + 18 \\cdot 5 = 100$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m18-arith-nth",
+      "seed": 1031,
+      "stem": "Арифметична прогресія починається так: 14; 19; 24; … Знайдіть її 16-й член.",
+      "value": 89,
+      "steps": [
+        "$a_1 = 14$, $d = 19 - 14 = 5$.",
+        "$a_{16} = 14 + 15 \\cdot 5 = 89$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m18-arith-nth",
+      "seed": 1062,
+      "stem": "Арифметична прогресія починається так: 10; 12; 14; … Знайдіть її 18-й член.",
+      "value": 44,
+      "steps": [
+        "$a_1 = 10$, $d = 12 - 10 = 2$.",
+        "$a_{18} = 10 + 17 \\cdot 2 = 44$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m18-arith-nth",
+      "seed": 1093,
+      "stem": "Арифметична прогресія починається так: -7; -2; 3; … Знайдіть її 8-й член.",
+      "value": 28,
+      "steps": [
+        "$a_1 = -7$, $d = -2 - (-7) = 5$.",
+        "$a_{8} = -7 + 7 \\cdot 5 = 28$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m18-arith-nth",
+      "seed": 1124,
+      "stem": "Арифметична прогресія починається так: 13; 16; 19; … Знайдіть її 8-й член.",
+      "value": 34,
+      "steps": [
+        "$a_1 = 13$, $d = 16 - 13 = 3$.",
+        "$a_{8} = 13 + 7 \\cdot 3 = 34$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m18-arith-sum",
+      "seed": 1000,
+      "stem": "В арифметичній прогресії $a_1 = 9$, $d = 4$. Знайдіть суму перших 16 її членів.",
+      "value": 624,
+      "steps": [
+        "$a_{16} = 9 + 15 \\cdot 4 = 69$.",
+        "$S_{16} = \\dfrac{9 + 69}{2} \\cdot 16 = 624$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m18-arith-sum",
+      "seed": 1031,
+      "stem": "В арифметичній прогресії $a_1 = 11$, $d = 4$. Знайдіть суму перших 13 її членів.",
+      "value": 455,
+      "steps": [
+        "$a_{13} = 11 + 12 \\cdot 4 = 59$.",
+        "$S_{13} = \\dfrac{11 + 59}{2} \\cdot 13 = 455$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m18-arith-sum",
+      "seed": 1062,
+      "stem": "В арифметичній прогресії $a_1 = 9$, $d = 2$. Знайдіть суму перших 15 її членів.",
+      "value": 345,
+      "steps": [
+        "$a_{15} = 9 + 14 \\cdot 2 = 37$.",
+        "$S_{15} = \\dfrac{9 + 37}{2} \\cdot 15 = 345$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m18-arith-sum",
+      "seed": 1093,
+      "stem": "В арифметичній прогресії $a_1 = -3$, $d = 4$. Знайдіть суму перших 7 її членів.",
+      "value": 63,
+      "steps": [
+        "$a_{7} = -3 + 6 \\cdot 4 = 21$.",
+        "$S_{7} = \\dfrac{-3 + 21}{2} \\cdot 7 = 63$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m18-arith-sum",
+      "seed": 1124,
+      "stem": "В арифметичній прогресії $a_1 = 11$, $d = 3$. Знайдіть суму перших 7 її членів.",
+      "value": 140,
+      "steps": [
+        "$a_{7} = 11 + 6 \\cdot 3 = 29$.",
+        "$S_{7} = \\dfrac{11 + 29}{2} \\cdot 7 = 140$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m18-geom-nth",
+      "seed": 1000,
+      "stem": "Геометрична прогресія задана умовами $b_1 = -1$, $q = -3$. Знайдіть $b_{6}$.",
+      "options": [
+        "−729",
+        "−243",
+        "−16",
+        "−81",
+        "243"
+      ],
+      "correctIndex": 4,
+      "steps": [
+        "$b_{6} = b_1 \\cdot q^{5} = -1 \\cdot (-3)^{5} = -1 \\cdot (-243) = 243$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m18-geom-nth",
+      "seed": 1031,
+      "stem": "Геометрична прогресія задана умовами $b_1 = -1$, $q = -3$. Знайдіть $b_{5}$.",
+      "options": [
+        "−13",
+        "12",
+        "81",
+        "27",
+        "−81"
+      ],
+      "correctIndex": 4,
+      "steps": [
+        "$b_{5} = b_1 \\cdot q^{4} = -1 \\cdot (-3)^{4} = -1 \\cdot 81 = -81$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m18-geom-nth",
+      "seed": 1062,
+      "stem": "Геометрична прогресія задана умовами $b_1 = 3$, $q = -3$. Знайдіть $b_{5}$.",
+      "options": [
+        "−729",
+        "−243",
+        "−81",
+        "243",
+        "−9"
+      ],
+      "correctIndex": 3,
+      "steps": [
+        "$b_{5} = b_1 \\cdot q^{4} = 3 \\cdot (-3)^{4} = 3 \\cdot 81 = 243$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m18-geom-nth",
+      "seed": 1093,
+      "stem": "Геометрична прогресія задана умовами $b_1 = -1$, $q = 2$. Знайдіть $b_{4}$.",
+      "options": [
+        "5",
+        "−16",
+        "−8",
+        "16",
+        "−6"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "$b_{4} = b_1 \\cdot q^{3} = -1 \\cdot 2^{3} = -1 \\cdot 8 = -8$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m18-geom-nth",
+      "seed": 1124,
+      "stem": "Геометрична прогресія задана умовами $b_1 = 5$, $q = -3$. Знайдіть $b_{4}$.",
+      "options": [
+        "−4",
+        "−135",
+        "45",
+        "−45",
+        "135"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "$b_{4} = b_1 \\cdot q^{3} = 5 \\cdot (-3)^{3} = 5 \\cdot (-27) = -135$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m18-arith-d",
+      "seed": 1000,
+      "stem": "В арифметичній прогресії $a_{5} = 27$, $a_{12} = 62$. Знайдіть різницю прогресії.",
+      "options": [
+        "2,9",
+        "6",
+        "5",
+        "4,4",
+        "7"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "$a_{12} - a_{5} = (12 - 5)d$.",
+        "$62 - 27 = 7d$, тобто $35 = 7d$.",
+        "$d = 5$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m18-arith-d",
+      "seed": 1031,
+      "stem": "В арифметичній прогресії $a_{4} = 28$, $a_{11} = 77$. Знайдіть різницю прогресії.",
+      "options": [
+        "6,1",
+        "8",
+        "49",
+        "4,5",
+        "7"
+      ],
+      "correctIndex": 4,
+      "steps": [
+        "$a_{11} - a_{4} = (11 - 4)d$.",
+        "$77 - 28 = 7d$, тобто $49 = 7d$.",
+        "$d = 7$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m18-arith-d",
+      "seed": 1062,
+      "stem": "В арифметичній прогресії $a_{5} = 24$, $a_{12} = 66$. Знайдіть різницю прогресії.",
+      "options": [
+        "−6",
+        "7",
+        "42",
+        "5,3",
+        "6"
+      ],
+      "correctIndex": 4,
+      "steps": [
+        "$a_{12} - a_{5} = (12 - 5)d$.",
+        "$66 - 24 = 7d$, тобто $42 = 7d$.",
+        "$d = 6$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m18-arith-d",
+      "seed": 1093,
+      "stem": "В арифметичній прогресії $a_{2} = 2$, $a_{5} = -10$. Знайдіть різницю прогресії.",
+      "options": [
+        "−3",
+        "4",
+        "−4",
+        "−2,4",
+        "6"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "$a_{5} - a_{2} = (5 - 2)d$.",
+        "$-10 - 2 = 3d$, тобто $-12 = 3d$.",
+        "$d = -4$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m18-arith-d",
+      "seed": 1124,
+      "stem": "В арифметичній прогресії $a_{2} = 9$, $a_{4} = 23$. Знайдіть різницю прогресії.",
+      "options": [
+        "2",
+        "−7",
+        "8",
+        "7",
+        "14"
+      ],
+      "correctIndex": 3,
+      "steps": [
+        "$a_{4} - a_{2} = (4 - 2)d$.",
+        "$23 - 9 = 2d$, тобто $14 = 2d$.",
+        "$d = 7$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m18-geom-infinite",
+      "seed": 1000,
+      "stem": "Знайдіть суму нескінченно спадної геометричної прогресії $9;\\ \\dfrac{27}{4};\\ \\ldots$.",
+      "options": [
+        "$\\dfrac{36}{7}$",
+        "$\\dfrac{9}{4}$",
+        "$18$",
+        "$27$",
+        "$36$"
+      ],
+      "correctIndex": 4,
+      "steps": [
+        "$b_1 = 9$, $q = \\dfrac{27}{4} : 9 = \\dfrac{3}{4}$.",
+        "$S = \\dfrac{9}{1 - \\dfrac{3}{4}} = \\dfrac{9}{\\dfrac{1}{4}} = 36$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m18-geom-infinite",
+      "seed": 1031,
+      "stem": "Знайдіть суму нескінченно спадної геометричної прогресії $9;\\ -\\dfrac{9}{4};\\ \\ldots$.",
+      "options": [
+        "$\\dfrac{45}{4}$",
+        "$12$",
+        "$8$",
+        "$\\dfrac{36}{5}$",
+        "$-\\dfrac{9}{5}$"
+      ],
+      "correctIndex": 3,
+      "steps": [
+        "$b_1 = 9$, $q = -\\dfrac{9}{4} : 9 = -\\dfrac{1}{4}$.",
+        "$S = \\dfrac{9}{1 - \\left(-\\dfrac{1}{4}\\right)} = \\dfrac{9}{\\dfrac{5}{4}} = \\dfrac{36}{5}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m18-geom-infinite",
+      "seed": 1062,
+      "stem": "Знайдіть суму нескінченно спадної геометричної прогресії $6;\\ \\dfrac{9}{2};\\ \\ldots$.",
+      "options": [
+        "$18$",
+        "$\\dfrac{24}{7}$",
+        "$24$",
+        "$\\dfrac{3}{2}$",
+        "$28$"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "$b_1 = 6$, $q = \\dfrac{9}{2} : 6 = \\dfrac{3}{4}$.",
+        "$S = \\dfrac{6}{1 - \\dfrac{3}{4}} = \\dfrac{6}{\\dfrac{1}{4}} = 24$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m18-geom-infinite",
+      "seed": 1093,
+      "stem": "Знайдіть суму нескінченно спадної геометричної прогресії $9;\\ 3;\\ \\ldots$.",
+      "options": [
+        "$15$",
+        "$\\dfrac{27}{2}$",
+        "$27$",
+        "$18$",
+        "$6$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "$b_1 = 9$, $q = 3 : 9 = \\dfrac{1}{3}$.",
+        "$S = \\dfrac{9}{1 - \\dfrac{1}{3}} = \\dfrac{9}{\\dfrac{2}{3}} = \\dfrac{27}{2}$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m18-geom-infinite",
+      "seed": 1124,
+      "stem": "Знайдіть суму нескінченно спадної геометричної прогресії $8;\\ -2;\\ \\ldots$.",
+      "options": [
+        "$16$",
+        "$\\dfrac{32}{5}$",
+        "$-\\dfrac{8}{5}$",
+        "$32$",
+        "$10$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "$b_1 = 8$, $q = -2 : 8 = -\\dfrac{1}{4}$.",
+        "$S = \\dfrac{8}{1 - \\left(-\\dfrac{1}{4}\\right)} = \\dfrac{8}{\\dfrac{5}{4}} = \\dfrac{32}{5}$."
+      ],
+      "points": 1
+    }
+  ]
+}
