@@ -13,6 +13,8 @@ export type Draft =
       /** Хибні варіанти, бажано — результати типових помилок. Рушій добере до 4 різних. */
       distractors: Rich[];
       steps: Rich[];
+      /** Швидший шлях саме для цих чисел (лайфхак), якщо він є. */
+      shortcut?: Rich[];
     }
   | {
       kind: 'short_answer';
@@ -21,6 +23,7 @@ export type Draft =
       value: number;
       unit?: string;
       steps: Rich[];
+      shortcut?: Rich[];
     };
 
 export type Prototype = {
@@ -45,6 +48,7 @@ export type Task =
       options: Rich[];
       correctIndex: number;
       steps: Rich[];
+      shortcut?: Rich[];
       points: 1;
     }
   | {
@@ -55,6 +59,7 @@ export type Task =
       value: number;
       unit?: string;
       steps: Rich[];
+      shortcut?: Rich[];
       points: 2;
     };
 
@@ -68,4 +73,17 @@ export type Topic = {
   /** Ключові формули теми. */
   formulas: { name: string; tex: string }[];
   prototypes: Prototype[];
+  /** Лайфхаки теми: як порахувати швидше і з меншим ризиком помилки. */
+  tricks?: Trick[];
+};
+
+/** Прийом швидкого рахунку або міркування. */
+export type Trick = {
+  title: string;
+  /** Суть прийому. */
+  text: Rich;
+  /** Приклад з точними числами. */
+  example: Rich;
+  /** Коли прийом не зручний або де легко помилитися. */
+  caution?: Rich;
 };

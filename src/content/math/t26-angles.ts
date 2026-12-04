@@ -91,6 +91,9 @@ const clock: Prototype = {
       steps: half
         ? [`Хвилинна стрілка — на 6 (кут $180^\\circ$ від 12). Годинна — посередині між ${h} і ${h + 1}: $${h} \\cdot 30^\\circ + 15^\\circ = ${hourAngle}^\\circ$.`, `Різниця: $|${hourAngle}^\\circ - 180^\\circ| = ${Math.abs(hourAngle - 180)}^\\circ$${Math.abs(hourAngle - 180) > 180 ? `, менший кут ${v}°` : ''}.`]
         : [`Між стрілками ${Math.min(h, 12 - h)} поділок по $30^\\circ$.`, `$${Math.min(h, 12 - h)} \\cdot 30^\\circ = ${v}^\\circ$.`],
+      shortcut: half
+        ? [`Готова формула для часу $h$ год $m$ хв: кут $= |30h - 5{,}5m|$.`, `$|30 \\cdot ${h} - 5{,}5 \\cdot 30| = |${30 * h} - 165| = ${Math.abs(30 * h - 165)}^\\circ$${Math.abs(30 * h - 165) > 180 ? `; це більше за $180^\\circ$, тож менший кут $360^\\circ - ${Math.abs(30 * h - 165)}^\\circ = ${v}^\\circ$` : ''}.`]
+        : undefined,
     };
   },
 };

@@ -1,6 +1,6 @@
 import { tnum } from '../../engine/format';
 import type { Prototype, Topic } from '../../engine/types';
-import { M, pt } from './tex';
+import { M, pt, tripleHint } from './tex';
 
 const par = (x: number) => (x < 0 ? `(${x})` : `${x}`);
 const TRIPLES = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 6, 10], [4, 3, 5], [12, 5, 13], [9, 12, 15], [8, 15, 17]] as const;
@@ -25,6 +25,7 @@ const distance: Prototype = {
       stem: `Знайдіть відстань між точками ${M(`A${pt(x1, y1)}`)} і ${M(`B${pt(x2, y2)}`)}.`,
       value: d,
       steps: [`$AB = \\sqrt{(${x2} - ${par(x1)})^2 + (${y2} - ${par(y1)})^2} = \\sqrt{${dx * dx} + ${dy * dy}} = \\sqrt{${d * d}} = ${d}$.`],
+      shortcut: tripleHint(dx, dy, d) ? [`Різниці координат $${dx}$ і $${dy}$ — катети з піфагорової трійки $${tripleHint(dx, dy, d)}$, тож відстань $${d}$ без квадратів.`] : undefined,
     };
   },
 };

@@ -5,6 +5,7 @@ import { randomSeed } from '../engine/rng';
 import type { Prototype, Task, Topic } from '../engine/types';
 import { coverage, isMastered, loadProgress, nextPrototype, record, saveProgress } from './progress';
 import { Formula, Rich } from './Rich';
+import { Shortcut, TrickList } from './Tricks';
 
 type Phase =
   | { name: 'ask' }
@@ -148,6 +149,7 @@ export function Practice({ topic }: { topic: Topic }) {
             {showSteps ? 'Сховати розв\'язок' : 'Показати розв\'язок'}
           </button>
           {showSteps && <Steps steps={task.steps} />}
+          {task.shortcut && <Shortcut steps={task.shortcut} title="А ще можна так, швидше" />}
           <button className="btn primary big" onClick={goNext}>Далі</button>
         </section>
       )}
@@ -165,11 +167,13 @@ export function Practice({ topic }: { topic: Topic }) {
 
           <h3>Розв'язок цієї задачі</h3>
           <Steps steps={task.steps} />
+          {task.shortcut && <Shortcut steps={task.shortcut} />}
 
           <h3>Схожа задача з розв'язком</h3>
           <div className="example">
             <p><Rich text={similar.stem} /></p>
             <Steps steps={similar.steps} />
+            {similar.shortcut && <Shortcut steps={similar.shortcut} />}
             <p>
               Відповідь:{' '}
               <b>
@@ -180,6 +184,13 @@ export function Practice({ topic }: { topic: Topic }) {
 
           <button className="btn primary big" onClick={trySimilar}>Спробувати таку саму задачу ще раз</button>
         </section>
+      )}
+
+      {topic.tricks && topic.tricks.length > 0 && (
+        <details className="formulas-mini">
+          <summary>Лайфхаки теми</summary>
+          <TrickList tricks={topic.tricks} />
+        </details>
       )}
 
       <details className="formulas-mini">

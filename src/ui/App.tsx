@@ -5,6 +5,7 @@ import { Exam } from './Exam';
 import { Practice } from './Practice';
 import { coverage, isMastered, loadProgress } from './progress';
 import { Formula, Rich } from './Rich';
+import { TrickList } from './Tricks';
 
 type View = { name: 'home' } | { name: 'exam' } | { name: 'topic'; id: string } | { name: 'practice'; id: string };
 
@@ -107,6 +108,12 @@ function TopicPage({ topic }: { topic: Topic }) {
           ))}
         </dl>
       </section>
+      {topic.tricks && topic.tricks.length > 0 && (
+        <section className="card">
+          <h2>Лайфхаки: як рахувати швидше</h2>
+          <TrickList tricks={topic.tricks} />
+        </section>
+      )}
       <a className="btn primary big" href={`#/practice/${topic.id}`}>Тренуватися</a>
     </>
   );

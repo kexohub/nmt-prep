@@ -1,6 +1,6 @@
 import { num } from '../../engine/format';
 import type { Prototype, Topic } from '../../engine/types';
-import { M } from './tex';
+import { M, tripleHint } from './tex';
 
 const deg = (x: number) => M(`${x}^\\circ`);
 
@@ -93,6 +93,7 @@ const rhombus: Prototype = {
       correct: `${s} см`,
       distractors: [`${2 * s} см`, `${(d1 + d2) / 2} см`, `${x + y} см`, `${Math.abs(d1 - d2) || s + 1} см`, `${s + 1} см`],
       steps: [`Половини діагоналей: $${x}$ см і $${y}$ см — це катети прямокутного трикутника, а сторона ромба — гіпотенуза.`, `$a = \\sqrt{${x}^2 + ${y}^2} = \\sqrt{${s * s}} = ${s}$ см.`],
+      shortcut: tripleHint(x, y, s) ? [`Половини діагоналей $${x}$ і $${y}$ — катети з піфагорової трійки $${tripleHint(x, y, s)}$, тож сторона $${s}$ см одразу.`] : undefined,
     };
   },
 };

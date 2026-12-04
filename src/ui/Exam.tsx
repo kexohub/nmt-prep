@@ -5,6 +5,7 @@ import { buildExam, EXAM_MAX, EXAM_MINUTES, maxPoints, PASS_POINTS, scoreQuestio
 import { num, parseAnswer } from '../engine/format';
 import { randomSeed } from '../engine/rng';
 import { loadProgress, record, saveProgress } from './progress';
+import { Shortcut } from './Tricks';
 import { Rich } from './Rich';
 
 /** Стан тесту зберігається на пристрої, щоб випадкове перезавантаження нічого не зламало. */
@@ -340,7 +341,10 @@ function Results({ exam, state, onRestart }: { exam: ExamQuestion[]; state: Exam
                       </div>
                     ))
                   ) : (
-                    <ol className="steps">{t.steps.map((s, j) => <li key={j}><Rich text={s} /></li>)}</ol>
+                    <>
+                      <ol className="steps">{t.steps.map((s, j) => <li key={j}><Rich text={s} /></li>)}</ol>
+                      {t.shortcut && <Shortcut steps={t.shortcut} />}
+                    </>
                   )}
                   <p className="rule"><Rich text={q.proto.rule} /></p>
                   {!full && <a className="btn ghost" href={`#/practice/${q.topicId}`}>Потренувати цю тему</a>}

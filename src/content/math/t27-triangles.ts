@@ -1,6 +1,6 @@
 import { num, tnum } from '../../engine/format';
 import type { Prototype, Topic } from '../../engine/types';
-import { frac, M } from './tex';
+import { frac, M, tripleHint } from './tex';
 
 /** Пифагорові трійки (катет, катет, гіпотенуза). */
 const TRIPLES = [
@@ -33,6 +33,7 @@ const pythagoras: Prototype = {
         value: c,
         unit: 'см',
         steps: [`$c^2 = ${a}^2 + ${b}^2 = ${a * a} + ${b * b} = ${c * c}$.`, `$c = \\sqrt{${c * c}} = ${c}$ см.`],
+        shortcut: tripleHint(a, b, c) ? [`Катети ${a} і ${b} — це піфагорова трійка $${tripleHint(a, b, c)}$, тож гіпотенуза $${c}$ см без жодних квадратів.`] : undefined,
       };
     }
     return {
@@ -41,6 +42,10 @@ const pythagoras: Prototype = {
       value: b,
       unit: 'см',
       steps: [`$b^2 = c^2 - a^2 = ${c}^2 - ${a}^2 = ${c * c} - ${a * a} = ${b * b}$.`, `$b = \\sqrt{${b * b}} = ${b}$ см.`],
+      shortcut: [
+        ...(tripleHint(a, b, c) ? [`Гіпотенуза ${c} і катет ${a} — з піфагорової трійки $${tripleHint(a, b, c)}$, тож другий катет $${b}$ см.`] : []),
+        `${tripleHint(a, b, c) ? 'Або' : 'Через'} різницю квадратів, без великих чисел: $\\sqrt{${c}^2 - ${a}^2} = \\sqrt{(${c} - ${a})(${c} + ${a})} = \\sqrt{${c - a} \\cdot ${c + a}} = \\sqrt{${b * b}} = ${b}$ см.`,
+      ],
     };
   },
 };

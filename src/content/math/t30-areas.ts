@@ -106,6 +106,11 @@ const sideAngleArea: Prototype = {
         `$\\sin ${ang}^\\circ = \\dfrac{1}{2}$.`,
         para ? `$S = ab\\sin\\gamma = ${a} \\cdot ${b} \\cdot \\dfrac{1}{2} = ${tnum(S)}$ см².` : `$S = \\dfrac{1}{2} ab\\sin\\gamma = \\dfrac{1}{2} \\cdot ${a} \\cdot ${b} \\cdot \\dfrac{1}{2} = ${tnum(S)}$ см².`,
       ],
+      shortcut: [
+        para
+          ? `Кут $30^\\circ$ або $150^\\circ$: площа паралелограма — це половина добутку сторін: $\\dfrac{${a} \\cdot ${b}}{2} = ${tnum(S)}$ см².`
+          : `Кут $30^\\circ$ або $150^\\circ$: площа трикутника — це чверть добутку сторін: $\\dfrac{${a} \\cdot ${b}}{4} = ${tnum(S)}$ см².`,
+      ],
     };
   },
 };
