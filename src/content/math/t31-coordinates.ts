@@ -1,5 +1,6 @@
 import { tnum } from '../../engine/format';
 import type { Prototype, Topic } from '../../engine/types';
+import { plotFig } from './figs-space';
 import { M, pt, tripleHint } from './tex';
 
 const par = (x: number) => (x < 0 ? `(${x})` : `${x}`);
@@ -23,6 +24,7 @@ const distance: Prototype = {
     return {
       kind: 'short_answer',
       stem: `Знайдіть відстань між точками ${M(`A${pt(x1, y1)}`)} і ${M(`B${pt(x2, y2)}`)}.`,
+      figure: plotFig([{ at: [x1, y1], name: 'A' }, { at: [x2, y2], name: 'B' }]),
       value: d,
       steps: [`$AB = \\sqrt{(${x2} - ${par(x1)})^2 + (${y2} - ${par(y1)})^2} = \\sqrt{${dx * dx} + ${dy * dy}} = \\sqrt{${d * d}} = ${d}$.`],
       shortcut: tripleHint(dx, dy, d) ? [`Різниці координат $${dx}$ і $${dy}$ — катети з піфагорової трійки $${tripleHint(dx, dy, d)}$, тож відстань $${d}$ без квадратів.`] : undefined,
@@ -56,6 +58,7 @@ const midpoint: Prototype = {
     return {
       kind: 'single_choice',
       stem: `Знайдіть координати середини відрізка ${M('AB')}, якщо ${M(`A${pt(x1, y1)}`)}, ${M(`B${pt(x2, y2)}`)}.`,
+      figure: plotFig([{ at: [x1, y1], name: 'A' }, { at: [x2, y2], name: 'B' }]),
       correct: M(pt(mx, my)),
       distractors: [M(pt(x1 + x2, y1 + y2)), M(pt(hx, -hy)), M(pt(my, mx)), M(pt(-mx, -my)), M(pt(mx, -my)), M(pt(x2 - x1, y2 - y1))],
       steps: [`$x = \\dfrac{${x1} + ${par(x2)}}{2} = ${mx}$, $y = \\dfrac{${y1} + ${par(y2)}}{2} = ${my}$.`],

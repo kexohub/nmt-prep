@@ -1,5 +1,6 @@
 import { num } from '../../engine/format';
 import type { Prototype, Topic } from '../../engine/types';
+import { boxFig, prismFig, pyramidFig } from './figs-space';
 import { M, quadHint } from './tex';
 
 /** Цілі (a, b, c, d) з a² + b² + c² = d². */
@@ -19,6 +20,7 @@ const cube: Prototype = {
       return {
         kind: 'short_answer',
         stem: `Площа поверхні куба дорівнює ${6 * a * a} см². Знайдіть його об'єм.`,
+        figure: boxFig(1, 1, 1, {}),
         value: a ** 3,
         unit: 'см³',
         steps: [`Площа однієї грані: $${6 * a * a} : 6 = ${a * a}$ см², ребро $a = ${a}$ см.`, `$V = ${a}^3 = ${a ** 3}$ см³.`],
@@ -28,6 +30,7 @@ const cube: Prototype = {
       return {
         kind: 'short_answer',
         stem: `Об'єм куба дорівнює ${a ** 3} см³. Знайдіть площу його поверхні.`,
+        figure: boxFig(1, 1, 1, {}),
         value: 6 * a * a,
         unit: 'см²',
         steps: [`Ребро: $a = \\sqrt[3]{${a ** 3}} = ${a}$ см.`, `$S = 6a^2 = 6 \\cdot ${a * a} = ${6 * a * a}$ см².`],
@@ -36,6 +39,7 @@ const cube: Prototype = {
     return {
       kind: 'single_choice',
       stem: `Ребро куба дорівнює ${a} см. Знайдіть діагональ куба.`,
+      figure: boxFig(1, 1, 1, { a: `${a}`, diag: '?' }),
       correct: M(`${a}\\sqrt{3}`) + ' см',
       distractors: [M(`${a}\\sqrt{2}`) + ' см', `${3 * a} см`, `${a * a} см`, M(`${2 * a}\\sqrt{3}`) + ' см', M(`\\sqrt{${2 * a}}`) + ' см'],
       steps: [`$d = \\sqrt{a^2 + a^2 + a^2} = a\\sqrt{3} = ${a}\\sqrt{3}$ см.`],
@@ -56,6 +60,7 @@ const boxDiagonal: Prototype = {
     return {
       kind: 'short_answer',
       stem: `Виміри прямокутного паралелепіпеда дорівнюють ${x} см, ${y} см і ${z} см. Знайдіть його діагональ.`,
+      figure: boxFig(x, y, z, { a: `${x}`, b: `${y}`, c: `${z}`, diag: '?' }),
       value: d * k,
       unit: 'см',
       steps: [`$d = \\sqrt{${x}^2 + ${y}^2 + ${z}^2} = \\sqrt{${x * x + y * y + z * z}} = ${d * k}$ см.`],
@@ -79,6 +84,7 @@ const prismVolume: Prototype = {
     return {
       kind: 'short_answer',
       stem: `Основа прямої призми — прямокутний трикутник з катетами ${a} см і ${b} см. Висота призми ${h} см. Знайдіть об'єм призми.`,
+      figure: prismFig(`${a}`, `${b}`, `${h}`),
       value: S * h,
       unit: 'см³',
       steps: [`$S_{\\text{осн}} = \\dfrac{${a} \\cdot ${b}}{2} = ${num(S).replace(',', '{,}')}$ см².`, `$V = ${num(S).replace(',', '{,}')} \\cdot ${h} = ${num(S * h).replace(',', '{,}')}$ см³.`],
@@ -100,6 +106,7 @@ const pyramidVolume: Prototype = {
     return {
       kind: 'single_choice',
       stem: `Основа піраміди — квадрат зі стороною ${a} см, висота піраміди ${h} см. Знайдіть об'єм піраміди.`,
+      figure: pyramidFig(`${a}`, `${h}`),
       correct: `${num(V)} см³`,
       distractors: [`${num(a * a * h)} см³`, `${num((a * a * h) / 2)} см³`, `${num((a * h) / 3)} см³`, `${num((4 * a * h) / 3)} см³`, `${num(V + a)} см³`],
       steps: [`$S_{\\text{осн}} = ${a}^2 = ${a * a}$ см².`, `$V = \\dfrac{1}{3} \\cdot ${a * a} \\cdot ${h} = ${V}$ см³.`],

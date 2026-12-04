@@ -1,5 +1,6 @@
 import { num, tnum } from '../../engine/format';
 import type { Prototype, Topic } from '../../engine/types';
+import { angleSumFig, isoscelesFig, midlineFig, rightTrigFig, rightTriangleFig, similarFig } from './figs-plane';
 import { frac, M, tripleHint } from './tex';
 
 /** Пифагорові трійки (катет, катет, гіпотенуза). */
@@ -30,6 +31,7 @@ const pythagoras: Prototype = {
       return {
         kind: 'short_answer',
         stem: `Катети прямокутного трикутника дорівнюють ${a} см і ${b} см. Знайдіть гіпотенузу.`,
+        figure: rightTriangleFig(a, b, `${a}`, `${b}`, '?'),
         value: c,
         unit: 'см',
         steps: [`$c^2 = ${a}^2 + ${b}^2 = ${a * a} + ${b * b} = ${c * c}$.`, `$c = \\sqrt{${c * c}} = ${c}$ см.`],
@@ -39,6 +41,7 @@ const pythagoras: Prototype = {
     return {
       kind: 'short_answer',
       stem: `Гіпотенуза прямокутного трикутника дорівнює ${c} см, а один із катетів — ${a} см. Знайдіть другий катет.`,
+      figure: rightTriangleFig(a, b, `${a}`, '?', `${c}`),
       value: b,
       unit: 'см',
       steps: [`$b^2 = c^2 - a^2 = ${c}^2 - ${a}^2 = ${c * c} - ${a * a} = ${b * b}$.`, `$b = \\sqrt{${b * b}} = ${b}$ см.`],
@@ -65,6 +68,7 @@ const angleSum: Prototype = {
       return {
         kind: 'single_choice',
         stem: `Два кути трикутника дорівнюють ${M(`${a}^\\circ`)} і ${M(`${b}^\\circ`)}. Знайдіть третій кут.`,
+        figure: angleSumFig(a, b, `${a}°`, `${b}°`, '?'),
         correct: M(`${c}^\\circ`),
         distractors: [M(`${360 - a - b}^\\circ`), M(`${a + b}^\\circ`), M(`${Math.abs(a - b)}^\\circ`), M(`${90 - Math.min(a, b) > 0 ? 90 - Math.min(a, b) : 45}^\\circ`), M(`${c + 10}^\\circ`), M(`${180 - a}^\\circ`)],
         steps: [`$180^\\circ - ${a}^\\circ - ${b}^\\circ = ${c}^\\circ$.`],
@@ -88,6 +92,7 @@ const isosceles: Prototype = {
       return {
         kind: 'single_choice',
         stem: `Кут при вершині рівнобедреного трикутника дорівнює ${M(`${beta}^\\circ`)}. Знайдіть кут при основі.`,
+        figure: isoscelesFig(alpha, '?', `${beta}°`),
         correct: M(`${alpha}^\\circ`),
         distractors: [M(`${180 - beta}^\\circ`), M(`${beta}^\\circ`), M(`${beta / 2}^\\circ`), M(`${180 - 2 * beta > 0 ? 180 - 2 * beta : 90 - beta / 2 + 10}^\\circ`), M(`${alpha + 10}^\\circ`), M(`${90 - beta / 2 + 5}^\\circ`)],
         steps: [`Кути при основі рівні, тому кожен $= \\dfrac{180^\\circ - ${beta}^\\circ}{2} = ${alpha}^\\circ$.`],
@@ -98,6 +103,7 @@ const isosceles: Prototype = {
     return {
       kind: 'single_choice',
       stem: `Кут при основі рівнобедреного трикутника дорівнює ${M(`${alpha}^\\circ`)}. Знайдіть кут при вершині.`,
+      figure: isoscelesFig(alpha, `${alpha}°`, '?'),
       correct: M(`${beta}^\\circ`),
       distractors: [M(`${180 - alpha}^\\circ`), M(`${alpha}^\\circ`), M(`${(180 - alpha) / 2}^\\circ`), M(`${2 * alpha}^\\circ`), M(`${90 - alpha + 1}^\\circ`), M(`${beta + 10}^\\circ`)],
       steps: [`Два кути при основі по $${alpha}^\\circ$.`, `Кут при вершині: $180^\\circ - 2 \\cdot ${alpha}^\\circ = ${beta}^\\circ$.`],
@@ -118,6 +124,7 @@ const midline: Prototype = {
       ? {
           kind: 'short_answer',
           stem: `Середня лінія трикутника, паралельна стороні ${M('AC')}, дорівнює ${m} см. Знайдіть ${M('AC')}.`,
+          figure: midlineFig('?', `${m}`),
           value: 2 * m,
           unit: 'см',
           steps: [`Середня лінія вдвічі менша за сторону, тому $AC = 2 \\cdot ${m} = ${2 * m}$ см.`],
@@ -125,6 +132,7 @@ const midline: Prototype = {
       : {
           kind: 'short_answer',
           stem: `Сторона ${M('AC')} трикутника ${M('ABC')} дорівнює ${2 * m} см. Знайдіть середню лінію, паралельну ${M('AC')}.`,
+          figure: midlineFig(`${2 * m}`, '?'),
           value: m,
           unit: 'см',
           steps: [`Середня лінія дорівнює половині сторони: $${2 * m} : 2 = ${m}$ см.`],
@@ -149,6 +157,7 @@ const similar: Prototype = {
     return {
       kind: 'short_answer',
       stem: `Трикутник ${M('ABC')} подібний до трикутника ${M('A_1B_1C_1')}, ${M(`AB = ${ab}`)} см, ${M(`BC = ${bc}`)} см, ${M(`A_1B_1 = ${tnum(a1b1)}`)} см. Знайдіть ${M('B_1C_1')}.`,
+      figure: similarFig(ab, bc, p / q, [`${ab}`, `${bc}`, tnum(a1b1).replace('{,}', ','), '?']),
       value: b1c1,
       unit: 'см',
       steps: [
@@ -173,6 +182,7 @@ const rightTrig: Prototype = {
       return {
         kind: 'single_choice',
         stem: `У прямокутному трикутнику гіпотенуза дорівнює ${c} см, а один із гострих кутів — ${M('30^\\circ')}. Знайдіть катет, що лежить проти цього кута.`,
+        figure: rightTrigFig(`${c}`, 30),
         correct: `${num(c / 2)} см`,
         distractors: [`${num(c * 2)} см`, M(`${tnum(c / 2)}\\sqrt{3}`) + ' см', M(`${tnum(c / 2)}\\sqrt{2}`) + ' см', `${num(c / 3)} см`, `${num(c - 1)} см`, `${num(c / 2 + 1)} см`],
         steps: [`$a = c \\sin 30^\\circ = ${c} \\cdot \\dfrac{1}{2} = ${tnum(c / 2)}$ см.`],
@@ -181,6 +191,7 @@ const rightTrig: Prototype = {
     return {
       kind: 'single_choice',
       stem: `У прямокутному трикутнику гіпотенуза дорівнює ${c} см, а один із гострих кутів — ${M('60^\\circ')}. Знайдіть катет, що лежить проти цього кута.`,
+      figure: rightTrigFig(`${c}`, 60),
       correct: M(`${tnum(c / 2)}\\sqrt{3}`) + ' см',
       distractors: [`${num(c / 2)} см`, M(`${tnum(c / 2)}\\sqrt{2}`) + ' см', M(`${c}\\sqrt{3}`) + ' см', `${num(c * 2)} см`, M(`\\dfrac{${c}}{\\sqrt{3}}`) + ' см'],
       steps: [`$a = c \\sin 60^\\circ = ${c} \\cdot \\dfrac{\\sqrt{3}}{2} = ${tnum(c / 2)}\\sqrt{3}$ см.`],

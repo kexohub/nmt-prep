@@ -10,7 +10,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "drafts": "tsx scripts/generate-drafts.ts"
+    "drafts": "tsx scripts/generate-drafts.ts",
+    "figures": "tsx scripts/figure-gallery.ts"
   },
   "dependencies": {
     "katex": "^0.16.22",

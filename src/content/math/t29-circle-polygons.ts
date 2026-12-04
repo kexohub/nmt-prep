@@ -1,5 +1,6 @@
 import { num, tnum } from '../../engine/format';
 import type { Prototype, Topic } from '../../engine/types';
+import { inscribedFig, rightInCircleFig, sectorFig, squareCircleFig } from './figs-plane';
 import { frac, gcd, M } from './tex';
 
 const angleSum: Prototype = {
@@ -65,6 +66,7 @@ const inscribed: Prototype = {
       return {
         kind: 'single_choice',
         stem: `Центральний кут ${M('AOB')} дорівнює ${M(`${c}^\\circ`)}. Знайдіть вписаний кут ${M('ACB')}, що спирається на ту саму дугу ${M('AB')}.`,
+        figure: inscribedFig(c, `${c}°`, '?'),
         correct: M(`${c / 2}^\\circ`),
         distractors: [M(`${c}^\\circ`), M(`${2 * c}^\\circ`), M(`${180 - c}^\\circ`), M(`${90 - c / 2 > 0 ? 90 - c / 2 : 45}^\\circ`), M(`${180 - c / 2}^\\circ`)],
         steps: [`Вписаний кут — половина центрального: $${c}^\\circ : 2 = ${c / 2}^\\circ$.`],
@@ -74,6 +76,7 @@ const inscribed: Prototype = {
     return {
       kind: 'single_choice',
       stem: `Вписаний кут ${M('ACB')} дорівнює ${M(`${ins}^\\circ`)}. Знайдіть центральний кут ${M('AOB')}, що спирається на ту саму дугу.`,
+      figure: inscribedFig(c, '?', `${ins}°`),
       correct: M(`${c}^\\circ`),
       distractors: [M(`${ins / 2}^\\circ`.replace('.5', '{,}5')), M(`${ins}^\\circ`), M(`${180 - ins}^\\circ`), M(`${180 - c > 0 ? 180 - c : 30}^\\circ`), M(`${c + 10}^\\circ`)],
       steps: [`Центральний кут удвічі більший за вписаний: $2 \\cdot ${ins}^\\circ = ${c}^\\circ$.`],
@@ -104,6 +107,7 @@ const sector: Prototype = {
       return {
         kind: 'single_choice',
         stem: `Знайдіть площу сектора круга радіуса ${R} см з центральним кутом ${M(`${a}^\\circ`)}.`,
+        figure: sectorFig(a, `R = ${R}`),
         correct: M(ans) + ' см²',
         distractors: [M(kpi(R * a, 180)) + ' см²', M(kpi(R * R * a, 180)) + ' см²', M(kpi(R * R, 1)) + ' см²', M(kpi(R * a, 360)) + ' см²', M(kpi(R * R * a, 720)) + ' см²'],
         steps: [`Сектор становить $\\dfrac{${a}}{360} = ${frac(a, 360)}$ круга.`, `$S = \\pi \\cdot ${R}^2 \\cdot ${frac(a, 360)} = ${ans}$ см².`],
@@ -113,6 +117,7 @@ const sector: Prototype = {
     return {
       kind: 'single_choice',
       stem: `Знайдіть довжину дуги кола радіуса ${R} см, що відповідає центральному куту ${M(`${a}^\\circ`)}.`,
+      figure: sectorFig(a, `R = ${R}`),
       correct: M(ans) + ' см',
       distractors: [M(kpi(R * R * a, 360)) + ' см', M(kpi(R * a, 360)) + ' см', M(kpi(2 * R, 1)) + ' см', M(kpi(R * a, 90)) + ' см', M(kpi(R * a + 180, 180)) + ' см'],
       steps: [`Дуга становить $${frac(a, 360)}$ кола довжиною $2\\pi \\cdot ${R} = ${2 * R}\\pi$.`, `$l = ${2 * R}\\pi \\cdot ${frac(a, 360)} = ${ans}$ см.`],
@@ -133,6 +138,7 @@ const circumradius: Prototype = {
       return {
         kind: 'short_answer',
         stem: `Катети прямокутного трикутника дорівнюють ${a} см і ${b} см. Знайдіть радіус описаного навколо нього кола.`,
+        figure: rightInCircleFig(a, b),
         value: c / 2,
         unit: 'см',
         steps: [`Гіпотенуза: $\\sqrt{${a}^2 + ${b}^2} = ${c}$ см.`, `$R = \\dfrac{c}{2} = ${tnum(c / 2)}$ см.`],
@@ -142,6 +148,7 @@ const circumradius: Prototype = {
     return {
       kind: 'short_answer',
       stem: `Периметр квадрата дорівнює ${4 * s} см. Знайдіть радіус кола, вписаного в цей квадрат.`,
+      figure: squareCircleFig(),
       value: s / 2,
       unit: 'см',
       steps: [`Сторона: $${4 * s} : 4 = ${s}$ см.`, `Радіус вписаного кола — половина сторони: $${num(s / 2)}$ см.`],

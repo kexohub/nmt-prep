@@ -5,6 +5,7 @@ import { buildExam, EXAM_MAX, EXAM_MINUTES, maxPoints, PASS_POINTS, scoreQuestio
 import { num, parseAnswer } from '../engine/format';
 import { randomSeed } from '../engine/rng';
 import { loadProgress, record, saveProgress } from './progress';
+import { Figure } from './Figure';
 import { Shortcut } from './Tricks';
 import { Rich } from './Rich';
 
@@ -179,6 +180,7 @@ function Question({ q, answer, onAnswer, locked = false }: { q: ExamQuestion; an
     return (
       <>
         <p className="stem"><Rich text={t.stem} /></p>
+        {t.figure && <Figure fig={t.figure} />}
         <div className="options">
           {t.options.map((o, i) => {
             const cls = ['option'];
@@ -201,6 +203,7 @@ function Question({ q, answer, onAnswer, locked = false }: { q: ExamQuestion; an
     return (
       <>
         <p className="stem"><Rich text={t.stem} /></p>
+        {t.figure && <Figure fig={t.figure} />}
         <div className="short">
           <label htmlFor={`a${q.n}`}>Відповідь{t.unit ? ` (${t.unit})` : ''}:</label>
           <input id={`a${q.n}`} inputMode="decimal" autoComplete="off" value={value} disabled={locked} placeholder="напр. 12,5" onChange={(e) => onAnswer?.(e.target.value)} />
@@ -215,7 +218,7 @@ function Question({ q, answer, onAnswer, locked = false }: { q: ExamQuestion; an
       <p className="stem">Установіть відповідність між умовою (1–3) та відповіддю (А–Д).</p>
       <ol className="match-rows">
         {t.rows.map((r, i) => (
-          <li key={i}><Rich text={r.stem} /></li>
+          <li key={i}><Rich text={r.stem} />{r.figure && <Figure fig={r.figure} />}</li>
         ))}
       </ol>
       <div className="match-options">

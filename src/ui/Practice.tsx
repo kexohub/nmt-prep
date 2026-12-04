@@ -5,6 +5,7 @@ import { randomSeed } from '../engine/rng';
 import type { Prototype, Task, Topic } from '../engine/types';
 import { coverage, isMastered, loadProgress, nextPrototype, record, saveProgress } from './progress';
 import { Formula, Rich } from './Rich';
+import { Figure } from './Figure';
 import { Shortcut, TrickList } from './Tricks';
 
 type Phase =
@@ -98,6 +99,7 @@ export function Practice({ topic }: { topic: Topic }) {
       <section className="card task">
         <p className="kicker">{proto.title}</p>
         <p className="stem"><Rich text={task.stem} /></p>
+        {task.figure && <Figure fig={task.figure} />}
 
         {task.kind === 'single_choice' ? (
           <div className="options">
@@ -172,6 +174,7 @@ export function Practice({ topic }: { topic: Topic }) {
           <h3>Схожа задача з розв'язком</h3>
           <div className="example">
             <p><Rich text={similar.stem} /></p>
+            {similar.figure && <Figure fig={similar.figure} />}
             <Steps steps={similar.steps} />
             {similar.shortcut && <Shortcut steps={similar.shortcut} />}
             <p>

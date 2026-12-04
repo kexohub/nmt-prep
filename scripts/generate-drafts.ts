@@ -23,7 +23,7 @@ for (const topic of READY_TOPICS) {
   for (const p of topic.prototypes) {
     md.push(`## ${p.title} (${p.id})`, '', `Правило: ${p.rule}`, '');
     for (const t of tasks.filter((x) => x.prototypeId === p.id)) {
-      md.push(`**Seed ${t.seed}.** ${t.stem}`, '');
+      md.push(`**Seed ${t.seed}.** ${t.stem}${t.figure ? ' 🖼 (є малюнок — див. drafts/figures.html)' : ''}`, '');
       if (t.kind === 'single_choice') {
         md.push(t.options.map((o, i) => `${LETTERS[i]}) ${o}${i === t.correctIndex ? ' ✅' : ''}`).join(' · '), '');
       } else {
