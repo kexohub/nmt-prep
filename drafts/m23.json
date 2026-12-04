@@ -1,0 +1,281 @@
+{
+  "topic": "m23",
+  "generatedPerPrototype": 5,
+  "tasks": [
+    {
+      "kind": "single_choice",
+      "prototypeId": "m23-antiderivative",
+      "seed": 1000,
+      "stem": "Укажіть загальний вигляд первісних функції $f(x) = 20x^{4} + 2$.",
+      "options": [
+        "$80x^{3} + C$",
+        "$100x^{5} + 2x + C$",
+        "$4x^{4} + 2x + C$",
+        "$20x^{5} + 2x + C$",
+        "$4x^{5} + 2x + C$"
+      ],
+      "correctIndex": 4,
+      "steps": [
+        "Первісна $20x^{4}$: $20 \\cdot \\dfrac{x^{5}}{5} = 4x^{5}$.",
+        "Первісна $2$: $2x$.",
+        "Не забуваємо $+ C$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m23-antiderivative",
+      "seed": 1031,
+      "stem": "Укажіть загальний вигляд первісних функції $f(x) = 20x^{4}$.",
+      "options": [
+        "$80x^{3} + C$",
+        "$100x^{5} + C$",
+        "$4x^{5} + C$",
+        "$20x^{5} + C$",
+        "$4x^{4} + C$"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "Первісна $20x^{4}$: $20 \\cdot \\dfrac{x^{5}}{5} = 4x^{5}$.",
+        "Сталого доданка немає.",
+        "Не забуваємо $+ C$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m23-antiderivative",
+      "seed": 1062,
+      "stem": "Укажіть загальний вигляд первісних функції $f(x) = 10x^{4} + 2$.",
+      "options": [
+        "$10x^{5} + 2x + C$",
+        "$40x^{3} + C$",
+        "$2x^{5} + 2x + C$",
+        "$50x^{5} + 2x + C$",
+        "$2x^{4} + 2x + C$"
+      ],
+      "correctIndex": 2,
+      "steps": [
+        "Первісна $10x^{4}$: $10 \\cdot \\dfrac{x^{5}}{5} = 2x^{5}$.",
+        "Первісна $2$: $2x$.",
+        "Не забуваємо $+ C$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m23-antiderivative",
+      "seed": 1093,
+      "stem": "Укажіть загальний вигляд первісних функції $f(x) = 8x - 5$.",
+      "options": [
+        "$8x^{1} + C$",
+        "$4x^{2} - 5x + C$",
+        "$4x^{2} + C$",
+        "$4x^{1} - 5x + C$",
+        "$16x^{2} - 5x + C$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "Первісна $8x^{1}$: $8 \\cdot \\dfrac{x^{2}}{2} = 4x^{2}$.",
+        "Первісна $-5$: $-5x$.",
+        "Не забуваємо $+ C$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "single_choice",
+      "prototypeId": "m23-antiderivative",
+      "seed": 1124,
+      "stem": "Укажіть загальний вигляд первісних функції $f(x) = 15x^{4} - 5$.",
+      "options": [
+        "$3x^{4} - 5x + C$",
+        "$3x^{5} - 5x + C$",
+        "$15x^{5} - 5x + C$",
+        "$3x^{5} + C$",
+        "$75x^{5} - 5x + C$"
+      ],
+      "correctIndex": 1,
+      "steps": [
+        "Первісна $15x^{4}$: $15 \\cdot \\dfrac{x^{5}}{5} = 3x^{5}$.",
+        "Первісна $-5$: $-5x$.",
+        "Не забуваємо $+ C$."
+      ],
+      "points": 1
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m23-definite",
+      "seed": 1000,
+      "stem": "Обчисліть $\\displaystyle\\int_{1}^{5} (3x + 4)\\,dx$.",
+      "value": 52,
+      "steps": [
+        "Первісна: $F(x) = 1.5x^2 + 4x$.",
+        "$F(5) - F(1) = 57{,}5 - 5.5 = 52$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m23-definite",
+      "seed": 1031,
+      "stem": "Обчисліть $\\displaystyle\\int_{0}^{4} (3x + 4)\\,dx$.",
+      "value": 40,
+      "steps": [
+        "Первісна: $F(x) = 1.5x^2 + 4x$.",
+        "$F(4) - F(0) = 40 - 0 = 40$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m23-definite",
+      "seed": 1062,
+      "stem": "Обчисліть $\\displaystyle\\int_{1}^{5} (3x)\\,dx$.",
+      "value": 36,
+      "steps": [
+        "Первісна: $F(x) = 1.5x^2$.",
+        "$F(5) - F(1) = 37{,}5 - 1.5 = 36$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m23-definite",
+      "seed": 1093,
+      "stem": "Обчисліть $\\displaystyle\\int_{-2}^{0} (2x + 3)\\,dx$.",
+      "value": 2,
+      "steps": [
+        "Первісна: $F(x) = x^2 + 3x$.",
+        "$F(0) - F(-2) = 0 - (-2) = 2$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m23-definite",
+      "seed": 1124,
+      "stem": "Обчисліть $\\displaystyle\\int_{-2}^{-1} (3x + 1)\\,dx$.",
+      "value": -3.5,
+      "steps": [
+        "Первісна: $F(x) = 1.5x^2 + x$.",
+        "$F(-1) - F(-2) = 0{,}5 - 4 = -3{,}5$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m23-constant",
+      "seed": 1000,
+      "stem": "Для функції $f(x) = 2x + 4$ знайдіть первісну, графік якої проходить через точку $(2;\\ 4)$. У відповіді запишіть значення $C$ у формулі $F(x) = x^2 + bx + C$.",
+      "value": -8,
+      "steps": [
+        "$F(x) = x^2 + 4x + C$.",
+        "$F(2) = 12 + C = 4$, звідси $C = -8$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m23-constant",
+      "seed": 1031,
+      "stem": "Для функції $f(x) = 2x + 6$ знайдіть первісну, графік якої проходить через точку $(2;\\ 1)$. У відповіді запишіть значення $C$ у формулі $F(x) = x^2 + bx + C$.",
+      "value": -15,
+      "steps": [
+        "$F(x) = x^2 + 6x + C$.",
+        "$F(2) = 16 + C = 1$, звідси $C = -15$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m23-constant",
+      "seed": 1062,
+      "stem": "Для функції $f(x) = 2x + 4$ знайдіть первісну, графік якої проходить через точку $(0;\\ 3)$. У відповіді запишіть значення $C$ у формулі $F(x) = x^2 + bx + C$.",
+      "value": 3,
+      "steps": [
+        "$F(x) = x^2 + 4x + C$.",
+        "$F(0) = 0 + C = 3$, звідси $C = 3$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m23-constant",
+      "seed": 1093,
+      "stem": "Для функції $f(x) = 2x - 5$ знайдіть первісну, графік якої проходить через точку $(2;\\ -8)$. У відповіді запишіть значення $C$ у формулі $F(x) = x^2 + bx + C$.",
+      "value": -2,
+      "steps": [
+        "$F(x) = x^2 - 5x + C$.",
+        "$F(2) = -6 + C = -8$, звідси $C = -2$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m23-constant",
+      "seed": 1124,
+      "stem": "Для функції $f(x) = 2x + 5$ знайдіть первісну, графік якої проходить через точку $(1;\\ -8)$. У відповіді запишіть значення $C$ у формулі $F(x) = x^2 + bx + C$.",
+      "value": -14,
+      "steps": [
+        "$F(x) = x^2 + 5x + C$.",
+        "$F(1) = 6 + C = -8$, звідси $C = -14$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m23-area",
+      "seed": 1000,
+      "stem": "Обчисліть площу фігури, обмеженої лініями $y = 4x^2$, $y = 0$ і $x = 9$.",
+      "value": 972,
+      "steps": [
+        "$S = \\displaystyle\\int_0^{9} 4x^2\\,dx = 4\\dfrac{x^3}{3}\\Big|_0^{9} = 4 \\cdot \\dfrac{729}{3} = 972$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m23-area",
+      "seed": 1031,
+      "stem": "Обчисліть площу фігури, обмеженої лініями $y = 4x^2$, $y = 0$ і $x = 9$.",
+      "value": 972,
+      "steps": [
+        "$S = \\displaystyle\\int_0^{9} 4x^2\\,dx = 4\\dfrac{x^3}{3}\\Big|_0^{9} = 4 \\cdot \\dfrac{729}{3} = 972$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m23-area",
+      "seed": 1062,
+      "stem": "Обчисліть площу фігури, обмеженої лініями $y = 2x^2$, $y = 0$ і $x = 9$.",
+      "value": 486,
+      "steps": [
+        "$S = \\displaystyle\\int_0^{9} 2x^2\\,dx = 2\\dfrac{x^3}{3}\\Big|_0^{9} = 2 \\cdot \\dfrac{729}{3} = 486$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m23-area",
+      "seed": 1093,
+      "stem": "Обчисліть площу фігури, обмеженої лініями $y = 4x^2$, $y = 0$ і $x = 3$.",
+      "value": 36,
+      "steps": [
+        "$S = \\displaystyle\\int_0^{3} 4x^2\\,dx = 4\\dfrac{x^3}{3}\\Big|_0^{3} = 4 \\cdot \\dfrac{27}{3} = 36$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m23-area",
+      "seed": 1124,
+      "stem": "Обчисліть площу фігури, обмеженої лініями $y = 3x^2$, $y = 0$ і $x = 9$.",
+      "value": 729,
+      "steps": [
+        "$S = \\displaystyle\\int_0^{9} 3x^2\\,dx = 3\\dfrac{x^3}{3}\\Big|_0^{9} = 3 \\cdot \\dfrac{729}{3} = 729$."
+      ],
+      "points": 2
+    }
+  ]
+}

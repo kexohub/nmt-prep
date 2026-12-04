@@ -17,6 +17,10 @@ import { topic16 } from './math/t16-parameter';
 import { topic17 } from './math/t17-word-equations';
 import { topic18 } from './math/t18-progressions';
 import { topic19 } from './math/t19-functions';
+import { topic20 } from './math/t20-elementary-functions';
+import { topic21 } from './math/t21-derivative';
+import { topic22 } from './math/t22-analysis';
+import { topic23 } from './math/t23-integral';
 import { topic24 } from './math/t24-combinatorics';
 import { topic25 } from './math/t25-probability';
 import { topic27 } from './math/t27-triangles';
@@ -45,10 +49,10 @@ export const MATH_TOPICS: { number: number; title: string; topic?: Topic }[] = [
   { number: 17, title: topic17.title, topic: topic17 },
   { number: 18, title: topic18.title, topic: topic18 },
   { number: 19, title: topic19.title, topic: topic19 },
-  { number: 20, title: 'Степенева, показникова, логарифмічна, тригонометричні функції' },
-  { number: 21, title: 'Похідна' },
-  { number: 22, title: 'Дослідження функції' },
-  { number: 23, title: 'Первісна та інтеграл' },
+  { number: 20, title: topic20.title, topic: topic20 },
+  { number: 21, title: topic21.title, topic: topic21 },
+  { number: 22, title: topic22.title, topic: topic22 },
+  { number: 23, title: topic23.title, topic: topic23 },
   { number: 24, title: topic24.title, topic: topic24 },
   { number: 25, title: topic25.title, topic: topic25 },
   { number: 26, title: 'Кути і прямі на площині' },

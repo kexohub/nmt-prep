@@ -40,7 +40,8 @@ for (const topic of READY_TOPICS) {
             // На НМТ відповідь записують десятковим дробом: не більше 2 знаків після коми.
             expect(isClose(Math.round(t.value * 100) / 100, t.value)).toBe(true);
           }
-          seen.add(t.stem);
+          // Задача = умова + правильна відповідь (умова «Яка з функцій зростає?» одна, а варіанти різні).
+          seen.add(t.stem + ' → ' + (t.kind === 'single_choice' ? t.options[t.correctIndex] : String(t.value)));
         }
         // Прототип має давати різноманітні задачі, а не одну й ту саму.
         expect(seen.size).toBeGreaterThanOrEqual(10);
