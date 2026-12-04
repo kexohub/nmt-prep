@@ -16,8 +16,8 @@ export type FigItem =
   | { t: 'tick'; a: P; b: P; n: 1 | 2 | 3 }
   /** Точка; open — порожня (точка не належить графіку). */
   | { t: 'dot'; at: P; open?: boolean }
-  /** Стрілка; axis — тонка, як вісь координат. */
-  | { t: 'arrow'; a: P; b: P; axis?: boolean }
+  /** Стрілка; axis — тонка, як вісь координат; bold — товста кольорова (швидкість, напрямок руху). */
+  | { t: 'arrow'; a: P; b: P; axis?: boolean; bold?: boolean }
   /** Підпис. push — напрямок (у математичних координатах), у який зсунути текст від точки at. */
   | { t: 'text'; at: P; s: string; push?: P; small?: boolean; /** Відступ від точки в пікселях (типово 13). */ off?: number };
 

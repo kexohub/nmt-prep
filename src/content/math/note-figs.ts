@@ -232,3 +232,87 @@ export const quarters: Figure = {
     ...quarter(0.5, -0.48, 'IV', 'cos +'),
   ],
 };
+
+// Тема 5. Задачі на рух і роботу: стрілки — швидкості, довжина стрілки пропорційна швидкості.
+const span = (a: number, b: number, y: number, s: string): Figure['items'] => [
+  { t: 'line', pts: [[a, y + 0.18], [a, y - 0.18]] },
+  { t: 'line', pts: [[a, y], [b, y]] },
+  { t: 'line', pts: [[b, y + 0.18], [b, y - 0.18]] },
+  { t: 'text', at: [(a + b) / 2, y], s, push: [0, -1], small: true },
+];
+
+/** 300 км, 60 і 40 км/год: зустріч через 3 год (1 одиниця = 30 км). */
+export const towards: Figure = {
+  items: [
+    { t: 'line', pts: [[0, 0], [10, 0]] },
+    { t: 'arrow', a: [0, 1], b: [2, 1], bold: true },
+    { t: 'text', at: [1, 1], s: '60 км/год', push: [0, 1], small: true },
+    { t: 'arrow', a: [10, 1], b: [8.67, 1], bold: true },
+    { t: 'text', at: [9.33, 1], s: '40 км/год', push: [0, 1], small: true },
+    { t: 'dot', at: [0, 0] },
+    { t: 'dot', at: [10, 0] },
+    { t: 'text', at: [0, 0], s: 'A', push: [-1, 0] },
+    { t: 'text', at: [10, 0], s: 'B', push: [1, 0] },
+    { t: 'dot', at: [6, 0], open: true },
+    { t: 'text', at: [6, 0], s: 'зустріч', push: [0, 1], small: true },
+    ...span(0, 6, -0.8, '60 · 3 = 180'),
+    ...span(6, 10, -0.8, '40 · 3 = 120'),
+    ...span(0, 10, -2.3, '300 км'),
+  ],
+};
+
+/** 20 км, 70 і 50 км/год: догнав через 1 год (1 одиниця = 10 км). */
+export const chase: Figure = {
+  items: [
+    { t: 'line', pts: [[0, 0], [8.5, 0]] },
+    { t: 'line', pts: [[0, 0], [0, 2.4]], dash: true },
+    { t: 'line', pts: [[2, 0], [2, 1]], dash: true },
+    { t: 'arrow', a: [0, 2.4], b: [3.5, 2.4], bold: true },
+    { t: 'text', at: [1.75, 2.4], s: '70 км/год', push: [0, 1], small: true },
+    { t: 'arrow', a: [2, 1], b: [4.5, 1], bold: true },
+    { t: 'text', at: [3.25, 1], s: '50 км/год', push: [0, 1], small: true },
+    { t: 'dot', at: [0, 0] },
+    { t: 'dot', at: [2, 0] },
+    { t: 'text', at: [0, 0], s: 'A', push: [-1, 0] },
+    { t: 'text', at: [2, 0], s: 'B', push: [1, 0.7] },
+    { t: 'dot', at: [7, 0], open: true },
+    { t: 'text', at: [7, 0], s: 'догнав', push: [0, 1], small: true },
+    ...span(0, 2, -0.8, '20 км'),
+    { t: 'text', at: [4.25, -2], s: 'щогодини ближче на 70 − 50 = 20 км', small: true },
+  ],
+};
+
+/** Човен 15 км/год, течія 3 км/год (1 одиниця = 1 км/год). */
+export const river: Figure = {
+  items: [
+    { t: 'arrow', a: [0, 4], b: [15, 4], bold: true },
+    { t: 'text', at: [7.5, 4], s: 'човен 15', push: [0, 1], small: true },
+    { t: 'arrow', a: [15, 4], b: [18, 4] },
+    { t: 'text', at: [16.5, 4], s: 'течія 3', push: [0, 1], small: true },
+    ...span(0, 18, 3.1, 'за течією 15 + 3 = 18'),
+    { t: 'arrow', a: [18, 0], b: [3, 0], bold: true },
+    { t: 'text', at: [10.5, 0], s: 'човен 15', push: [0, 1], small: true },
+    { t: 'arrow', a: [3, -0.6], b: [6, -0.6] },
+    { t: 'text', at: [3, -0.6], s: 'течія 3', push: [-1, 0], small: true },
+    ...span(6, 18, -1.9, 'проти течії 15 − 3 = 12'),
+  ],
+};
+
+/** Перший — за 6 год (1/6 за годину), другий — за 3 год (2/6): разом 3/6 за годину, усе за 2 год. */
+export const workTogether: Figure = {
+  items: [
+    { t: 'line', pts: [[0, 0], [1, 0], [1, 1], [0, 1]], closed: true, hatch: 1 },
+    { t: 'line', pts: [[3, 0], [4, 0], [4, 1], [3, 1]], closed: true, hatch: 1 },
+    { t: 'line', pts: [[1, 0], [3, 0], [3, 1], [1, 1]], closed: true, hatch: 2 },
+    { t: 'line', pts: [[4, 0], [6, 0], [6, 1], [4, 1]], closed: true, hatch: 2 },
+    ...[2, 5].map((x): Figure['items'][number] => ({ t: 'line', pts: [[x, 0], [x, 1]], dash: true })),
+    { t: 'line', pts: [[0, 0], [6, 0], [6, 1], [0, 1]], closed: true, bold: true },
+    { t: 'text', at: [0.5, 1], s: '1/6', push: [0, 1], small: true },
+    { t: 'text', at: [2, 1], s: '2/6', push: [0, 1], small: true },
+    { t: 'text', at: [3.5, 1], s: '1/6', push: [0, 1], small: true },
+    { t: 'text', at: [5, 1], s: '2/6', push: [0, 1], small: true },
+    ...span(0, 3, -0.35, '1-ша год'),
+    ...span(3, 6, -0.35, '2-га год'),
+    { t: 'text', at: [3, -1.5], s: '▨ перший   ▧ другий', small: true },
+  ],
+};

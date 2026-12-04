@@ -140,7 +140,7 @@ export function render(fig: Fig): string {
       case 'arrow': {
         const a = S(it.a);
         const b = S(it.b);
-        out.push(`<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" class="${it.axis ? 'axis' : 'shape'}" marker-end="url(#arr)"/>`);
+        out.push(`<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" class="${it.axis ? 'axis' : it.bold ? 'shape bold' : 'shape'}" marker-end="url(#${it.bold ? 'arrb' : 'arr'})"/>`);
         break;
       }
       case 'text': {
@@ -158,7 +158,7 @@ export function render(fig: Fig): string {
   }
   const hatch = (n: number, rot: number) =>
     `<pattern id="${id}h${n}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(${rot})"><line x1="0" y1="0" x2="0" y2="7" class="hatchline${n === 2 ? ' two' : ''}"/></pattern>`;
-  const defs = '<defs>' + (fig.items.some((it) => it.t === 'line' && it.hatch) ? hatch(1, 45) + hatch(2, -45) : '') + '<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="arrowhead"/></marker></defs>';
+  const defs = '<defs>' + (fig.items.some((it) => it.t === 'line' && it.hatch) ? hatch(1, 45) + hatch(2, -45) : '') + '<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="arrowhead"/></marker><marker id="arrb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="arrowhead bold"/></marker></defs>';
   return `<svg viewBox="0 0 ${f(W)} ${f(H)}" width="${f(W)}" height="${f(H)}" xmlns="http://www.w3.org/2000/svg">${defs}${out.join('')}</svg>`;
 }
 
