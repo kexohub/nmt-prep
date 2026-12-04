@@ -1,0 +1,31 @@
+{
+  "name": "nmt-prep",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Безкоштовна підготовка до НМТ: уроки, тренування і доопрацювання помилок",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "drafts": "tsx scripts/generate-drafts.ts"
+  },
+  "dependencies": {
+    "katex": "^0.16.22",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/katex": "^0.16.7",
+    "@types/node": "^22.18.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "^5.1.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8",
+    "vitest": "^3.2.4"
+  }
+}

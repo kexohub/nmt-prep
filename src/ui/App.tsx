@@ -1,0 +1,106 @@
+import { useEffect, useState } from 'react';
+import { MATH_TOPICS } from '../content';
+import type { Topic } from '../engine/types';
+import { Practice } from './Practice';
+import { coverage, isMastered, loadProgress } from './progress';
+import { Formula, Rich } from './Rich';
+
+type View = { name: 'home' } | { name: 'topic'; id: string } | { name: 'practice'; id: string };
+
+function parseHash(): View {
+  const [, kind, id] = location.hash.split('/');
+  if (kind === 'topic' && id) return { name: 'topic', id };
+  if (kind === 'practice' && id) return { name: 'practice', id };
+  return { name: 'home' };
+}
+
+export function App() {
+  const [view, setView] = useState<View>(parseHash);
+  useEffect(() => {
+    const on = () => {
+      setView(parseHash());
+      window.scrollTo(0, 0);
+    };
+    window.addEventListener('hashchange', on);
+    return () => window.removeEventListener('hashchange', on);
+  }, []);
+
+  const topic = view.name !== 'home' ? MATH_TOPICS.find((t) => t.topic?.id === view.id)?.topic : undefined;
+
+  return (
+    <div className="app">
+      <header className="bar">
+        <a href="#/" className="brand">НМТ · Математика</a>
+      </header>
+      <main>
+        {view.name === 'home' && <Home />}
+        {view.name === 'topic' && topic && <TopicPage topic={topic} />}
+        {view.name === 'practice' && topic && <Practice topic={topic} />}
+        {view.name !== 'home' && !topic && <p>Тему не знайдено. <a href="#/">До списку тем</a></p>}
+      </main>
+      <footer className="foot">Безкоштовно. Завдання складено за програмою НМТ; демоваріанти — © УЦОЯО.</footer>
+    </div>
+  );
+}
+
+function Home() {
+  return (
+    <>
+      <h1>Обери тему</h1>
+      <p className="muted">Кожна тема: короткий конспект, потім тренування. Якщо помилка — розберемо разом і спробуєш ще раз.</p>
+      <ol className="topics">
+        {[...MATH_TOPICS].sort((a, b) => Number(!!b.topic) - Number(!!a.topic)).map((t) => {
+          if (!t.topic) {
+            return (
+              <li key={t.number} className="topic soon">
+                <span className="num">{t.number}</span>
+                <span className="name">{t.title}</span>
+                <span className="tag">скоро</span>
+              </li>
+            );
+          }
+          const p = loadProgress(t.topic.id);
+          const done = isMastered(t.topic, p);
+          const pct = Math.round(coverage(t.topic, p) * 100);
+          return (
+            <li key={t.number} className="topic">
+              <a href={`#/topic/${t.topic.id}`}>
+                <span className="num">{t.number}</span>
+                <span className="name">{t.title}</span>
+                <span className={done ? 'tag ok' : 'tag'}>{done ? 'пройдено ✓' : `${pct} %`}</span>
+              </a>
+              <div className="meter"><div style={{ width: `${pct}%` }} /></div>
+            </li>
+          );
+        })}
+      </ol>
+    </>
+  );
+}
+
+function TopicPage({ topic }: { topic: Topic }) {
+  return (
+    <>
+      <a href="#/" className="back">← Усі теми</a>
+      <h1>{topic.number}. {topic.title}</h1>
+      <section className="card">
+        <h2>Коротко</h2>
+        {topic.summary.map((s, i) => (
+          <p key={i}><Rich text={s} /></p>
+        ))}
+      </section>
+      <section className="card">
+        <h2>Формули</h2>
+        <dl className="formulas">
+          {topic.formulas.map((f) => (
+            <div key={f.name}>
+              <dt>{f.name}</dt>
+              <dd><Formula tex={f.tex} /></dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <a className="btn primary big" href={`#/practice/${topic.id}`}>Тренуватися</a>
+    </>
+  );
+}

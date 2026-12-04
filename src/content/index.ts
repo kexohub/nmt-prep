@@ -1,0 +1,43 @@
+import { topic04 } from './math/t04-percent';
+import type { Topic } from '../engine/types';
+
+/** Усі 35 тем математики (програма ЗНО/НМТ). ready = є прототипи. */
+export const MATH_TOPICS: { number: number; title: string; topic?: Topic }[] = [
+  { number: 1, title: 'Дійсні числа, подільність, НСД і НСК' },
+  { number: 2, title: 'Модуль числа, числові проміжки' },
+  { number: 3, title: 'Корені та степені' },
+  { number: 4, title: topic04.title, topic: topic04 },
+  { number: 5, title: 'Текстові задачі' },
+  { number: 6, title: 'Многочлени, формули скороченого множення' },
+  { number: 7, title: 'Дробово-раціональні вирази' },
+  { number: 8, title: 'Логарифми' },
+  { number: 9, title: 'Тригонометричні вирази' },
+  { number: 10, title: 'Лінійні та квадратні рівняння і нерівності' },
+  { number: 11, title: 'Раціональні та ірраціональні рівняння' },
+  { number: 12, title: 'Показникові рівняння і нерівності' },
+  { number: 13, title: 'Логарифмічні рівняння і нерівності' },
+  { number: 14, title: 'Тригонометричні рівняння' },
+  { number: 15, title: 'Системи рівнянь і нерівностей' },
+  { number: 16, title: 'Рівняння з модулем і параметром' },
+  { number: 17, title: 'Текстові задачі на рівняння' },
+  { number: 18, title: 'Арифметична і геометрична прогресії' },
+  { number: 19, title: 'Функції: властивості, лінійна і квадратична' },
+  { number: 20, title: 'Степенева, показникова, логарифмічна, тригонометричні функції' },
+  { number: 21, title: 'Похідна' },
+  { number: 22, title: 'Дослідження функції' },
+  { number: 23, title: 'Первісна та інтеграл' },
+  { number: 24, title: 'Комбінаторика' },
+  { number: 25, title: 'Ймовірність і статистика' },
+  { number: 26, title: 'Кути і прямі на площині' },
+  { number: 27, title: 'Трикутники' },
+  { number: 28, title: 'Чотирикутники' },
+  { number: 29, title: 'Коло і круг, многокутники' },
+  { number: 30, title: 'Довжини і площі' },
+  { number: 31, title: 'Координати і вектори на площині' },
+  { number: 32, title: 'Прямі і площини у просторі' },
+  { number: 33, title: 'Многогранники' },
+  { number: 34, title: 'Тіла обертання' },
+  { number: 35, title: 'Координати і вектори у просторі' },
+];
+
+export const READY_TOPICS: Topic[] = MATH_TOPICS.flatMap((t) => (t.topic ? [t.topic] : []));
