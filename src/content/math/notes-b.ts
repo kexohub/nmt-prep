@@ -1,4 +1,5 @@
 import type { Note } from '../../engine/types';
+import * as F from './note-figs';
 
 /** Конспекти тем 13–24. */
 export const NOTES_B: Record<string, Note[]> = {
@@ -16,7 +17,7 @@ export const NOTES_B: Record<string, Note[]> = {
       title: 'Логарифмічні нерівності',
       items: [
         { term: 'Основа $a > 1$', text: 'знак зберігається', example: '$\\log_2 x > 3$: $x > 8$' },
-        { term: 'Основа $0 < a < 1$', text: 'знак змінюється', example: '$\\log_{0{,}5} x > 1$: $x < 0{,}5$, з ОДЗ $(0;\\ 0{,}5)$' },
+        { term: 'Основа $0 < a < 1$', text: 'знак змінюється', example: '$\\log_{0{,}5} x > 1$: $x < 0{,}5$, з ОДЗ $(0;\\ 0{,}5)$', figure: F.logOdz },
         { term: 'Відповідь', text: 'обов\'язково перетинаємо з ОДЗ' },
       ],
     },
@@ -57,8 +58,8 @@ export const NOTES_B: Record<string, Note[]> = {
     {
       title: 'Системи нерівностей',
       items: [
-        { term: 'Як розв\'язати', text: 'кожну нерівність окремо, а потім беремо спільну частину', example: '$x > 2$ і $x \\le 5$: $(2;\\ 5]$' },
-        { term: 'Немає спільної частини', text: 'система розв\'язків не має', example: '$x > 5$ і $x < 1$: розв\'язків немає' },
+        { term: 'Як розв\'язати', text: 'кожну нерівність окремо, а потім беремо спільну частину', example: '$x > 2$ і $x \\le 5$: $(2;\\ 5]$', figure: F.systemIneq },
+        { term: 'Немає спільної частини', text: 'система розв\'язків не має', example: '$x > 5$ і $x < 1$: розв\'язків немає', figure: F.systemNone },
       ],
     },
   ],
@@ -66,9 +67,9 @@ export const NOTES_B: Record<string, Note[]> = {
     {
       title: 'Модуль у рівнянні',
       items: [
-        { term: '$|f(x)| = b$, $b > 0$', text: 'дві гілки: $f(x) = b$ або $f(x) = -b$', example: '$|x - 2| = 5$: $x = 7$ або $x = -3$' },
+        { term: '$|f(x)| = b$, $b > 0$', text: 'дві гілки: $f(x) = b$ або $f(x) = -b$', example: '$|x - 2| = 5$: $x = 7$ або $x = -3$', figure: F.absTwoRoots },
         { term: '$|f(x)| = 0$', text: 'одна гілка: $f(x) = 0$', example: '$|x - 2| = 0$: $x = 2$' },
-        { term: '$|f(x)| = b$, $b < 0$', text: "коренів немає, бо модуль невід'ємний", example: '$|x - 2| = -1$: коренів немає' },
+        { term: '$|f(x)| = b$, $b < 0$', text: "коренів немає, бо модуль невід'ємний", example: '$|x - 2| = -1$: коренів немає', figure: F.absNoRoots },
       ],
     },
     {
@@ -131,23 +132,23 @@ export const NOTES_B: Record<string, Note[]> = {
         { term: 'Функція', text: 'кожному $x$ ставить у відповідність одне значення $y$' },
         { term: '$D(y)$', text: 'область визначення — усі допустимі $x$', example: '$y = \\sqrt{x - 2}$: $D = [2;\\ +\\infty)$' },
         { term: '$E(y)$', text: 'область значень — усі значення $y$', example: '$y = x^2$: $E = [0;\\ +\\infty)$' },
-        { term: 'Нуль функції', text: '$x$, при якому $y = 0$ (графік перетинає вісь $Ox$)', example: '$y = 2x - 6$: нуль $x = 3$' },
+        { term: 'Нуль функції', text: '$x$, при якому $y = 0$ (графік перетинає вісь $Ox$)', example: '$y = 2x - 6$: нуль $x = 3$', figure: F.zeroFn },
       ],
     },
     {
       title: 'Лінійна функція $y = kx + b$',
       items: [
         { term: 'Графік', text: 'пряма' },
-        { term: '$k$', text: 'кутовий коефіцієнт: $k > 0$ — зростає, $k < 0$ — спадає', example: '$y = -2x + 1$ спадає' },
-        { term: '$b$', text: 'точка перетину з віссю $Oy$: $(0;\\ b)$', example: '$y = 3x - 4$: $(0;\\ -4)$' },
+        { term: '$k$', text: 'кутовий коефіцієнт: $k > 0$ — зростає, $k < 0$ — спадає', example: '$y = -2x + 1$ спадає', figure: F.slopes },
+        { term: '$b$', text: 'точка перетину з віссю $Oy$: $(0;\\ b)$', example: '$y = 3x - 4$: $(0;\\ -4)$', figure: F.intercept },
       ],
     },
     {
       title: 'Квадратична функція $y = ax^2 + bx + c$',
       items: [
         { term: 'Графік', text: 'парабола' },
-        { term: '$a > 0$', text: 'вітки вгору; $a < 0$ — вниз' },
-        { term: 'Вершина', text: '$x_0 = -\\dfrac{b}{2a}$, $y_0 = y(x_0)$', example: '$y = x^2 - 4x + 1$: $x_0 = 2$, $y_0 = -3$' },
+        { term: '$a > 0$', text: 'вітки вгору; $a < 0$ — вниз', figure: F.parabolaBranches },
+        { term: 'Вершина', text: '$x_0 = -\\dfrac{b}{2a}$, $y_0 = y(x_0)$', example: '$y = x^2 - 4x + 1$: $x_0 = 2$, $y_0 = -3$', figure: F.vertex },
       ],
     },
   ],
@@ -157,7 +158,7 @@ export const NOTES_B: Record<string, Note[]> = {
       items: [
         { term: 'Визначена', text: 'для всіх $x$; значення завжди додатні' },
         { term: 'Точка', text: 'графік проходить через $(0;\\ 1)$' },
-        { term: 'Монотонність', text: '$a > 1$ — зростає, $0 < a < 1$ — спадає', example: '$2^x$ зростає, $0{,}5^x$ спадає' },
+        { term: 'Монотонність', text: '$a > 1$ — зростає, $0 < a < 1$ — спадає', example: '$2^x$ зростає, $0{,}5^x$ спадає', figure: F.expPair },
       ],
     },
     {
@@ -165,13 +166,13 @@ export const NOTES_B: Record<string, Note[]> = {
       items: [
         { term: 'Визначена', text: 'лише для $x > 0$' },
         { term: 'Точка', text: 'графік проходить через $(1;\\ 0)$' },
-        { term: 'Монотонність', text: '$a > 1$ — зростає, $0 < a < 1$ — спадає' },
+        { term: 'Монотонність', text: '$a > 1$ — зростає, $0 < a < 1$ — спадає', figure: F.logPair },
       ],
     },
     {
       title: 'Тригонометричні',
       items: [
-        { term: '$\\sin x$, $\\cos x$', text: 'значення від $-1$ до $1$, період $2\\pi$', example: '$y = 3\\sin x + 1$: $E = [-2;\\ 4]$' },
+        { term: '$\\sin x$, $\\cos x$', text: 'значення від $-1$ до $1$, період $2\\pi$', example: '$y = 3\\sin x + 1$: $E = [-2;\\ 4]$', figure: F.sine },
         { term: '$\\operatorname{tg} x$', text: 'будь-які значення, період $\\pi$' },
         { term: 'Період $kx$', text: 'ділимо період на $k$', example: '$\\cos 4x$: $T = \\dfrac{2\\pi}{4} = \\dfrac{\\pi}{2}$' },
       ],
@@ -220,13 +221,13 @@ export const NOTES_B: Record<string, Note[]> = {
       title: 'Монотонність',
       items: [
         { term: "$f' > 0$", text: 'функція зростає' },
-        { term: "$f' < 0$", text: 'функція спадає', example: "$f = x^2 - 4x$: $f' = 2x - 4 < 0$ при $x < 2$" },
+        { term: "$f' < 0$", text: 'функція спадає', example: "$f = x^2 - 4x$: $f' = 2x - 4 < 0$ при $x < 2$", figure: F.monotone },
       ],
     },
     {
       title: 'Екстремуми',
       items: [
-        { term: 'Критична точка', text: "$f'(x) = 0$ або не існує", example: "$f = x^3 - 3x$: $f' = 3x^2 - 3 = 0$, $x = \\pm 1$" },
+        { term: 'Критична точка', text: "$f'(x) = 0$ або не існує", example: "$f = x^3 - 3x$: $f' = 3x^2 - 3 = 0$, $x = \\pm 1$", figure: F.extrema },
         { term: 'Максимум', text: 'знак похідної змінюється з «+» на «−»', example: '$x = -1$' },
         { term: 'Мінімум', text: 'з «−» на «+»', example: '$x = 1$' },
         { term: 'Не екстремум', text: 'якщо знак не змінюється', example: "$f = x^3$: $f'(0) = 0$, але екстремуму немає" },
@@ -237,7 +238,7 @@ export const NOTES_B: Record<string, Note[]> = {
       items: [
         { term: '1.', text: 'знаходимо критичні точки всередині відрізка' },
         { term: '2.', text: 'рахуємо значення в них і на кінцях' },
-        { term: '3.', text: 'вибираємо найбільше (найменше)', example: '$f = x^2$ на $[-1;\\ 3]$: $f(-1) = 1$, $f(0) = 0$, $f(3) = 9$; найбільше $9$, найменше $0$' },
+        { term: '3.', text: 'вибираємо найбільше (найменше)', example: '$f = x^2$ на $[-1;\\ 3]$: $f(-1) = 1$, $f(0) = 0$, $f(3) = 9$; найбільше $9$, найменше $0$', figure: F.segmentMax },
       ],
     },
   ],
@@ -257,7 +258,7 @@ export const NOTES_B: Record<string, Note[]> = {
       title: 'Інтеграл',
       items: [
         { term: 'Ньютон — Лейбніц', text: '$\\displaystyle\\int_a^b f(x)\\,dx = F(b) - F(a)$', example: '$\\displaystyle\\int_0^2 2x\\,dx = 2^2 - 0^2 = 4$' },
-        { term: 'Площа', text: 'інтеграл від $f \\ge 0$ — площа під графіком', example: 'під $y = x^2$ на $[0;\\ 3]$: $\\dfrac{27}{3} = 9$' },
+        { term: 'Площа', text: 'інтеграл від $f \\ge 0$ — площа під графіком', example: 'під $y = x^2$ на $[0;\\ 3]$: $\\dfrac{27}{3} = 9$', figure: F.areaUnder },
       ],
     },
   ],

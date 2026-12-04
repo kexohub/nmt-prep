@@ -91,7 +91,10 @@ export type Topic = {
 /** Розділ конспекту, напр. «Ознаки подільності». */
 export type Note = {
   title: Rich;
-  items: { term: Rich; text: Rich; example?: Rich }[];
+  /** Малюнок до всього розділу (під заголовком). */
+  figure?: Figure;
+  /** figure — малюнок до пункту: числова пряма, графік. */
+  items: { term: Rich; text: Rich; example?: Rich; figure?: Figure }[];
 };
 
 /** Прийом швидкого рахунку або міркування. */

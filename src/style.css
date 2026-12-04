@@ -201,3 +201,7 @@ h3 { font-size: 1rem; margin: 20px 0 6px; }
   .note-row { display: grid; grid-template-columns: minmax(8.5em, 32%) 1fr; gap: 12px; align-items: baseline; }
   .note-row dd { margin: 0; }
 }
+.figure .hatchline { stroke: var(--accent); stroke-width: 1.4; }
+.figure .hatchline.two { stroke: #d97706; }
+.note .figure { justify-content: flex-start; margin: 6px 0 4px; }
+.note .figure svg { background: var(--card); border-radius: 8px; }

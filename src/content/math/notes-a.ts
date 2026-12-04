@@ -1,4 +1,5 @@
 import type { Note } from '../../engine/types';
+import * as F from './note-figs';
 
 /** Конспекти тем 1–12: коротко, списком «що це — як працює — приклад». */
 export const NOTES_A: Record<string, Note[]> = {
@@ -37,21 +38,21 @@ export const NOTES_A: Record<string, Note[]> = {
     {
       title: 'Модуль',
       items: [
-        { term: '$|a|$', text: "відстань від точки $a$ до нуля, тому модуль завжди невід'ємний", example: '$|5| = 5$, $|-5| = 5$, $|0| = 0$' },
-        { term: '$|x - a|$', text: 'відстань між точками $x$ і $a$ на прямій', example: '$|7 - 3| = 4$, $|2 - 9| = 7$' },
-        { term: '$|x| = a$', text: 'при $a > 0$ два корені $\\pm a$; при $a = 0$ один; при $a < 0$ жодного', example: '$|x| = 3$: $x = 3$ або $x = -3$' },
-        { term: '$|x| < a$', text: 'точки ближче до нуля, ніж $a$: $-a < x < a$', example: '$|x| < 2$: $(-2;\\ 2)$' },
-        { term: '$|x| > a$', text: 'точки далі від нуля: $x < -a$ або $x > a$', example: '$|x| > 2$: $(-\\infty;\\ -2) \\cup (2;\\ +\\infty)$' },
+        { term: '$|a|$', text: "відстань від точки $a$ до нуля, тому модуль завжди невід'ємний", example: '$|5| = 5$, $|-5| = 5$, $|0| = 0$', figure: F.absValue },
+        { term: '$|x - a|$', text: 'відстань між точками $x$ і $a$ на прямій', example: '$|7 - 3| = 4$, $|2 - 9| = 7$', figure: F.absDistance },
+        { term: '$|x| = a$', text: 'при $a > 0$ два корені $\\pm a$; при $a = 0$ один; при $a < 0$ жодного', example: '$|x| = 3$: $x = 3$ або $x = -3$', figure: F.absEq },
+        { term: '$|x| < a$', text: 'точки ближче до нуля, ніж $a$: $-a < x < a$', example: '$|x| < 2$: $(-2;\\ 2)$', figure: F.absLess },
+        { term: '$|x| > a$', text: 'точки далі від нуля: $x < -a$ або $x > a$', example: '$|x| > 2$: $(-\\infty;\\ -2) \\cup (2;\\ +\\infty)$', figure: F.absMore },
       ],
     },
     {
       title: 'Числові проміжки',
       items: [
-        { term: 'Відрізок $[a;\\ b]$', text: 'кінці входять (квадратні дужки)', example: '$[1;\\ 4]$: $1 \\le x \\le 4$' },
-        { term: 'Інтервал $(a;\\ b)$', text: 'кінці не входять (круглі дужки)', example: '$(1;\\ 4)$: $1 < x < 4$' },
-        { term: 'Промінь', text: 'нескінченність завжди з круглою дужкою', example: '$x \\ge 3$: $[3;\\ +\\infty)$' },
-        { term: 'Перетин $\\cap$', text: 'спільна частина проміжків', example: '$[1;\\ 5] \\cap [3;\\ 8] = [3;\\ 5]$' },
-        { term: "Об'єднання $\\cup$", text: 'усі точки обох проміжків', example: '$[1;\\ 5] \\cup [3;\\ 8] = [1;\\ 8]$' },
+        { term: 'Відрізок $[a;\\ b]$', text: 'кінці входять (квадратні дужки)', example: '$[1;\\ 4]$: $1 \\le x \\le 4$', figure: F.segment },
+        { term: 'Інтервал $(a;\\ b)$', text: 'кінці не входять (круглі дужки)', example: '$(1;\\ 4)$: $1 < x < 4$', figure: F.interval },
+        { term: 'Промінь', text: 'нескінченність завжди з круглою дужкою', example: '$x \\ge 3$: $[3;\\ +\\infty)$', figure: F.ray },
+        { term: 'Перетин $\\cap$', text: 'спільна частина проміжків', example: '$[1;\\ 5] \\cap [3;\\ 8] = [3;\\ 5]$', figure: F.intersection },
+        { term: "Об'єднання $\\cup$", text: 'усі точки обох проміжків', example: '$[1;\\ 5] \\cup [3;\\ 8] = [1;\\ 8]$', figure: F.union },
       ],
     },
   ],
@@ -207,6 +208,7 @@ export const NOTES_A: Record<string, Note[]> = {
     },
     {
       title: 'Знаки за чвертями',
+      figure: F.quarters,
       items: [
         { term: 'I чверть', text: 'усі функції додатні', example: '$0^\\circ < \\alpha < 90^\\circ$' },
         { term: 'II чверть', text: 'додатний лише синус', example: '$90^\\circ < \\alpha < 180^\\circ$' },
@@ -238,8 +240,8 @@ export const NOTES_A: Record<string, Note[]> = {
     {
       title: 'Нерівності',
       items: [
-        { term: 'Лінійна', text: "як рівняння, але при множенні чи діленні на від'ємне число знак змінюється", example: '$-2x > 6$: $x < -3$' },
-        { term: 'Квадратна, $a > 0$', text: '$ax^2 + bx + c < 0$ — між коренями; $> 0$ — зовні коренів', example: '$x^2 - 5x + 6 < 0$: $(2;\\ 3)$' },
+        { term: 'Лінійна', text: "як рівняння, але при множенні чи діленні на від'ємне число знак змінюється", example: '$-2x > 6$: $x < -3$', figure: F.linearIneq },
+        { term: 'Квадратна, $a > 0$', text: '$ax^2 + bx + c < 0$ — між коренями; $> 0$ — зовні коренів', example: '$x^2 - 2x - 3 < 0$: $(-1;\\ 3)$', figure: F.quadIneq },
       ],
     },
   ],
@@ -273,7 +275,7 @@ export const NOTES_A: Record<string, Note[]> = {
     {
       title: 'Показникові нерівності',
       items: [
-        { term: 'Основа $a > 1$', text: 'знак нерівності зберігається', example: '$2^x > 8$: $x > 3$' },
+        { term: 'Основа $a > 1$', text: 'знак нерівності зберігається', example: '$2^x > 8$: $x > 3$', figure: F.expIneq },
         { term: 'Основа $0 < a < 1$', text: 'знак змінюється на протилежний', example: '$0{,}5^x > 0{,}25$: $x < 2$' },
       ],
     },

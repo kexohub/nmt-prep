@@ -5,9 +5,8 @@
 export type P = [number, number];
 
 export type FigItem =
-  /** Ламана або многокутник. */
-  /** Ламана або многокутник; area — зафарбована область без контуру. */
-  | { t: 'line'; pts: P[]; closed?: boolean; dash?: boolean; bold?: boolean; fill?: boolean; area?: boolean }
+  /** Ламана або многокутник; area — зафарбована область без контуру; hatch — заштрихована (1 — «///», 2 — «\\\\\\»). */
+  | { t: 'line'; pts: P[]; closed?: boolean; dash?: boolean; bold?: boolean; fill?: boolean; area?: boolean; hatch?: 1 | 2 }
   | { t: 'circle'; c: P; r: number; dash?: boolean; fill?: boolean }
   /** Еліпс (основи циліндра, конуса). part: 'front' — нижня половина, 'back' — верхня. */
   | { t: 'ellipse'; c: P; rx: number; ry: number; dash?: boolean; part?: 'all' | 'front' | 'back' }

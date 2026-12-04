@@ -16,6 +16,8 @@ const unit = (a: V): V => {
   return [a[0] / l, a[1] / l];
 };
 const f = (x: number) => Number(x.toFixed(1));
+/** Унікальні id штриховок: кожен малюнок має власні визерунки. */
+let svgId = 0;
 
 /** Малюнок до задачі (SVG). Масштаб підбирається автоматично, підписи завжди однакового розміру. */
 export function Figure({ fig }: { fig: Fig }) {
@@ -36,6 +38,7 @@ export function render(fig: Fig): string {
   const dir = (p: P): V => unit([p[0], -p[1]]);
   const out: string[] = [];
   const dash = (d?: boolean) => (d ? ' stroke-dasharray="5 4"' : '');
+  const id = `f${++svgId}`;
 
   if (fig.grid) {
     const { x, y } = fig.grid;
@@ -64,7 +67,8 @@ export function render(fig: Fig): string {
     switch (it.t) {
       case 'line': {
         const d = it.pts.map((p, i) => `${i ? 'L' : 'M'}${f(S(p)[0])} ${f(S(p)[1])}`).join(' ') + (it.closed ? ' Z' : '');
-        out.push(`<path d="${d}" class="${it.area ? 'shape area' : it.fill ? 'shape fill' : 'shape'}${it.bold ? ' bold' : ''}"${dash(it.dash)}/>`);
+        if (it.hatch) out.push(`<path d="${d}" class="hatch" fill="url(#${id}h${it.hatch})"/>`);
+        else out.push(`<path d="${d}" class="${it.area ? 'shape area' : it.fill ? 'shape fill' : 'shape'}${it.bold ? ' bold' : ''}"${dash(it.dash)}/>`);
         break;
       }
       case 'circle': {
@@ -152,7 +156,9 @@ export function render(fig: Fig): string {
       }
     }
   }
-  const defs = '<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="arrowhead"/></marker></defs>';
+  const hatch = (n: number, rot: number) =>
+    `<pattern id="${id}h${n}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(${rot})"><line x1="0" y1="0" x2="0" y2="7" class="hatchline${n === 2 ? ' two' : ''}"/></pattern>`;
+  const defs = '<defs>' + (fig.items.some((it) => it.t === 'line' && it.hatch) ? hatch(1, 45) + hatch(2, -45) : '') + '<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="arrowhead"/></marker></defs>';
   return `<svg viewBox="0 0 ${f(W)} ${f(H)}" width="${f(W)}" height="${f(H)}" xmlns="http://www.w3.org/2000/svg">${defs}${out.join('')}</svg>`;
 }
 
