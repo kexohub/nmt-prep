@@ -5,6 +5,9 @@ import { topic10 } from './math/t10-equations';
 import { topic19 } from './math/t19-functions';
 import { topic24 } from './math/t24-combinatorics';
 import { topic25 } from './math/t25-probability';
+import { topic27 } from './math/t27-triangles';
+import { topic28 } from './math/t28-quadrilaterals';
+import { topic30 } from './math/t30-areas';
 import type { Topic } from '../engine/types';
 
 /** Усі 35 тем математики (програма ЗНО/НМТ). ready = є прототипи. */
@@ -35,10 +38,10 @@ export const MATH_TOPICS: { number: number; title: string; topic?: Topic }[] = [
   { number: 24, title: topic24.title, topic: topic24 },
   { number: 25, title: topic25.title, topic: topic25 },
   { number: 26, title: 'Кути і прямі на площині' },
-  { number: 27, title: 'Трикутники' },
-  { number: 28, title: 'Чотирикутники' },
+  { number: 27, title: topic27.title, topic: topic27 },
+  { number: 28, title: topic28.title, topic: topic28 },
   { number: 29, title: 'Коло і круг, многокутники' },
-  { number: 30, title: 'Довжини і площі' },
+  { number: 30, title: topic30.title, topic: topic30 },
   { number: 31, title: 'Координати і вектори на площині' },
   { number: 32, title: 'Прямі і площини у просторі' },
   { number: 33, title: 'Многогранники' },
