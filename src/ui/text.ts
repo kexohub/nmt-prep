@@ -40,10 +40,22 @@ export function toLines(text: string): string {
  * «$2^{x+1} = 8$: $x + 1 = 3$» — двокрапку після формули дитина плутає з діленням,
  * тому те, що з неї випливає, переносимо на новий рядок зі стрілкою: «… = 8\n⇒ x + 1 = 3».
  */
+/** Число (або відсоток) і, можливо, одне слово-одиниця одразу перед «: ». */
+const UNIT_COLON = /^([ \t]*[a-zа-яіїєґ'’/]+\.?):[ \t]+(?=\S|$)/iu;
+const NUM_COLON = /((?:\d|%)(?:[ \t]*[a-zа-яіїєґ'’/]+\.?)?):[ \t]+(?=\S|$)/giu;
+
 export function arrows(text: string): string {
   const parts = split(text);
   for (let i = 1; i < parts.length; i++) {
     if (!isMath(parts[i]) && isMath(parts[i - 1])) parts[i] = parts[i].replace(/^:[ \t]+(?=\S|$)/, '\n⇒ ');
+  }
+  // «+20 %, потім −20 %: $1{,}2 \cdot 0{,}8$», «Сторона 5: …», «разом 45 років: …» — умова з числом, далі обчислення.
+  // Підписи без числа («Відповідь:», «Запам'ятай:») лишаються з двокрапкою.
+  for (let i = 0; i < parts.length; i++) {
+    if (isMath(parts[i])) continue;
+    parts[i] = parts[i].replace(NUM_COLON, '$1\n⇒ ');
+    // «$60$ км/год: …» — число у формулі, одиниця вже в тексті.
+    if (i > 0 && endsWithNumber(parts[i - 1])) parts[i] = parts[i].replace(UNIT_COLON, '$1\n⇒ ');
   }
   return parts.join('');
 }
