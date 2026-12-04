@@ -1,6 +1,6 @@
 /**
  * Галерея малюнків для перевірки очима: npm run figures → drafts/figures.html.
- * Для кожного прототипу з малюнками — кілька варіантів умови з малюнком.
+ * Для кожного прототипу з малюнками — кілька варіантів умови з малюнком і малюнком до розв'язку.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { READY_TOPICS } from '../src/content';
@@ -16,8 +16,10 @@ for (const topic of READY_TOPICS) {
     const cards: string[] = [];
     for (let i = 0; i < 4; i++) {
       const t = buildTask(p, 500 + i * 97);
-      if (!t.figure) continue;
-      cards.push(`<div class="card"><p class="stem">${t.stem.replace(/</g, '&lt;')}</p><div class="figure">${render(t.figure)}</div></div>`);
+      if (!t.figure && !t.solutionFigure) continue;
+      const task = t.figure ? `<div class="figure">${render(t.figure)}</div>` : '';
+      const sol = t.solutionFigure ? `<p class="stem">До розв'язку:</p><div class="figure">${render(t.solutionFigure)}</div>` : '';
+      cards.push(`<div class="card"><p class="stem">${t.stem.replace(/</g, '&lt;')}</p>${task}${sol}</div>`);
     }
     if (cards.length) parts.push(`<h2>${p.id} — ${p.title}</h2><div class="gal">${cards.join('')}</div>`);
   }

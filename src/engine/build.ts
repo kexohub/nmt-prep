@@ -14,7 +14,7 @@ export function buildTask(proto: Prototype, seed: number): Task {
     const rng = createRng(s);
     const d = proto.generate(rng);
     if (d.kind === 'short_answer') {
-      return { kind: 'short_answer', prototypeId: proto.id, seed: s, stem: d.stem, value: d.value, unit: d.unit, steps: d.steps, shortcut: d.shortcut?.length ? d.shortcut : undefined, figure: d.figure, points: 2 };
+      return { kind: 'short_answer', prototypeId: proto.id, seed: s, stem: d.stem, value: d.value, unit: d.unit, steps: d.steps, shortcut: d.shortcut?.length ? d.shortcut : undefined, figure: d.figure, solutionFigure: d.solutionFigure, points: 2 };
     }
     const wrong = [...new Set(d.distractors)].filter((x) => x !== d.correct);
     if (wrong.length < 4) continue;
@@ -29,6 +29,7 @@ export function buildTask(proto: Prototype, seed: number): Task {
       steps: d.steps,
       shortcut: d.shortcut?.length ? d.shortcut : undefined,
       figure: d.figure,
+      solutionFigure: d.solutionFigure,
       points: 1,
     };
   }

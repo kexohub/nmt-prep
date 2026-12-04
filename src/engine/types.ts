@@ -18,6 +18,8 @@ export type Draft =
       shortcut?: Rich[];
       /** Малюнок до умови. */
       figure?: Figure;
+      /** Малюнок до розв'язку: показуємо лише після відповіді, тож він може містити відповідь. */
+      solutionFigure?: Figure;
     }
   | {
       kind: 'short_answer';
@@ -28,6 +30,7 @@ export type Draft =
       steps: Rich[];
       shortcut?: Rich[];
       figure?: Figure;
+      solutionFigure?: Figure;
     };
 
 export type Prototype = {
@@ -54,6 +57,7 @@ export type Task =
       steps: Rich[];
       shortcut?: Rich[];
       figure?: Figure;
+      solutionFigure?: Figure;
       points: 1;
     }
   | {
@@ -66,6 +70,7 @@ export type Task =
       steps: Rich[];
       shortcut?: Rich[];
       figure?: Figure;
+      solutionFigure?: Figure;
       points: 2;
     };
 

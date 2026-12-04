@@ -346,6 +346,7 @@ function Results({ exam, state, onRestart }: { exam: ExamQuestion[]; state: Exam
                   ) : (
                     <>
                       <ol className="steps">{t.steps.map((s, j) => <li key={j}><Rich text={s} /></li>)}</ol>
+                      {t.solutionFigure && <Figure fig={t.solutionFigure} />}
                       {t.shortcut && <Shortcut steps={t.shortcut} />}
                     </>
                   )}

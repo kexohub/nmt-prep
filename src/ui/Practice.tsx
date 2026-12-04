@@ -151,6 +151,7 @@ export function Practice({ topic }: { topic: Topic }) {
             {showSteps ? 'Сховати розв\'язок' : 'Показати розв\'язок'}
           </button>
           {showSteps && <Steps steps={task.steps} />}
+          {showSteps && task.solutionFigure && <Figure fig={task.solutionFigure} />}
           {task.shortcut && <Shortcut steps={task.shortcut} title="А ще можна так, швидше" />}
           <button className="btn primary big" onClick={goNext}>Далі</button>
         </section>
@@ -169,6 +170,7 @@ export function Practice({ topic }: { topic: Topic }) {
 
           <h3>Розв'язок цієї задачі</h3>
           <Steps steps={task.steps} />
+          {task.solutionFigure && <Figure fig={task.solutionFigure} />}
           {task.shortcut && <Shortcut steps={task.shortcut} />}
 
           <h3>Схожа задача з розв'язком</h3>
@@ -176,6 +178,7 @@ export function Practice({ topic }: { topic: Topic }) {
             <p><Rich text={similar.stem} /></p>
             {similar.figure && <Figure fig={similar.figure} />}
             <Steps steps={similar.steps} />
+            {similar.solutionFigure && <Figure fig={similar.solutionFigure} />}
             {similar.shortcut && <Shortcut steps={similar.shortcut} />}
             <p>
               Відповідь:{' '}
