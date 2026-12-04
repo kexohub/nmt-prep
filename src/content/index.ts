@@ -1,18 +1,21 @@
+import { topic03 } from './math/t03-powers';
 import { topic04 } from './math/t04-percent';
+import { topic05 } from './math/t05-word-problems';
+import { topic10 } from './math/t10-equations';
 import type { Topic } from '../engine/types';
 
 /** Усі 35 тем математики (програма ЗНО/НМТ). ready = є прототипи. */
 export const MATH_TOPICS: { number: number; title: string; topic?: Topic }[] = [
   { number: 1, title: 'Дійсні числа, подільність, НСД і НСК' },
   { number: 2, title: 'Модуль числа, числові проміжки' },
-  { number: 3, title: 'Корені та степені' },
+  { number: 3, title: topic03.title, topic: topic03 },
   { number: 4, title: topic04.title, topic: topic04 },
-  { number: 5, title: 'Текстові задачі' },
+  { number: 5, title: topic05.title, topic: topic05 },
   { number: 6, title: 'Многочлени, формули скороченого множення' },
   { number: 7, title: 'Дробово-раціональні вирази' },
   { number: 8, title: 'Логарифми' },
   { number: 9, title: 'Тригонометричні вирази' },
-  { number: 10, title: 'Лінійні та квадратні рівняння і нерівності' },
+  { number: 10, title: topic10.title, topic: topic10 },
   { number: 11, title: 'Раціональні та ірраціональні рівняння' },
   { number: 12, title: 'Показникові рівняння і нерівності' },
   { number: 13, title: 'Логарифмічні рівняння і нерівності' },
