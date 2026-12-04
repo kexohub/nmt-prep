@@ -1,0 +1,251 @@
+{
+  "topic": "m15",
+  "generatedPerPrototype": 5,
+  "tasks": [
+    {
+      "kind": "short_answer",
+      "prototypeId": "m15-linear",
+      "seed": 1000,
+      "stem": "Розв'яжіть систему $\\begin{cases} 3x + 3y = 33 \\\\ x - y = -1 \\end{cases}$ Якщо $(x_0;\\ y_0)$ — її розв'язок, знайдіть $x_0 + y_0$.",
+      "value": 11,
+      "steps": [
+        "Розв'язок системи: $x = 5$, $y = 6$ (перевірка: $3 \\cdot 5 + 3 \\cdot 6 = 33$).",
+        "$5 + 6 = 11$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m15-linear",
+      "seed": 1031,
+      "stem": "Розв'яжіть систему $\\begin{cases} x + y = 11 \\\\ x + 2y = 14 \\end{cases}$ Якщо $(x_0;\\ y_0)$ — її розв'язок, знайдіть $x_0 + y_0$.",
+      "value": 11,
+      "steps": [
+        "Розв'язок системи: $x = 8$, $y = 3$ (перевірка: $1 \\cdot 8 + 1 \\cdot 3 = 11$).",
+        "$8 + 3 = 11$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m15-linear",
+      "seed": 1062,
+      "stem": "Розв'яжіть систему $\\begin{cases} 3x + 3y = 21 \\\\ 4x - y = 23 \\end{cases}$ Якщо $(x_0;\\ y_0)$ — її розв'язок, знайдіть $x_0$.",
+      "value": 6,
+      "steps": [
+        "Розв'язок системи: $x = 6$, $y = 1$ (перевірка: $3 \\cdot 6 + 3 \\cdot 1 = 21$).",
+        "$x_0 = 6$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m15-linear",
+      "seed": 1093,
+      "stem": "Розв'яжіть систему $\\begin{cases} x - 2y = -14 \\\\ 2x - 2y = -18 \\end{cases}$ Якщо $(x_0;\\ y_0)$ — її розв'язок, знайдіть $x_0$.",
+      "value": -4,
+      "steps": [
+        "Розв'язок системи: $x = -4$, $y = 5$ (перевірка: $1 \\cdot (-4) - 2 \\cdot 5 = -14$).",
+        "$x_0 = -4$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m15-linear",
+      "seed": 1124,
+      "stem": "Розв'яжіть систему $\\begin{cases} x - 3y = 1 \\\\ x + 2y = 11 \\end{cases}$ Якщо $(x_0;\\ y_0)$ — її розв'язок, знайдіть $x_0$.",
+      "value": 7,
+      "steps": [
+        "Розв'язок системи: $x = 7$, $y = 2$ (перевірка: $1 \\cdot 7 - 3 \\cdot 2 = 1$).",
+        "$x_0 = 7$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m15-inequalities",
+      "seed": 1000,
+      "stem": "Скільки цілих розв'язків має система нерівностей $\\begin{cases} -2x < -2 \\\\ 4x - 2 < 30 \\end{cases}$?",
+      "value": 6,
+      "steps": [
+        "Перша: $x > 1$ (ділили на від'ємне число — знак змінився).",
+        "Друга: $x < 8$.",
+        "Цілі числа від $2$ до $7$: їх $6$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m15-inequalities",
+      "seed": 1031,
+      "stem": "Скільки цілих розв'язків має система нерівностей $\\begin{cases} -2x < -6 \\\\ 4x + 5 \\le 45 \\end{cases}$?",
+      "value": 7,
+      "steps": [
+        "Перша: $x > 3$ (ділили на від'ємне число — знак змінився).",
+        "Друга: $x \\le 10$.",
+        "Цілі числа від $4$ до $10$: їх $7$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m15-inequalities",
+      "seed": 1062,
+      "stem": "Скільки цілих розв'язків має система нерівностей $\\begin{cases} -2x \\le -4 \\\\ 4x + 2 < 30 \\end{cases}$?",
+      "value": 5,
+      "steps": [
+        "Перша: $x \\ge 2$ (ділили на від'ємне число — знак змінився).",
+        "Друга: $x < 7$.",
+        "Цілі числа від $2$ до $6$: їх $5$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m15-inequalities",
+      "seed": 1093,
+      "stem": "Скільки цілих розв'язків має система нерівностей $\\begin{cases} 2x > -10 \\\\ 2x + 3 < 7 \\end{cases}$?",
+      "value": 6,
+      "steps": [
+        "Перша: $x > -5$.",
+        "Друга: $x < 2$.",
+        "Цілі числа від $-4$ до $1$: їх $6$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m15-inequalities",
+      "seed": 1124,
+      "stem": "Скільки цілих розв'язків має система нерівностей $\\begin{cases} 2x > 6 \\\\ x + 4 \\le 13 \\end{cases}$?",
+      "value": 6,
+      "steps": [
+        "Перша: $x > 3$.",
+        "Друга: $x \\le 9$.",
+        "Цілі числа від $4$ до $9$: їх $6$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m15-symmetric",
+      "seed": 1000,
+      "stem": "Відомо, що $x + y = 13$ і $xy = 42$. Знайдіть $x^2 + y^2$.",
+      "value": 85,
+      "steps": [
+        "$x^2 + y^2 = (x + y)^2 - 2xy = 13^2 - 2 \\cdot 42 = 169 - 84 = 85$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m15-symmetric",
+      "seed": 1031,
+      "stem": "Відомо, що $x + y = 15$ і $xy = 56$. Знайдіть $x^2 + y^2$.",
+      "value": 113,
+      "steps": [
+        "$x^2 + y^2 = (x + y)^2 - 2xy = 15^2 - 2 \\cdot 56 = 225 - 112 = 113$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m15-symmetric",
+      "seed": 1062,
+      "stem": "Відомо, що $x + y = 9$ і $xy = 14$. Знайдіть $x^2 + y^2$.",
+      "value": 53,
+      "steps": [
+        "$x^2 + y^2 = (x + y)^2 - 2xy = 9^2 - 2 \\cdot 14 = 81 - 28 = 53$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m15-symmetric",
+      "seed": 1093,
+      "stem": "Відомо, що $x + y = 3$ і $xy = -18$. Знайдіть $x^2 + y^2$.",
+      "value": 45,
+      "steps": [
+        "$x^2 + y^2 = (x + y)^2 - 2xy = 3^2 - 2 \\cdot (-18) = 9 + 36 = 45$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m15-symmetric",
+      "seed": 1124,
+      "stem": "Відомо, що $x + y = 11$ і $xy = 24$. Знайдіть $x^2 + y^2$.",
+      "value": 73,
+      "steps": [
+        "$x^2 + y^2 = (x + y)^2 - 2xy = 11^2 - 2 \\cdot 24 = 121 - 48 = 73$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m15-substitution",
+      "seed": 1000,
+      "stem": "Розв'яжіть систему $\\begin{cases} y = 2x + 4 \\\\ y = x^2 - 7x + 24 \\end{cases}$ У відповіді запишіть суму всіх значень $x$ і $y$ усіх розв'язків.",
+      "value": 35,
+      "steps": [
+        "Прирівнюємо: $x^2 - 7x + 24 = 2x + 4$, тобто $x^2 - 9x + 20 = 0$.",
+        "$x_1 = 4$, $x_2 = 5$; $y_1 = 12$, $y_2 = 14$.",
+        "Сума: $4 + 12 + 5 + 14 = 35$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m15-substitution",
+      "seed": 1031,
+      "stem": "Розв'яжіть систему $\\begin{cases} y = - x + 5 \\\\ y = x^2 - 11x + 29 \\end{cases}$ У відповіді запишіть суму всіх значень $x$ і $y$ усіх розв'язків.",
+      "value": 10,
+      "steps": [
+        "Прирівнюємо: $x^2 - 11x + 29 = - x + 5$, тобто $x^2 - 10x + 24 = 0$.",
+        "$x_1 = 6$, $x_2 = 4$; $y_1 = -1$, $y_2 = 1$.",
+        "Сума: $6 + (-1) + 4 + 1 = 10$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m15-substitution",
+      "seed": 1062,
+      "stem": "Розв'яжіть систему $\\begin{cases} y = - x + 5 \\\\ y = x^2 - 6x + 9 \\end{cases}$ У відповіді запишіть суму всіх значень $x$ і $y$ усіх розв'язків.",
+      "value": 10,
+      "steps": [
+        "Прирівнюємо: $x^2 - 6x + 9 = - x + 5$, тобто $x^2 - 5x + 4 = 0$.",
+        "$x_1 = 4$, $x_2 = 1$; $y_1 = 1$, $y_2 = 4$.",
+        "Сума: $4 + 1 + 1 + 4 = 10$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m15-substitution",
+      "seed": 1093,
+      "stem": "Розв'яжіть систему $\\begin{cases} y = x - 2 \\\\ y = x^2 - 14 \\end{cases}$ У відповіді запишіть суму всіх значень $x$ і $y$ усіх розв'язків.",
+      "value": -2,
+      "steps": [
+        "Прирівнюємо: $x^2 - 14 = x - 2$, тобто $x^2 - x - 12 = 0$.",
+        "$x_1 = -3$, $x_2 = 4$; $y_1 = -5$, $y_2 = 2$.",
+        "Сума: $-3 + (-5) + 4 + 2 = -2$."
+      ],
+      "points": 2
+    },
+    {
+      "kind": "short_answer",
+      "prototypeId": "m15-substitution",
+      "seed": 1124,
+      "stem": "Розв'яжіть систему $\\begin{cases} y = x - 5 \\\\ y = x^2 - 6x + 5 \\end{cases}$ У відповіді запишіть суму всіх значень $x$ і $y$ усіх розв'язків.",
+      "value": 4,
+      "steps": [
+        "Прирівнюємо: $x^2 - 6x + 5 = x - 5$, тобто $x^2 - 7x + 10 = 0$.",
+        "$x_1 = 5$, $x_2 = 2$; $y_1 = 0$, $y_2 = -3$.",
+        "Сума: $5 + 0 + 2 + (-3) = 4$."
+      ],
+      "points": 2
+    }
+  ]
+}
