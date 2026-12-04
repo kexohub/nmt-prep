@@ -195,11 +195,6 @@ export const topic09: Topic = {
   subject: 'math',
   number: 9,
   title: 'Тригонометричні вирази',
-  summary: [
-    'Кути вимірюють у градусах і радіанах: $180^\\circ = \\pi$. На одиничному колі $\\cos\\alpha$ — абсциса точки, $\\sin\\alpha$ — ордината.',
-    'Знаки: у I чверті все додатне; у II — лише синус; у III — лише тангенс і котангенс; у IV — лише косинус.',
-    'Головна тотожність $\\sin^2\\alpha + \\cos^2\\alpha = 1$ дозволяє за однією функцією знайти іншу, а формули зведення — перейти до гострого кута.',
-  ],
   formulas: [
     { name: 'Основна тотожність', tex: '\\sin^2\\alpha + \\cos^2\\alpha = 1' },
     { name: 'Тангенс', tex: '\\operatorname{tg}\\alpha = \\dfrac{\\sin\\alpha}{\\cos\\alpha},\\quad \\operatorname{tg}\\alpha \\cdot \\operatorname{ctg}\\alpha = 1' },

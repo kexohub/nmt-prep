@@ -79,13 +79,19 @@ export type Topic = {
   subject: 'math';
   number: number;
   title: string;
-  /** Короткий конспект: абзаци тексту з формулами. */
-  summary: Rich[];
+  /** Конспект: розділи зі списками «термін — пояснення — приклад». */
+  notes?: Note[];
   /** Ключові формули теми. */
   formulas: { name: string; tex: string }[];
   prototypes: Prototype[];
   /** Лайфхаки теми: як порахувати швидше і з меншим ризиком помилки. */
   tricks?: Trick[];
+};
+
+/** Розділ конспекту, напр. «Ознаки подільності». */
+export type Note = {
+  title: Rich;
+  items: { term: Rich; text: Rich; example?: Rich }[];
 };
 
 /** Прийом швидкого рахунку або міркування. */

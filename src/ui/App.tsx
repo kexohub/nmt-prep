@@ -4,7 +4,8 @@ import type { Topic } from '../engine/types';
 import { Exam } from './Exam';
 import { Practice } from './Practice';
 import { coverage, isMastered, loadProgress } from './progress';
-import { Formula, Rich } from './Rich';
+import { Notes } from './Notes';
+import { Formula } from './Rich';
 import { TrickList } from './Tricks';
 
 type View = { name: 'home' } | { name: 'exam' } | { name: 'topic'; id: string } | { name: 'practice'; id: string };
@@ -93,9 +94,7 @@ function TopicPage({ topic }: { topic: Topic }) {
       <h1>{topic.number}. {topic.title}</h1>
       <section className="card">
         <h2>Коротко</h2>
-        {topic.summary.map((s, i) => (
-          <p key={i}><Rich text={s} /></p>
-        ))}
+        <Notes notes={topic.notes ?? []} />
       </section>
       <section className="card">
         <h2>Формули</h2>
