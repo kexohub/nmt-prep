@@ -162,7 +162,7 @@ export function Practice({ topic }: { topic: Topic }) {
         <section className="card review">
           <h2>Розберімося разом</h2>
           <p>
-            Твоя відповідь: <b className="bad">{phase.given}</b>. Правильна: <b className="ok"><Rich text={correctText} /></b>.
+            Твоя відповідь: <b className="bad">{task.kind === 'single_choice' ? <Rich text={phase.given} /> : phase.given}</b>. Правильна: <b className="ok"><Rich text={correctText} /></b>.
           </p>
 
           <h3>Правило</h3>
