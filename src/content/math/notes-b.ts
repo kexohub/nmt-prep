@@ -26,15 +26,16 @@ export const NOTES_B: Record<string, Note[]> = {
     {
       title: 'Загальні формули',
       items: [
-        { term: '$\\sin x = a$', text: '$x = (-1)^n \\arcsin a + \\pi n$, $|a| \\le 1$', example: '$\\sin x = \\dfrac{1}{2}$: $x = (-1)^n \\dfrac{\\pi}{6} + \\pi n$' },
-        { term: '$\\cos x = a$', text: '$x = \\pm \\arccos a + 2\\pi n$, $|a| \\le 1$', example: '$\\cos x = \\dfrac{1}{2}$: $x = \\pm \\dfrac{\\pi}{3} + 2\\pi n$' },
+        { term: '$\\sin x = a$', text: '$x = (-1)^n \\arcsin a + \\pi n$, $|a| \\le 1$', example: '$\\sin x = \\dfrac{1}{2}$: $x = (-1)^n \\dfrac{\\pi}{6} + \\pi n$. На колі пряма $y = \\dfrac{1}{2}$ перетинає його у двох точках: $\\dfrac{\\pi}{6}$ і $\\dfrac{5\\pi}{6}$', figure: F.sinEq },
+        { term: '$\\cos x = a$', text: '$x = \\pm \\arccos a + 2\\pi n$, $|a| \\le 1$', example: '$\\cos x = \\dfrac{1}{2}$: $x = \\pm \\dfrac{\\pi}{3} + 2\\pi n$. Пряма $x = \\dfrac{1}{2}$ дає дві точки: $\\dfrac{\\pi}{3}$ і $-\\dfrac{\\pi}{3}$', figure: F.cosEq },
         { term: '$\\operatorname{tg} x = a$', text: '$x = \\operatorname{arctg} a + \\pi n$, $a$ — будь-яке', example: '$\\operatorname{tg} x = 1$: $x = \\dfrac{\\pi}{4} + \\pi n$' },
-        { term: '$|a| > 1$', text: 'для синуса і косинуса розв\'язків немає', example: '$\\sin x = 2$: коренів немає' },
+        { term: '$|a| > 1$', text: 'для синуса і косинуса розв\'язків немає', example: '$\\sin x = 2$: коренів немає, пряма не перетинає коло', figure: F.noRoots },
         { term: '$n$', text: 'будь-яке ціле число, бо функції періодичні' },
       ],
     },
     {
       title: 'Частинні випадки (напам\'ять)',
+      figure: F.specialPoints,
       items: [
         { term: '$\\sin x = 0$', text: '$x = \\pi n$' },
         { term: '$\\sin x = 1$', text: '$x = \\dfrac{\\pi}{2} + 2\\pi n$' },
@@ -194,7 +195,7 @@ export const NOTES_B: Record<string, Note[]> = {
       title: 'Зміст похідної',
       items: [
         { term: 'Що це', text: 'швидкість зміни функції в точці' },
-        { term: 'Геометрично', text: '$f\'(x_0)$ — кутовий коефіцієнт дотичної', example: 'дотична $y = 3x - 2$ у точці $x_0$: $f\'(x_0) = 3$' },
+        { term: 'Геометрично', text: '$f\'(x_0)$ — кутовий коефіцієнт дотичної: $f\'(x_0) = \\operatorname{tg}\\alpha = \\dfrac{\\Delta y}{\\Delta x}$', example: 'дотична до $y = x^2$ у точці $x_0 = 1$ — пряма $y = 2x - 1$, тому $f\'(1) = 2$', figure: F.tangent },
         { term: 'Фізично', text: '$s\'(t)$ — швидкість, $s\'\'(t)$ — прискорення', example: '$s = t^2$: $v(3) = 2 \\cdot 3 = 6$' },
       ],
     },
