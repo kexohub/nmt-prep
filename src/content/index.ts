@@ -40,6 +40,7 @@ import { NOTES_C } from './math/notes-c';
 import { EXTRA_A } from './math/extra-a';
 import { EXTRA_B } from './math/extra-b';
 import { EXTRA_C } from './math/extra-c';
+import { EXTRA_D } from './math/extra-d';
 import { TRICKS } from './math/tricks';
 
 /** Усі 35 тем математики (програма ЗНО/НМТ). ready = є прототипи. */
@@ -91,6 +92,8 @@ for (const t of MATH_TOPICS) {
   if (t.topic && EXTRA_B[t.topic.id]) for (const p of EXTRA_B[t.topic.id]) if (!t.topic.prototypes.includes(p)) t.topic.prototypes.push(p);
   // Нові типи за зразком справжніх НМТ 2022–2025.
   if (t.topic && EXTRA_C[t.topic.id]) for (const p of EXTRA_C[t.topic.id]) if (!t.topic.prototypes.includes(p)) t.topic.prototypes.push(p);
+  // Підсилення тем з найменшою кількістю типів.
+  if (t.topic && EXTRA_D[t.topic.id]) for (const p of EXTRA_D[t.topic.id]) if (!t.topic.prototypes.includes(p)) t.topic.prototypes.push(p);
 }
 
 export const READY_TOPICS: Topic[] = MATH_TOPICS.flatMap((t) => (t.topic ? [t.topic] : []));
