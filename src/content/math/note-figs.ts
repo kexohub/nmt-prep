@@ -151,6 +151,81 @@ export const logPair: Figure = plot({
     { at: [8, -3], s: 'log₀,₅x', push: [0, -1], small: true },
   ],
 });
+// Тема 8. Логарифм як показник степеня: точки графіка y = log₂x.
+export const logRead: Figure = plot({
+  x: [-1, 9],
+  y: [-3, 4],
+  curves: [{ f: Math.log2, from: 0.05, to: 9 }],
+  marks: [
+    { at: [1, 0], label: '(1; 0)', push: [1, -1] },
+    { at: [2, 1], label: '(2; 1)', push: [-0.6, 1], guides: true },
+    { at: [4, 2], label: '(4; 2)', push: [-0.6, 1], guides: true },
+    { at: [8, 3], label: '(8; 3)', push: [-0.6, 1], guides: true },
+  ],
+  texts: [{ at: [6, 1.2], s: 'y = log₂x', push: [0, 0], small: true }],
+});
+// Тема 20. Логарифмічна функція окремо для a > 1 і 0 < a < 1; обернена до показникової.
+export const logUp: Figure = plot({
+  x: [-1, 8],
+  y: [-3, 3],
+  curves: [{ f: Math.log2, from: 0.05, to: 8 }],
+  marks: [{ at: [1, 0], label: '(1; 0)', push: [1, -1] }, { at: [2, 1], label: '(2; 1)', push: [-0.6, 1] }],
+  texts: [{ at: [7.5, 2.9], s: 'y = log₂x', push: [0, 1], small: true }, { at: [0, -2.6], s: 'x > 0', push: [1, 0], small: true }],
+});
+export const logDown: Figure = plot({
+  x: [-1, 8],
+  y: [-3, 3],
+  curves: [{ f: (x) => -Math.log2(x), from: 0.05, to: 8 }],
+  marks: [{ at: [1, 0], label: '(1; 0)', push: [1, 1] }, { at: [2, -1], label: '(2; −1)', push: [0.6, -1] }],
+  texts: [{ at: [7.5, -2.9], s: 'y = log₀,₅x', push: [0, -1], small: true }, { at: [4.5, 1.6], s: 'x > 0', push: [0, 0], small: true }],
+});
+export const logInverse: Figure = plot({
+  x: [-3, 5],
+  y: [-3, 5],
+  curves: [
+    { f: e2, from: -3, to: 2.3 },
+    { f: Math.log2, from: 0.05, to: 5 },
+    { f: (x) => x, from: -3, to: 5, dash: true, bold: false },
+  ],
+  marks: [{ at: [0, 1] }, { at: [1, 0] }, { at: [1, 2], label: '(1; 2)', push: [-1, 0] }, { at: [2, 1], label: '(2; 1)', push: [1, -1] }],
+  texts: [
+    { at: [2.3, 4.9], s: 'y = 2ˣ', push: [-1, 0], small: true },
+    { at: [5, 2.3], s: 'y = log₂x', push: [0, 1], small: true },
+    { at: [-2.6, -2.6], s: 'y = x', push: [1, 0], small: true },
+  ],
+});
+// Тема 13. Логарифмічні нерівності на графіку: потрібна частина графіка — жирна.
+export const logIneqUp: Figure = plot({
+  x: [-1, 11],
+  y: [-2, 4],
+  curves: [{ f: Math.log2, from: 0.05, to: 8, bold: false }, { f: Math.log2, from: 8, to: 11 }],
+  hlines: [3],
+  yticks: [3],
+  marks: [{ at: [8, 3], open: true, guides: 'x' }],
+  polys: [{ pts: [[8, 0], [11, 0]] }],
+  xticks: [8],
+  texts: [{ at: [3, 1.6], s: 'y = log₂x', push: [-1, 1], small: true }],
+});
+export const logIneqDown: Figure = plot({
+  x: [-1, 4],
+  y: [-2, 4],
+  curves: [{ f: (x) => -Math.log2(x), from: 0.06, to: 0.5 }, { f: (x) => -Math.log2(x), from: 0.5, to: 4, bold: false }],
+  hlines: [1],
+  marks: [{ at: [0.5, 1], open: true, guides: 'x' }, { at: [0, 0], open: true }],
+  polys: [{ pts: [[0, 0], [0.5, 0]] }],
+  texts: [{ at: [0.5, 0], s: '0,5', push: [0, -1.2], small: true }, { at: [3, -1.6], s: 'y = log₀,₅x', push: [0, -1], small: true }],
+});
+// Тема 12. Показникова нерівність з основою між 0 і 1: знак змінюється.
+export const expIneqDown: Figure = plot({
+  x: [-3, 4],
+  y: [-1, 8],
+  curves: [{ f: (x) => 0.5 ** x, from: -3, to: 2 }, { f: (x) => 0.5 ** x, from: 2, to: 4, bold: false }],
+  hlines: [0.25],
+  marks: [{ at: [2, 0.25], open: true, guides: 'x' }],
+  polys: [{ pts: [[-3, 0], [2, 0]] }],
+  xticks: [2],
+  texts: [{ at: [-2.6, 6], s: 'y = 0,5ˣ', push: [1, 0], small: true }, { at: [-0.3, 0.25], s: '0,25', push: [-1, 1], small: true }],
+});
 export const sine: Figure = plot({
   x: [-7, 7],
   y: [-1.6, 1.6],

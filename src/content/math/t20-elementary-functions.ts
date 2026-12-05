@@ -5,6 +5,23 @@ import { M, poly, pt } from './tex';
 
 const fmt = (x: number) => n(x).replace('-', '−');
 
+/** Графік логарифма існує лише по один бік від прямої x = b — це і є область визначення. */
+function logDomainFig(base: string, b: number, rev: boolean) {
+  const a = base === '\\lg' ? 10 : base === '\\log_{0{,}5}' ? 0.5 : Number(base.match(/\d+/)![0]);
+  const f = (x: number) => Math.log(rev ? b - x : x - b) / Math.log(a);
+  const [from, to] = rev ? [b - 8, b - 1e-3] : [b + 1e-3, b + 8];
+  return plot({
+    x: rev ? [b - 8, b + 3] : [b - 3, b + 8],
+    y: [-3, 3],
+    sketch: true,
+    curves: [{ f, from, to }],
+    vlines: b === 0 ? [] : [b],
+    marks: [{ at: [b, 0], open: true }],
+    polys: [{ pts: rev ? [[b - 8, 0], [b, 0]] : [[b, 0], [b + 8, 0]] }],
+    texts: [{ at: [b, 3], s: `x = ${fmt(b)}`, push: [rev ? 1 : -1, 0], small: true }],
+  });
+}
+
 const logDomain: Prototype = {
   id: 'm20-log-domain',
   topic: 'm20',
@@ -30,6 +47,7 @@ const logDomain: Prototype = {
         M('(-\\infty;\\ +\\infty)'),
       ],
       steps: [`$${inner} > 0$, тобто $x ${rev ? '<' : '>'} ${b}$.`, `$D(y) = ${ans}$.`],
+      solutionFigure: logDomainFig(base, b, rev),
     };
   },
 };

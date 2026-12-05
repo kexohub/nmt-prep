@@ -179,7 +179,7 @@ export const NOTES_A: Record<string, Note[]> = {
     {
       title: 'Логарифм',
       items: [
-        { term: '$\\log_a b$', text: 'показник степеня, до якого треба піднести $a$, щоб отримати $b$', example: '$\\log_2 8 = 3$, бо $2^3 = 8$' },
+        { term: '$\\log_a b$', text: 'показник степеня, до якого треба піднести $a$, щоб отримати $b$', example: '$\\log_2 8 = 3$, бо $2^3 = 8$. На графіку $y = \\log_2 x$ це точка $(8;\\ 3)$', figure: F.logRead },
         { term: 'Умови', text: 'основа $a > 0$, $a \\ne 1$; число під логарифмом $b > 0$' },
         { term: '$\\lg b$', text: 'логарифм з основою 10', example: '$\\lg 1000 = 3$' },
         { term: '$\\ln b$', text: 'логарифм з основою $e \\approx 2{,}7$' },
@@ -276,7 +276,7 @@ export const NOTES_A: Record<string, Note[]> = {
       title: 'Показникові нерівності',
       items: [
         { term: 'Основа $a > 1$', text: 'знак нерівності зберігається', example: '$2^x > 8$: $x > 3$', figure: F.expIneq },
-        { term: 'Основа $0 < a < 1$', text: 'знак змінюється на протилежний', example: '$0{,}5^x > 0{,}25$: $x < 2$' },
+        { term: 'Основа $0 < a < 1$', text: 'знак змінюється на протилежний', example: '$0{,}5^x > 0{,}25$: $x < 2$', figure: F.expIneqDown },
       ],
     },
   ],
