@@ -38,6 +38,7 @@ import { NOTES_A } from './math/notes-a';
 import { NOTES_B } from './math/notes-b';
 import { NOTES_C } from './math/notes-c';
 import { EXTRA_A } from './math/extra-a';
+import { EXTRA_B } from './math/extra-b';
 import { TRICKS } from './math/tricks';
 
 /** Усі 35 тем математики (програма ЗНО/НМТ). ready = є прототипи. */
@@ -85,6 +86,8 @@ for (const t of MATH_TOPICS) {
   if (t.topic && NOTES[t.topic.id]) t.topic.notes = NOTES[t.topic.id];
   // Нові типи задач за зразком демоваріантів НМТ (додаються один раз).
   if (t.topic && EXTRA_A[t.topic.id]) for (const p of EXTRA_A[t.topic.id]) if (!t.topic.prototypes.includes(p)) t.topic.prototypes.push(p);
+  // Нові типи за зразком тестів ЗНО 2016–2021.
+  if (t.topic && EXTRA_B[t.topic.id]) for (const p of EXTRA_B[t.topic.id]) if (!t.topic.prototypes.includes(p)) t.topic.prototypes.push(p);
 }
 
 export const READY_TOPICS: Topic[] = MATH_TOPICS.flatMap((t) => (t.topic ? [t.topic] : []));
