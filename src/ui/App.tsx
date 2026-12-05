@@ -5,6 +5,8 @@ import { Exam } from './Exam';
 import { Practice } from './Practice';
 import { coverage, isMastered, loadProgress } from './progress';
 import { Notes } from './Notes';
+import { PastTasks } from './PastTasks';
+import { PAST_SOURCE, pastFor } from '../content/math/past';
 import { ResetProgress } from './Reset';
 import { Formula } from './Rich';
 import { TrickList } from './Tricks';
@@ -114,6 +116,15 @@ function TopicPage({ topic }: { topic: Topic }) {
         <section className="card">
           <h2>Лайфхаки: як рахувати швидше</h2>
           <TrickList tricks={topic.tricks} />
+        </section>
+      )}
+      {pastFor(topic.id).length > 0 && (
+        <section className="card">
+          <h2>Завдання з НМТ минулих років</h2>
+          <p className="muted small">
+            Справжні завдання з офіційних тестів (© УЦОЯО, <a href={PAST_SOURCE} target="_blank" rel="noreferrer">архів завдань</a>). Спробуй розв'язати сам, потім відкрий розв'язок.
+          </p>
+          <PastTasks tasks={pastFor(topic.id)} />
         </section>
       )}
       <a className="btn primary big" href={`#/practice/${topic.id}`}>Тренуватися</a>

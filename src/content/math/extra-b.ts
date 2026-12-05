@@ -369,13 +369,13 @@ const sumProduct: Prototype = {
 
 // Тема 25. Стовпчаста діаграма.
 const DAYS = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
-function barChart(vals: number[], step: number): Figure {
+export function barChart(vals: number[], step: number, names: string[] = DAYS): Figure {
   const top = Math.max(...vals) / step + 1;
   const items: (FigItem | FigItem[])[] = [];
   for (let j = 1; j <= top; j++) items.push(seg([0, j], [vals.length * 1.2 + 0.2, j], { dash: true }), label([0, j], String(j * step), [-1, 0], true));
   vals.forEach((v, i) => {
     const x0 = 0.4 + i * 1.2;
-    items.push({ t: 'line', pts: [[x0, 0], [x0 + 0.7, 0], [x0 + 0.7, v / step], [x0, v / step]], closed: true, fill: true }, label([x0 + 0.35, 0], DAYS[i], [0, -1], true));
+    items.push({ t: 'line', pts: [[x0, 0], [x0 + 0.7, 0], [x0 + 0.7, v / step], [x0, v / step]], closed: true, fill: true }, label([x0 + 0.35, 0], names[i], [0, -1], true));
   });
   items.push(seg([0, 0], [vals.length * 1.2 + 0.2, 0]), seg([0, 0], [0, top + 0.3]));
   return fig(...items);

@@ -2,7 +2,7 @@ import katex from 'katex';
 import { useMemo } from 'react';
 import { numberDots } from './text';
 
-/** Показує текст із формулами між $...$ (KaTeX). Перенос рядка — \n. */
+/** Показує текст із формулами між $...$ (KaTeX). Перенос рядка — \n, **жирний** текст. */
 export function Rich({ text, block = false }: { text: string; block?: boolean }) {
   const html = useMemo(() => {
     const parts = numberDots(text).split(/(\$[^$]+\$)/g);
@@ -17,7 +17,7 @@ export function Rich({ text, block = false }: { text: string; block?: boolean })
         out.push(punct ? `<span class="nobr">${math}${esc(punct)}</span>` : math);
       } else {
         // «км/год» не розриваємо на «км/» і «год».
-        out.push(esc(part).replace(/\//g, '/\u2060').replace(/\n/g, '<br>'));
+        out.push(esc(part).replace(/\//g, '/\u2060').replace(/\n/g, '<br>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>'));
       }
     }
     return out.join('');

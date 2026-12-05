@@ -100,14 +100,15 @@ export function plot(o: PlotOpts): Figure {
     items.push({ t: 'dot', at, open: m.open });
     if (m.label) items.push({ t: 'text', at, s: m.label, push: m.push ?? [1, 1] });
   }
+  // На клітинках поділку «1» підписує сама сітка.
   for (const v of o.xticks ?? []) {
-    if (v === 0) continue;
+    if (v === 0 || (grid && v === 1)) continue;
     // Підпис — з того боку осі, де немає пунктиру до точки; біля вертикальної прямої — трохи праворуч.
     const below = (o.marks ?? []).some((m) => m.guides && m.at[0] === v && m.at[1] < 0);
     const side = o.vlines?.includes(v) ? 0.6 : 0;
     items.push({ t: 'text', at: T([v, 0]), s: n(v), push: [side, below ? 1 : -1], small: true });
   }
-  for (const v of o.yticks ?? []) if (v !== 0) items.push({ t: 'text', at: T([0, v]), s: n(v), push: [-1, 0], small: true });
+  for (const v of o.yticks ?? []) if (v !== 0 && !(grid && v === 1)) items.push({ t: 'text', at: T([0, v]), s: n(v), push: [-1, 0], small: true });
   for (const t of o.texts ?? []) items.push({ t: 'text', at: T(t.at), s: t.s, push: t.push, small: t.small, off: t.off });
 
   return { items, grid: grid ? { x: [x0, x1], y: [y0, y1] } : undefined, big: true };
