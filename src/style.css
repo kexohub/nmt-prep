@@ -226,3 +226,12 @@ h3 { font-size: 1rem; margin: 20px 0 6px; }
 .reset { margin-top: 24px; }
 .reset-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .btn.danger { background: var(--bad); color: #fff; padding: 10px 16px; font-weight: 600; }
+
+.past { display: grid; gap: 8px; }
+.past-task { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.past-task summary { cursor: pointer; }
+.past-task[open] summary { margin-bottom: 8px; }
+.past-result { border-radius: 10px; padding: 8px 12px; background: var(--accent-soft); }
+.past-result.good { background: var(--good-soft); }
+.past-result.bad { background: var(--bad-soft); }
+.past-result p { margin: 4px 0; }
