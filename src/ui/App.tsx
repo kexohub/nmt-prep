@@ -5,6 +5,7 @@ import { Exam } from './Exam';
 import { Practice } from './Practice';
 import { coverage, isMastered, loadProgress } from './progress';
 import { Notes } from './Notes';
+import { ResetProgress } from './Reset';
 import { Formula } from './Rich';
 import { TrickList } from './Tricks';
 
@@ -49,6 +50,7 @@ export function App() {
 }
 
 function Home() {
+  const [, bump] = useState(0);
   return (
     <>
       <a className="card exam-card" href="#/exam">
@@ -83,6 +85,7 @@ function Home() {
           );
         })}
       </ol>
+      <ResetProgress onDone={() => bump((n) => n + 1)} />
     </>
   );
 }

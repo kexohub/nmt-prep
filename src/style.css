@@ -222,3 +222,7 @@ h3 { font-size: 1rem; margin: 20px 0 6px; }
 .spin .turn-head { fill: var(--muted); }
 .spin .radius { stroke: var(--text); stroke-width: 1.6; }
 .spin-hint { font-size: 0.8rem; }
+
+.reset { margin-top: 24px; }
+.reset-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn.danger { background: var(--bad); color: #fff; padding: 10px 16px; font-weight: 600; }
