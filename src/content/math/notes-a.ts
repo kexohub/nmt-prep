@@ -202,7 +202,7 @@ export const NOTES_A: Record<string, Note[]> = {
       title: 'Кути',
       items: [
         { term: 'Радіани', text: '$180^\\circ = \\pi$', example: '$90^\\circ = \\dfrac{\\pi}{2}$, $60^\\circ = \\dfrac{\\pi}{3}$' },
-        { term: 'Одиничне коло', text: '$\\cos\\alpha$ — абсциса ($x$) точки, $\\sin\\alpha$ — ордината ($y$)' },
+        { term: 'Одиничне коло', text: 'коло радіуса 1 з центром у початку координат; $\\cos\\alpha$ — абсциса ($x$) точки, $\\sin\\alpha$ — ордината ($y$)', example: '$\\alpha = 60^\\circ$ (на малюнку): $P\\left(\\dfrac{1}{2};\\ \\dfrac{\\sqrt{3}}{2}\\right)$', figure: F.unitPoint },
         { term: 'Тангенс', text: '$\\operatorname{tg}\\alpha = \\dfrac{\\sin\\alpha}{\\cos\\alpha}$', example: '$\\operatorname{tg} 45^\\circ = 1$' },
       ],
     },

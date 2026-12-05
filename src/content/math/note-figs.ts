@@ -1,4 +1,4 @@
-import type { Figure, P } from '../../engine/figure';
+import type { FigItem, Figure, P } from '../../engine/figure';
 import { plot } from './graphs';
 import { numLine } from './numline';
 
@@ -239,6 +239,103 @@ export const sine: Figure = plot({
     { at: [-Math.PI, 0], s: '−π', push: [-0.4, -1], small: true },
   ],
 });
+
+// Тема 9 і 14. Одиничне коло: cos — абсциса, sin — ордината; рівняння sin x = a і cos x = a.
+const R3 = Math.sqrt(3) / 2;
+const circleBase = (): FigItem[] => [
+  { t: 'arrow', a: [-1.3, 0], b: [1.35, 0], axis: true },
+  { t: 'arrow', a: [0, -1.3], b: [0, 1.35], axis: true },
+  { t: 'circle', c: [0, 0], r: 1 },
+  { t: 'text', at: [1.35, 0], s: 'x', push: [0.3, -1], small: true },
+  { t: 'text', at: [0, 1.35], s: 'y', push: [1, -0.3], small: true },
+  { t: 'text', at: [0, 0], s: '0', push: [-1, -1], small: true },
+];
+export const unitPoint: Figure = {
+  big: true,
+  items: [
+    ...circleBase(),
+    { t: 'line', pts: [[0, 0], [0.5, R3]] },
+    { t: 'line', pts: [[0.5, R3], [0.5, 0]], dash: true },
+    { t: 'line', pts: [[0.5, R3], [0, R3]], dash: true },
+    { t: 'line', pts: [[0, 0], [0.5, 0]], bold: true },
+    { t: 'line', pts: [[0, 0], [0, R3]], bold: true },
+    { t: 'angle', v: [0, 0], a: [1, 0], b: [0.5, R3], size: 0.3 },
+    { t: 'text', at: [0.3, 0.12], s: 'α', small: true },
+    { t: 'dot', at: [0.5, R3] },
+    { t: 'text', at: [0.5, R3], s: 'P', push: [1, 1] },
+    { t: 'text', at: [0.25, 0], s: 'cos 60°', push: [0, -1], small: true },
+    { t: 'text', at: [0, R3 / 2], s: 'sin 60°', push: [-1, 0], small: true },
+    { t: 'text', at: [1, 0], s: '1', push: [1, 1], small: true },
+  ],
+};
+export const sinEq: Figure = {
+  big: true,
+  items: [
+    ...circleBase(),
+    { t: 'line', pts: [[-1.3, 0.5], [1.3, 0.5]], dash: true },
+    { t: 'line', pts: [[0, 0], [R3, 0.5]] },
+    { t: 'line', pts: [[0, 0], [-R3, 0.5]] },
+    { t: 'dot', at: [R3, 0.5] },
+    { t: 'dot', at: [-R3, 0.5] },
+    { t: 'text', at: [R3, 0.5], s: 'π/6', push: [1, 1] },
+    { t: 'text', at: [-R3, 0.5], s: '5π/6', push: [-1, 1] },
+    { t: 'text', at: [1.3, 0.5], s: 'y = ½', push: [0, -1], small: true },
+  ],
+};
+export const cosEq: Figure = {
+  big: true,
+  items: [
+    ...circleBase(),
+    { t: 'line', pts: [[0.5, -1.3], [0.5, 1.3]], dash: true },
+    { t: 'line', pts: [[0, 0], [0.5, R3]] },
+    { t: 'line', pts: [[0, 0], [0.5, -R3]] },
+    { t: 'dot', at: [0.5, R3] },
+    { t: 'dot', at: [0.5, -R3] },
+    { t: 'text', at: [0.5, R3], s: 'π/3', push: [1, 1] },
+    { t: 'text', at: [0.5, -R3], s: '−π/3', push: [1, -1] },
+    { t: 'text', at: [0.5, 1.3], s: 'x = ½', push: [1, 0], small: true },
+  ],
+};
+export const noRoots: Figure = {
+  big: true,
+  items: [
+    ...circleBase(),
+    { t: 'line', pts: [[-1.3, 1.2], [1.3, 1.2]], dash: true },
+    { t: 'text', at: [1.3, 1.2], s: 'y = a > 1', push: [0, 1], small: true },
+    { t: 'text', at: [-1, 0], s: '−1', push: [-1, -1], small: true },
+    { t: 'text', at: [1, 0], s: '1', push: [1, -1], small: true },
+  ],
+};
+export const specialPoints: Figure = {
+  big: true,
+  items: [
+    ...circleBase(),
+    { t: 'dot', at: [1, 0] },
+    { t: 'dot', at: [0, 1] },
+    { t: 'dot', at: [-1, 0] },
+    { t: 'dot', at: [0, -1] },
+    { t: 'text', at: [1, 0], s: '0', push: [1, 1] },
+    { t: 'text', at: [0, 1], s: 'π/2', push: [1, 1] },
+    { t: 'text', at: [-1, 0], s: 'π', push: [-1, 1] },
+    { t: 'text', at: [0, -1], s: '−π/2', push: [1, -1] },
+  ],
+};
+
+// Тема 21. Дотична до y = x² у точці x₀ = 1: y = 2x − 1, кутовий коефіцієнт 2 = tg α.
+const tangentBase = plot({
+  x: [-1, 4],
+  y: [-2, 5],
+  curves: [{ f: (x) => x * x, from: -1, to: 2.3 }, { f: (x) => 2 * x - 1, from: -0.5, to: 3, bold: false }],
+  marks: [{ at: [1, 1], guides: true }],
+  polys: [{ pts: [[1, 1], [2, 1], [2, 3]], bold: false, dash: true }],
+  texts: [
+    { at: [2.2, 4.84], s: 'y = x²', push: [-1, 0], small: true },
+    { at: [0.2, -1.6], s: 'y = 2x − 1', push: [1, 0], small: true },
+    { at: [2, 2], s: 'Δy = 2', push: [1, 0], small: true },
+    { at: [1.5, 1], s: 'Δx = 1', push: [0.4, -1], small: true },
+  ],
+});
+export const tangent: Figure = { ...tangentBase, items: [...tangentBase.items, { t: 'angle', v: [0.5, 0], a: [2, 0], b: [1.5, 2], size: 0.9 }, { t: 'text', at: [1.4, 0.3], s: 'α', small: true }] };
 
 // Тема 22. Похідна.
 const g = (x: number) => x * x - 4 * x;
