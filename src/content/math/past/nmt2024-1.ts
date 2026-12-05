@@ -180,7 +180,7 @@ export const NMT2024_1: PastTask[] = [
     steps: [
       'Трикутник $ABK$: $AK = d\\cos\\alpha$ (прилеглий катет), $AB = d\\sin\\alpha$.',
       '$CD = AB = d\\sin\\alpha$. Трикутник $KDC$: $KD = CD \\cdot \\operatorname{tg}\\beta = d\\sin\\alpha\\operatorname{tg}\\beta$.',
-      '$AD = AK + KD = d(\\cos\\alpha + \\sin\\alpha\\operatorname{tg}\\beta)$.',
+      '$AD = AK + KD =$ $d(\\cos\\alpha + \\sin\\alpha\\operatorname{tg}\\beta)$.',
     ],
   },
   {
