@@ -1,5 +1,6 @@
 import { num } from '../../engine/format';
 import type { Prototype, Topic } from '../../engine/types';
+import { plot } from './graphs';
 import { M, poly } from './tex';
 
 const log = (a: number) => (a === 10 ? '\\lg' : `\\log_{${a}}`);
@@ -91,6 +92,30 @@ const sumLogs: Prototype = {
   },
 };
 
+/** Графік y = logₐ(x + b) і пряма y = c: жирна частина графіка і проміжок на осі Ox — відповідь. */
+export function logIneqFig(a: number, b: number, c: number, less: boolean) {
+  const f = (x: number) => Math.log(x + b) / Math.log(a);
+  const [lo, hi] = [-b, a ** c - b];
+  const end = hi + Math.max(3, (hi - lo) * 0.3);
+  const e = 1e-3;
+  return plot({
+    x: [lo - 3, end],
+    y: [-2, c + 1],
+    sketch: true,
+    curves: [
+      { f, from: lo + e, to: hi, bold: less },
+      { f, from: hi, to: end, bold: !less },
+    ],
+    vlines: lo === 0 ? [] : [lo],
+    hlines: [c],
+    yticks: [c],
+    marks: [{ at: [hi, c], open: true, guides: 'x' }, ...(less ? [{ at: [lo, 0] as [number, number], open: true }] : [])],
+    polys: [{ pts: less ? [[lo, 0], [hi, 0]] : [[hi, 0], [end, 0]] }],
+    xticks: [hi],
+    texts: lo === 0 ? [] : [{ at: [lo, c + 1], s: `x = ${String(lo).replace('-', '−')}`, push: [lo < 0 ? -1 : 1, 0], small: true }],
+  });
+}
+
 const logInequality: Prototype = {
   id: 'm13-inequality',
   topic: 'm13',
@@ -118,6 +143,7 @@ const logInequality: Prototype = {
         `Основа $${a} > 1$, знак зберігається: $${arg} ${less ? '<' : '>'} ${a}^{${c}} = ${T}$, тобто $x ${less ? '<' : '>'} ${hi}$.`,
         `З урахуванням ОДЗ: $${ans}$.`,
       ],
+      solutionFigure: logIneqFig(a, b, c, less),
     };
   },
 };
