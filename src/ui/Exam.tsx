@@ -291,12 +291,12 @@ function Results({ exam, state, onRestart }: { exam: ExamQuestion[]; state: Exam
       <section className={total >= PASS_POINTS ? 'card good score' : 'card review score'}>
         <p className="big-num">{total} <span className="muted">з {EXAM_MAX} балів</span></p>
         {scaled !== null ? (
-          <p>За шкалою 100–200: <b>≈ {scaled}</b>. Поріг «склав» подолано!</p>
+          <p>За шкалою 100–200: <b>{scaled}</b>. Поріг «склав» подолано!</p>
         ) : (
           <p>Поки що нижче порогу ({PASS_POINTS} балів). Нічого страшного: нижче є теми, з яких варто почати.</p>
         )}
         <p className="muted small">
-          Час: {minutes} хв. Шкала орієнтовна, за зразком таблиць попередніх років; офіційну таблицю переведення УЦОЯО публікує після кожного тесту.
+          Час: {minutes} хв. Бал 100–200 пораховано за офіційною таблицею переведення (Порядок прийому 2026, додаток 5).
         </p>
       </section>
 

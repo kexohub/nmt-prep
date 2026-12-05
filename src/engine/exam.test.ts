@@ -59,4 +59,9 @@ describe('пробний НМТ', () => {
     expect(toScale(5)).toBe(100);
     for (let p = 6; p <= 32; p++) expect(toScale(p)!).toBeGreaterThan(toScale(p - 1)!);
   });
+
+  it('шкала збігається з офіційною таблицею 2026 року', () => {
+    const official = [100, 108, 115, 123, 131, 134, 137, 140, 143, 145, 147, 148, 149, 150, 151, 152, 155, 159, 163, 167, 170, 173, 176, 180, 184, 189, 194, 200];
+    official.forEach((v, i) => expect(toScale(i + 5)).toBe(v));
+  });
 });
