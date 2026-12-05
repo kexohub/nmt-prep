@@ -37,6 +37,8 @@ export type PlotOpts = {
   texts?: { at: P; s: string; push?: P; small?: boolean; off?: number }[];
   /** Схематичний малюнок без клітинок (коли числа великі). */
   sketch?: boolean;
+  /** Для схематичного малюнка: тонка сітка з кроком [dx, dy], щоб значення зчитувалися, як на НМТ. */
+  gridlines?: [number, number];
 };
 
 /**
@@ -54,6 +56,12 @@ export function plot(o: PlotOpts): Figure {
   const T = (p: P): P => [p[0] * sx, p[1] * sy];
   const items: FigItem[] = [];
 
+  if (!grid && o.gridlines) {
+    const [dx, dy] = o.gridlines;
+    const [gx0, gx1, gy0, gy1] = [o.x[0], o.x[1], o.y[0], o.y[1]];
+    for (let v = Math.ceil(gx0 / dx) * dx; v <= gx1 + 1e-9; v += dx) items.push({ t: 'line', pts: [T([v, gy0]), T([v, gy1])], faint: true });
+    for (let v = Math.ceil(gy0 / dy) * dy; v <= gy1 + 1e-9; v += dy) items.push({ t: 'line', pts: [T([gx0, v]), T([gx1, v])], faint: true });
+  }
   for (const a of o.areas ?? []) items.push(o.hatch ? { t: 'line', pts: a.map(T), closed: true, hatch: 1 } : { t: 'line', pts: a.map(T), closed: true, area: true });
 
   if (!grid) {

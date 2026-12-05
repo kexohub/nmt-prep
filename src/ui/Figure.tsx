@@ -67,7 +67,8 @@ export function render(fig: Fig): string {
     switch (it.t) {
       case 'line': {
         const d = it.pts.map((p, i) => `${i ? 'L' : 'M'}${f(S(p)[0])} ${f(S(p)[1])}`).join(' ') + (it.closed ? ' Z' : '');
-        if (it.hatch) out.push(`<path d="${d}" class="hatch" fill="url(#${id}h${it.hatch})"/>`);
+        if (it.faint) out.push(`<path d="${d}" class="grid"/>`);
+        else if (it.hatch) out.push(`<path d="${d}" class="hatch" fill="url(#${id}h${it.hatch})"/>`);
         else out.push(`<path d="${d}" class="${it.area ? 'shape area' : it.fill ? 'shape fill' : 'shape'}${it.bold ? ' bold' : ''}"${dash(it.dash)}/>`);
         break;
       }
