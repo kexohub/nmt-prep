@@ -63,3 +63,14 @@ export function nextPrototype(topic: Topic, p: TopicProgress, avoid?: string) {
   }));
   return scored.reduce((best, c) => (c.s > best.s ? c : best)).x;
 }
+
+/** Стирає весь прогрес на пристрої: теми і незавершений пробний НМТ (усі ключі nmt-prep:). */
+export function resetAll() {
+  try {
+    const keys: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i) ?? '');
+    for (const k of keys) if (k.startsWith('nmt-prep:')) localStorage.removeItem(k);
+  } catch {
+    /* сховище недоступне — стирати нічого */
+  }
+}
