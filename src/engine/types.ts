@@ -118,6 +118,8 @@ export type PastTask = {
   topic: string;
   stem: Rich;
   figure?: Figure;
+  /** Кілька підписаних малюнків (графіки 1–3, прямокутники А–Д). */
+  figs?: { cap: string; fig: Figure }[];
   /** Вибір однієї відповіді: варіанти А–Д і номер правильного. */
   options?: Rich[];
   key?: number;

@@ -32,6 +32,13 @@ function PastOne({ t }: { t: PastTask }) {
     <div className="past-body">
       <p className="stem"><Rich text={t.stem} /></p>
       {t.figure && <Figure fig={t.figure} />}
+      {t.figs && (
+        <div className="past-figs">
+          {t.figs.map((f) => (
+            <figure key={f.cap}><figcaption>{f.cap}</figcaption><Figure fig={f.fig} /></figure>
+          ))}
+        </div>
+      )}
 
       {t.options && (
         <div className="options">
