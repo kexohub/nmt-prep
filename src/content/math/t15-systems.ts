@@ -4,6 +4,38 @@ import { M, poly } from './tex';
 const par = (x: number) => (x < 0 ? `(${x})` : `${x}`);
 const sys = (a: string, b: string) => `\\begin{cases} ${a} \\\\ ${b} \\end{cases}`;
 
+const gcd = (a: number, b: number): number => (b === 0 ? Math.abs(a) : gcd(b, a % b));
+const eq = (a: number, b: number, c: number) => `${poly([[a, 'x'], [b, 'y']])} = ${c}`;
+
+/**
+ * Метод додавання крок за кроком: зрівнюємо коефіцієнти при y, додаємо або віднімаємо рівняння,
+ * знаходимо x, потім підставляємо в перше рівняння і знаходимо y.
+ */
+export function eliminate(a1: number, b1: number, c1: number, a2: number, b2: number, c2: number, x: number, y: number): string[] {
+  const L = (Math.abs(b1) * Math.abs(b2)) / gcd(b1, b2);
+  const [k1, k2] = [L / Math.abs(b1), L / Math.abs(b2)];
+  const steps: string[] = [];
+  if (k1 !== 1 || k2 !== 1) {
+    const how = [k1 !== 1 ? `перше рівняння на $${k1}$` : '', k2 !== 1 ? `друге на $${k2}$` : ''].filter(Boolean).join(', ');
+    steps.push(`Зрівняємо коефіцієнти при $y$ — домножимо ${how}\n⇒ ${M(sys(eq(k1 * a1, k1 * b1, k1 * c1), eq(k2 * a2, k2 * b2, k2 * c2)))}`);
+  }
+  const add = Math.sign(b1) !== Math.sign(b2);
+  const D = add ? k1 * a1 + k2 * a2 : k1 * a1 - k2 * a2;
+  const R = add ? k1 * c1 + k2 * c2 : k1 * c1 - k2 * c2;
+  const res = D === 1 ? `$x = ${R}$` : `$${D === -1 ? '-' : D}x = ${R}$\n⇒ $x = ${x}$`;
+  steps.push(
+    add
+      ? `При $y$ протилежні коефіцієнти ⇒ додаємо рівняння, $y$ зникає\n⇒ ${res}.`
+      : `При $y$ однакові коефіцієнти ⇒ від першого рівняння віднімаємо друге, $y$ зникає\n⇒ ${res}.`,
+  );
+  const t = c1 - a1 * x;
+  // Захист від помилки в обчисленнях: кроки мають збігатися з відповіддю (перевіряють тести на 1000 варіантах).
+  if (R !== D * x || t !== b1 * y) throw new Error(`eliminate: ${D}x = ${R}, ${b1}y = ${t}`);
+  const sub = `$${a1 === 1 ? '' : `${a1} \\cdot `}${par(x)} ${b1 < 0 ? '-' : '+'} ${Math.abs(b1) === 1 ? '' : Math.abs(b1)}y = ${c1}$`;
+  steps.push(`Підставляємо $x = ${x}$ у перше рівняння\n⇒ ${sub}\n⇒ $${b1 === 1 ? '' : b1 === -1 ? '-' : b1}y = ${t}$${b1 === 1 ? '' : `\n⇒ $y = ${y}$`}.`);
+  return steps;
+}
+
 const linear: Prototype = {
   id: 'm15-linear',
   topic: 'm15',
@@ -25,11 +57,15 @@ const linear: Prototype = {
       const e1 = `${poly([[a1, 'x'], [b1, 'y']])} = ${a1 * x + b1 * y}`;
       const e2 = `${poly([[a2, 'x'], [b2, 'y']])} = ${a2 * x + b2 * y}`;
       const what = ask === 'sum' ? M('x_0 + y_0') : ask === 'product' ? M('x_0 \\cdot y_0') : M('x_0');
+      const [c1, c2] = [a1 * x + b1 * y, a2 * x + b2 * y];
       return {
         kind: 'short_answer',
         stem: `Розв'яжіть систему ${M(sys(e1, e2))} Якщо ${M('(x_0;\\ y_0)')} — її розв'язок, знайдіть ${what}.`,
         value: v,
-        steps: [`Розв'язок системи: $x = ${x}$, $y = ${y}$ (перевірка: $${a1} \\cdot ${par(x)} ${b1 < 0 ? '-' : '+'} ${Math.abs(b1)} \\cdot ${par(y)} = ${a1 * x + b1 * y}$).`, ask === 'sum' ? `$${x} + ${par(y)} = ${v}$.` : ask === 'product' ? `$${x} \\cdot ${par(y)} = ${v}$.` : `$x_0 = ${x}$.`],
+        steps: [
+          ...eliminate(a1, b1, c1, a2, b2, c2, x, y),
+          ask === 'sum' ? `$x_0 + y_0 = ${x} + ${par(y)} = ${v}$.` : ask === 'product' ? `$x_0 \\cdot y_0 = ${par(x)} \\cdot ${par(y)} = ${v}$.` : `$x_0 = ${x}$.`,
+        ],
       };
     }
   },
@@ -95,9 +131,12 @@ const inequalities: Prototype = {
         stem: `Скільки цілих розв'язків має система нерівностей ${M(sys(e1, e2))}?`,
         value: count,
         steps: [
-          `Перша: $x ${strictLo ? '>' : '\\ge'} ${lo}$${k1 < 0 ? ' (ділили на від\'ємне число — знак змінився)' : ''}.`,
-          `Друга: $x ${s2} ${hi}$.`,
-          `Цілі числа від $${first}$ до $${last}$: їх $${count}$.`,
+          `Перша: ділимо обидві частини на $${k1}$${k1 < 0 ? ' — число від\'ємне, тому знак нерівності змінюємо' : ''}\n⇒ $x ${strictLo ? '>' : '\\ge'} ${lo}$.`,
+          b2 === 0 && k2 === 1
+            ? `Друга вже має вигляд $x ${s2} ${hi}$.`
+            : `Друга: ${b2 !== 0 ? `переносимо $${b2}$ у праву частину зі зміною знака\n⇒ $${poly([[k2, 'x']])} ${s2} ${k2 * hi}$` : ''}${k2 !== 1 ? `${b2 !== 0 ? '\n⇒ ділимо на' : 'ділимо на'} $${k2}$\n⇒ $x ${s2} ${hi}$` : ''}.`,
+          `Обидві разом ⇒ $${lo} ${strictLo ? '<' : '\\le'} x ${s2} ${hi}$.`,
+          `Цілі числа ${count <= 7 ? `$${Array.from({ length: count }, (_, i) => first + i).join(';\\ ')}$` : `від $${first}$ до $${last}$`}\n⇒ їх $${count}$.`,
         ],
       };
     }
@@ -128,7 +167,8 @@ const substitution: Prototype = {
         value: v,
         steps: [
           `Прирівнюємо: $${poly([[1, 'x^2'], [p, 'x'], [q, '']])} = ${poly([[k, 'x'], [c, '']])}$, тобто $${poly([[1, 'x^2'], [p - k, 'x'], [q - c, '']])} = 0$.`,
-          `$x_1 = ${x1}$, $x_2 = ${x2}$; $y_1 = ${ys[0]}$, $y_2 = ${ys[1]}$.`,
+          `За теоремою Вієта: $x_1 + x_2 = ${x1 + x2}$, $x_1 \\cdot x_2 = ${x1 * x2}$\n⇒ $x_1 = ${x1}$, $x_2 = ${x2}$.`,
+          `Підставляємо в $y = ${poly([[k, 'x'], [c, '']])}$\n⇒ $y_1 = ${ys[0]}$, $y_2 = ${ys[1]}$.`,
           `Сума: $${x1} + ${par(ys[0])} + ${par(x2)} + ${par(ys[1])} = ${v}$.`,
         ],
       };
