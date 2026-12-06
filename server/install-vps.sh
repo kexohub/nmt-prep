@@ -74,6 +74,16 @@ say "5/6 Налаштовую Caddy (HTTPS)"
 cat >/etc/caddy/stats-nmt.caddy <<EOF
 # Сервер статистики nmt-prep (створено install-vps.sh)
 $DOMAIN {
+	request_body {
+		max_size 300KB
+	}
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		X-Frame-Options DENY
+		-Server
+		-X-Powered-By
+	}
 	@app path /stats/collect.php /stats/report.php
 	handle @app {
 		root * $DIR
