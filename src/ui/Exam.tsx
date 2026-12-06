@@ -8,6 +8,7 @@ import { loadProgress, record, saveProgress } from './progress';
 import { Figure } from './Figure';
 import { Shortcut } from './Tricks';
 import { Rich } from './Rich';
+import { track } from './stats';
 import { arrows } from './text';
 
 /** Стан тесту зберігається на пристрої, щоб випадкове перезавантаження нічого не зламало. */
@@ -116,6 +117,7 @@ function Run({ exam, state, update }: { exam: ExamQuestion[]; state: ExamState; 
       if (!isAnswered(state.answers[i])) return;
       const ok = scoreQuestion(qq, state.answers[i], parseAnswer) === maxPoints(qq);
       saveProgress(qq.topicId, record(loadProgress(qq.topicId), qq.proto.id, ok));
+      track({ mode: 'exam', topic: qq.topicId, proto: qq.proto.id, seed: 'seed' in qq.task ? qq.task.seed : state.seed, ok, given: givenText(qq, state.answers[i]), expected: correctText(qq), ms: null });
     });
     update({ ...state, finishedAt: Date.now() });
     window.scrollTo(0, 0);
@@ -260,6 +262,15 @@ function Question({ q, answer, onAnswer, locked = false }: { q: ExamQuestion; an
       </table>
     </>
   );
+}
+
+/** Відповідь дитини текстом — для статистики. */
+function givenText(q: ExamQuestion, a: ExamAnswer): string {
+  const t = q.task;
+  if (a === null) return '';
+  if (t.kind === 'single_choice' && typeof a === 'number') return `${LETTERS[a]}) ${t.options[a]}`;
+  if (Array.isArray(a)) return a.map((x, i) => `${i + 1}–${x === null ? '?' : LETTERS[x]}`).join(', ');
+  return String(a);
 }
 
 function correctText(q: ExamQuestion): string {

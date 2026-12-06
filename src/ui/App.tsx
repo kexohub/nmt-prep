@@ -8,6 +8,7 @@ import { Notes } from './Notes';
 import { PastTasks } from './PastTasks';
 import { PAST_SOURCE, pastFor } from '../content/math/past';
 import { ResetProgress } from './Reset';
+import { statsEnabled } from './stats';
 import { Formula } from './Rich';
 import { TrickList } from './Tricks';
 
@@ -46,7 +47,10 @@ export function App() {
         {view.name === 'exam' && <Exam />}
         {(view.name === 'topic' || view.name === 'practice') && !topic &&<p>Тему не знайдено. <a href="#/">До списку тем</a></p>}
       </main>
-      <footer className="foot">Безкоштовно. Завдання складено за програмою НМТ; демоваріанти — © УЦОЯО.</footer>
+      <footer className="foot">
+        Безкоштовно. Завдання складено за програмою НМТ; демоваріанти — © УЦОЯО.
+        {statsEnabled() && <> Сайт анонімно рахує, які задачі даються важко (без імен і контактів), щоб додати туди пояснення.</>}
+      </footer>
     </div>
   );
 }

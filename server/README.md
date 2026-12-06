@@ -1,0 +1,39 @@
+# Статистика відповідей дітей
+
+Сайт надсилає сюди анонімні відповіді: тема, тип задачі, правильно чи ні, що саме відповіла дитина і скільки думала.
+Імен, пошти, IP та інших особистих даних немає, лише випадковий id браузера.
+Якщо сервер не працює, сайт працює як звичайно, а відповіді чекають у черзі на пристрої.
+
+Потрібно: хостинг з **PHP 8.1+** (з SQLite, він майже завжди увімкнений) і **HTTPS** (сайт на https, тож і сервер має бути на https).
+
+## Як встановити на звичайний хостинг (Apache, cPanel, ISPmanager тощо)
+
+1. Відкрийте `stats/config.php` і замініть `ЗАМІНІТЬ-МЕНЕ` на довгий пароль (20+ символів, лише латиниця й цифри).
+2. Через файловий менеджер хостингу або FTP скопіюйте всю папку `stats` (разом з прихованими файлами `.htaccess`) у корінь сайту, наприклад `public_html/stats`.
+3. Відкрийте в браузері `https://ваш-домен/stats/collect.php`. Має показати `{"ok":true,"service":"nmt-prep stats"}`.
+4. Відкрийте `https://ваш-домен/stats/data/stats.sqlite`. Має бути **помилка 403** (база закрита від інтернету). Якщо файл скачується, напишіть, налаштуємо.
+5. На GitHub: репозиторій → Settings → Secrets and variables → Actions → вкладка Variables → New repository variable.
+   Name: `STATS_URL`, Value: `https://ваш-домен/stats/collect.php`.
+   Потім Actions → «Тести і публікація на GitHub Pages» → Run workflow. Після цього сайт почне надсилати відповіді.
+
+## Як дивитися статистику
+
+- `https://ваш-домен/stats/report.php?key=ПАРОЛЬ` — таблиці: найважчі теми і типи задач, часті хибні відповіді.
+- `...&days=30` — лише за останні 30 днів.
+- `...&format=csv` — усі відповіді файлом. Його можна дати Claude для аналізу: де додати пояснення і приклади.
+
+## Якщо у вас VPS з nginx (а не звичайний хостинг)
+
+```bash
+sudo apt install php-fpm php-sqlite3 php-mbstring
+```
+
+Покладіть папку `stats` у корінь сайту і закрийте базу й налаштування в конфігу nginx:
+
+```nginx
+location ~ ^/stats/(data/|config\.php|db\.php) { deny all; }
+location ~ \.php$ { include snippets/fastcgi-php.conf; fastcgi_pass unix:/run/php/php-fpm.sock; }
+```
+
+Папка `stats/data` має бути доступна на запис користувачу PHP (`sudo chown www-data stats/data`).
+HTTPS безкоштовно: `sudo apt install certbot python3-certbot-nginx && sudo certbot --nginx`.
