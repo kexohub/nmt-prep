@@ -16,13 +16,19 @@ if (REPORT_KEY === 'ЗАМІНІТЬ-МЕНЕ' || strlen(REPORT_KEY) < 12) {
     header('Content-Type: text/plain; charset=utf-8');
     exit("Спершу задайте довгий пароль REPORT_KEY у config.php.\n");
 }
-if (!hash_equals(REPORT_KEY, (string) ($_GET['key'] ?? ''))) {
+$db = stats_db();
+$keyOk = hash_equals(REPORT_KEY, (string) ($_GET['key'] ?? ''));
+if (!rate_ok($db, 'badkey', $keyOk ? 0 : 1, LIMIT_BAD_KEYS_PER_HOUR)) {
+    http_response_code(429);
+    header('Content-Type: text/plain; charset=utf-8');
+    exit("Забагато невдалих спроб. Спробуйте за годину.\n");
+}
+if (!$keyOk) {
     http_response_code(403);
     header('Content-Type: text/plain; charset=utf-8');
     exit("Невірний ключ.\n");
 }
 
-$db = stats_db();
 $days = max(0, (int) ($_GET['days'] ?? 0));
 $since = $days > 0 ? (int) round((microtime(true) - $days * 86400) * 1000) : 0;
 $format = $_GET['format'] ?? 'html';

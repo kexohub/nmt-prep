@@ -67,6 +67,13 @@ function int_field($v, int $min, int $max): ?int
 $id = '/^[A-Za-z0-9_.:-]{1,64}$/';
 $now = (int) round(microtime(true) * 1000);
 $db = stats_db();
+if (!rate_ok($db, 'req', 1, LIMIT_REQUESTS_PER_HOUR) || !rate_ok($db, 'ev', count($events), LIMIT_EVENTS_PER_HOUR)) {
+    header('Retry-After: 3600');
+    reply(429, ['ok' => false, 'error' => 'rate']);
+}
+if (db_size_mb() > MAX_DB_MB) {
+    reply(507, ['ok' => false, 'error' => 'full']);
+}
 $ins = $db->prepare(
     'INSERT OR IGNORE INTO events (eid, received_at, client_ts, device, mode, topic, proto, seed, ok, given, expected, ms, app)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
