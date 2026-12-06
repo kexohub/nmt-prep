@@ -1,0 +1,77 @@
+{
+    "days": null,
+    "total": {
+        "n": 4,
+        "devices": 3,
+        "ok": 0.25
+    },
+    "topics": [
+        {
+            "topic": "m04",
+            "n": 2,
+            "devices": 1,
+            "ok": 0
+        },
+        {
+            "topic": "m16",
+            "n": 1,
+            "devices": 1,
+            "ok": 0
+        },
+        {
+            "topic": "test",
+            "n": 1,
+            "devices": 1,
+            "ok": 1
+        }
+    ],
+    "protos": [
+        {
+            "topic": "m04",
+            "proto": "m04-ratio",
+            "n": 2,
+            "devices": 1,
+            "ok": 0,
+            "avg_ms": 6545.5,
+            "wrong": [
+                {
+                    "proto": "m04-ratio",
+                    "given": "А) 28",
+                    "expected": "Б) 35",
+                    "c": 1
+                },
+                {
+                    "proto": "m04-ratio",
+                    "given": "Г) 2",
+                    "expected": "А) 8",
+                    "c": 1
+                }
+            ]
+        },
+        {
+            "topic": "m16",
+            "proto": "m16-abs-roots",
+            "n": 1,
+            "devices": 1,
+            "ok": 0,
+            "avg_ms": 2591,
+            "wrong": [
+                {
+                    "proto": "m16-abs-roots",
+                    "given": "Б) жодного",
+                    "expected": "В) два",
+                    "c": 1
+                }
+            ]
+        },
+        {
+            "topic": "test",
+            "proto": "test",
+            "n": 1,
+            "devices": 1,
+            "ok": 1,
+            "avg_ms": 1,
+            "wrong": []
+        }
+    ]
+}
