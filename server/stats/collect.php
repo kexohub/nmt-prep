@@ -16,7 +16,7 @@ if ($allowed) {
 }
 header('Content-Type: application/json; charset=utf-8');
 
-function reply(int $code, array $body): never
+function reply(int $code, array $body): void
 {
     http_response_code($code);
     echo json_encode($body, JSON_UNESCAPED_UNICODE);
@@ -41,12 +41,12 @@ if (!$allowed) {
 $raw = file_get_contents('php://input', false, null, 0, 256 * 1024);
 $data = json_decode((string) $raw, true);
 $events = is_array($data) ? ($data['events'] ?? null) : null;
-if (!is_array($events) || !array_is_list($events) || count($events) > 200) {
+if (!is_array($events) || ($events !== [] && array_keys($events) !== range(0, count($events) - 1)) || count($events) > 200) {
     reply(400, ['ok' => false, 'error' => 'format']);
 }
 
 /** Короткий текст без керівних символів. */
-function str_field(mixed $v, int $max): ?string
+function str_field($v, int $max): ?string
 {
     if (!is_string($v) && !is_int($v) && !is_float($v)) {
         return null;
@@ -55,7 +55,7 @@ function str_field(mixed $v, int $max): ?string
     return $s === null ? null : mb_substr(trim($s), 0, $max);
 }
 
-function int_field(mixed $v, int $min, int $max): ?int
+function int_field($v, int $min, int $max): ?int
 {
     if (!is_int($v) && !is_float($v)) {
         return null;
