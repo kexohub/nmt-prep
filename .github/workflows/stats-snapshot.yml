@@ -1,0 +1,55 @@
+name: Знімок статистики
+
+# Щодня забирає зведену статистику з вашого сервера і кладе її в гілку stats-data,
+# звідки її о 20:00 читає Claude для щоденного аналізу.
+# Потрібно: змінна STATS_URL і секрет STATS_REPORT_KEY (пароль зі stats/config.php).
+on:
+  schedule:
+    - cron: '0 15 * * *' # 17:00 за Києвом взимку, 18:00 влітку — із запасом до 20:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Беремо гілку stats-data
+        run: |
+          git init -q data && cd data
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git fetch -q --depth 1 origin stats-data; then
+            git checkout -q -B stats-data FETCH_HEAD
+          else
+            git checkout -q --orphan stats-data
+          fi
+
+      - name: Завантажуємо звіти з сервера
+        env:
+          KEY: ${{ secrets.STATS_REPORT_KEY }}
+          URL: ${{ vars.STATS_URL }}
+        run: |
+          [ -n "$KEY" ] && [ -n "$URL" ] || { echo "Немає STATS_URL або STATS_REPORT_KEY"; exit 1; }
+          base="${URL%/collect.php}"
+          mkdir -p data/stats/history
+          for d in 1 7 30; do
+            curl -fsS --retry 3 --max-time 60 "$base/report.php?key=$KEY&format=json&days=$d" -o "data/stats/days-$d.json"
+          done
+          curl -fsS --retry 3 --max-time 60 "$base/report.php?key=$KEY&format=json" -o data/stats/all.json
+          cp data/stats/days-1.json "data/stats/history/$(TZ=Europe/Kyiv date +%F).json"
+          python3 -m json.tool data/stats/all.json >/dev/null
+
+      - name: Зберігаємо
+        working-directory: data
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "Без змін"; exit 0; fi
+          git commit -qm "Статистика за $(TZ=Europe/Kyiv date +%F)"
+          git push -q origin stats-data
