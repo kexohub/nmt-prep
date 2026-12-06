@@ -29,6 +29,8 @@ jobs:
       - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+          # Адреса collect.php на вашому хостингу (Settings → Secrets and variables → Actions → Variables). Порожньо — статистика вимкнена.
+          VITE_STATS_URL: ${{ vars.STATS_URL }}
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with:

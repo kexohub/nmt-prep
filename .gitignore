@@ -2,3 +2,4 @@ node_modules
 dist
 *.log
 *.tsbuildinfo
+server/stats/data/*.sqlite*

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { buildTask, LETTERS } from '../engine/build';
 import { isClose, num, parseAnswer } from '../engine/format';
 import { randomSeed } from '../engine/rng';
@@ -8,6 +8,7 @@ import { Formula, Rich } from './Rich';
 import { arrows } from './text';
 import { Figure } from './Figure';
 import { Shortcut, TrickList } from './Tricks';
+import { track } from './stats';
 
 type Phase =
   | { name: 'ask' }
@@ -29,6 +30,8 @@ export function Practice({ topic }: { topic: Topic }) {
   /** Після помилки дитина розв'язує ще одну задачу того ж типу. */
   const [retry, setRetry] = useState(false);
   const mastered = isMastered(topic, progress);
+  /** Коли показали задачу: для статистики «скільки думала». */
+  const shownAt = useRef(Date.now());
 
   const similar = useMemo(
     () => (phase.name === 'review' ? buildTask(proto, task.seed + 104729) : null),
@@ -53,6 +56,16 @@ export function Practice({ topic }: { topic: Topic }) {
       }
       ok = isClose(v, task.value);
     }
+    track({
+      mode: 'practice',
+      topic: topic.id,
+      proto: proto.id,
+      seed: task.seed,
+      ok,
+      given: answerText(task, choice, input),
+      expected: task.kind === 'single_choice' ? `${LETTERS[task.correctIndex]}) ${task.options[task.correctIndex]}` : num(task.value),
+      ms: Date.now() - shownAt.current,
+    });
     const next = record(progress, proto.id, ok);
     setProgress(next);
     saveProgress(topic.id, next);
@@ -71,6 +84,7 @@ export function Practice({ topic }: { topic: Topic }) {
     setInput('');
     setInputError('');
     setShowSteps(false);
+    shownAt.current = Date.now();
   }
 
   function goNext() {

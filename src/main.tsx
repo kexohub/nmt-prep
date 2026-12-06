@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client';
 import 'katex/dist/katex.min.css';
 import './style.css';
 import { App } from './ui/App';
+import { initStats } from './ui/stats';
+
+initStats();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
